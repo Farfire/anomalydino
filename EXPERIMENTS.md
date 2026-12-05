@@ -90,3 +90,7 @@ No weekly experiment reports or experiment records were present during the 2026-
 ## Dataset archives on the DGX, VPN drop
 
 - 2026-12-05 23:28 +0100 — The Mac→DGX upload of MVTec AD stalled at 2.83 GB when the VPN tunnel died: the Tunnelblick log shows "Inactivity timeout (--ping-restart), restarting" at 23:20:36 and an automatic reconnect at 23:20:50 with a new VPN address, which killed the rsync session. Stopped the upload and downloaded MVTec AD directly on the DGX from MVTec's direct link instead (~1 min). **SHA-256 matches the Mac copy:** `cf4313b13603bec67abb49ca959488f7eedce2a9f7795ec54446c649ac98cd3d` (stored in `~/anomalydino/data/archives/mvtec_anomaly_detection.sha256` on the DGX). The MVTec AD 2 download also finished (32,739,596,982 bytes, matching the server size; `gzip -t` OK); MVTec publishes no checksum for it. `dgx-connect.sh` now also restarts a VPN that reports CONNECTED while the DGX is unreachable.
+
+## Results-backup rule and SIA git review launched
+
+- 2026-12-05 23:45 +0100 — Added the DGX → Mac → GitHub results-backup rule to `AGENTS.md` (jobs copy SCRATCH to DGX HOME, the Mac pulls with rsync into git-ignored `results/`, only small metrics/reports are committed and pushed from the Mac, no GitHub credentials on the DGX). The `hubia-dgx` skill now says exactly where the private connection values are read (`~/.ssh/config` alias and `~/.config/hubia-dgx/env`). Launched an Orca worker (Claude Sonnet 5.5, medium) in the SIA project to explain its hidden worktrees and the 27-commits-behind `main`; no result is recorded here.

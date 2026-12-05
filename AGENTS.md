@@ -22,4 +22,9 @@ Project-only rules and facts go here. Global rules: ~/.agents/AGENTS.md.
 ### This project on the DGX
 - Folders: HOME `~/anomalydino/` (code, `venv/`, `data/archives/`, `results/`), SCRATCH `~/scratch/anomalydino/` (unpacked data, live runs). Never touch `~/sia_fraud/` or the SIA legacy files at the HOME root (`~/venv`, `~/slurm-prod10.sbatch`).
 - Dataset archives on DGX HOME: `~/anomalydino/data/archives/mvtec_anomaly_detection.tar.xz` (MVTec AD) and `mvtec_ad_2.tar.gz` (MVTec AD 2, downloaded on the DGX).
+- **Results backup (DGX → Mac → GitHub):**
+  1. Every job copies its outputs from SCRATCH to DGX HOME `~/anomalydino/results/<run>/` (HOME is persistent but not backed up).
+  2. After each job, the agent **pulls** the run to the Mac: `rsync -a hubia-dgx:anomalydino/results/<run>/ results/<run>/` (`results/` is git-ignored). The DGX cannot reach the Mac, so the Mac always pulls.
+  3. Small, shareable outputs (metrics JSON/CSV, summary tables, a few small figures, a few MB at most) go into `reports/` and are committed and pushed to GitHub **from the Mac**. Large outputs (anomaly maps, embeddings, checkpoints) stay on the Mac and DGX HOME only.
+  4. Never put GitHub credentials on the DGX (the account is shared with another project) and never push from it.
 - **⚠️ SCRATCH is wiped at 4 am** for the whole account when the last Slurm job ended more than 4 days ago and none is pending or running (see the skill). Never leave work only in SCRATCH: every job copies results to `~/anomalydino/results/<run>/`, then agents pull them to `results/` on the Mac, commit small metrics/reports to GitHub, and log the run in `EXPERIMENTS.md` (job ID, partition, commit, paths).
