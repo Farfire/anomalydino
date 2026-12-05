@@ -1,3 +1,25 @@
 # Deep Learning AnomalyDINO Project rules
 
 Project-only rules and facts go here. Global rules: ~/.agents/AGENTS.md.
+
+## Reference material
+- `AnomalyDINO-visual-project-brief-EN.pdf` is the visual project brief supplied by Fabian; consult it for project framing and distinguish planned extensions from completed results.
+
+## Experiment records
+- The global append-only logging rule applies here: after every experiment, run, benchmark or investigation, append a timestamped (`YYYY-MM-DD HH:MM`) recap to `EXPERIMENTS.md`.
+- Project addition: for runs on the DGX, also record the Slurm job ID, partition/GPU slice, code commit, and where outputs were copied in HOME.
+
+## Data
+- MVTec AD (official, CC BY-NC-SA 4.0, non-commercial) is extracted at `data/mvtec_ad/` (read-only files); the original archive is `data/archives/mvtec_anomaly_detection.tar.xz`. `data/` is git-ignored: never commit data.
+- Re-check integrity with `.venv/bin/python scripts/audit_mvtec_ad.py data/mvtec_ad reports/mvtec_ad_audit.md` (expects 0 issues).
+- Do not modify original images or masks; preprocessing variants are separate experiments.
+
+## Compute: always use the A100 for heavy work
+- **Any heavy work that runs drastically faster on the A100 must run there**, not on Fabian's MacBook Pro M1 Pro (16 GB, no CUDA): full MVTec AD runs, multi-seed reproductions, reference-count and resolution sweeps, GPU timing benchmarks, training, distillation, large downloads. The Mac is for code, reading results and checks that finish in a few minutes.
+- **Follow the `hubia-dgx` skill** for everything DGX: turning on the VPN by command (you always have access; never ask Fabian to click), SSH (`ssh hubia-dgx`), Slurm jobs, storage, backups, and emailing Fabian immediately with ❌ if access fails.
+- Private connection values (login, hostname, VPN profile) live only in `~/.ssh/config` and `~/.config/hubia-dgx/env` on the Mac. Never write them into this public repo.
+
+### This project on the DGX
+- Folders: HOME `~/anomalydino/` (code, `venv/`, `data/archives/`, `results/`), SCRATCH `~/scratch/anomalydino/` (unpacked data, live runs). Never touch `~/sia_fraud/` or the SIA legacy files at the HOME root (`~/venv`, `~/slurm-prod10.sbatch`).
+- Dataset archives on DGX HOME: `~/anomalydino/data/archives/mvtec_anomaly_detection.tar.xz` (MVTec AD) and `mvtec_ad_2.tar.gz` (MVTec AD 2, downloaded on the DGX).
+- **⚠️ SCRATCH is wiped at 4 am** for the whole account when the last Slurm job ended more than 4 days ago and none is pending or running (see the skill). Never leave work only in SCRATCH: every job copies results to `~/anomalydino/results/<run>/`, then agents pull them to `results/` on the Mac, commit small metrics/reports to GitHub, and log the run in `EXPERIMENTS.md` (job ID, partition, commit, paths).

@@ -1,0 +1,88 @@
+# Experiment and findings index
+
+No weekly experiment reports or experiment records were present during the 2026-12-03 review. This index is the root record until weekly reports are established; it links no separate records yet.
+
+## Project setup evidence
+
+- 2026-11-28 22:31 +0100 — Commit [`2751226`](https://github.com/Farfire/anomalydino/commit/27512267f9eff1530aee5d093ae2510ad04e5eb1) created the project scaffolding (`.gitignore`, `AGENTS.md`, `CLAUDE.md`). It contains no experiment results.
+- The supplied `AnomalyDINO-visual-project-brief-EN.pdf` describes the project as reproducing a published method and then testing a proposed extension with DINOv3, WinCLIP, or lighting changes. Those are proposal items, not evidence that the experiments were run.
+
+## Scheduled weekly report review
+
+- 2026-12-03 21:02 +0100 — Reviewed available records and commits for the current week (2026-11-30–2026-12-06) and previous week (2026-11-23–2026-11-29). No weekly reports, experiment records, or commits were found for either week; the only relevant commit is the project setup commit above. No experiment findings can be added from available evidence.
+
+## Project roadmap review
+
+- 2026-12-04 19:50 +0100 — Inspected the repository tree, current Git history, project rules, experiment index, and all roadmap-relevant sections of `AnomalyDINO-visual-project-brief-EN.pdf` to prepare an ordered learning roadmap. The repository has setup files and the brief only; no implementation, baseline run, or measured experiment is evidenced. The brief proposes reproducing the published MVTec AD method first, then selecting extensions; DINOv3, WinCLIP, lighting robustness, SAM, clustering, and reference-bank compression remain proposals. No experiment was run.
+
+## Question-led project goals
+
+- 2026-12-04 21:17 +0100 — Checked the WACV 2025 AnomalyDINO paper, its supplemental screw-category table, the official implementation README, and the CVPR 2023 WinCLIP paper to turn the brief into a question-led roadmap. The proposed first reproduction targets are the published MVTec-AD 1-shot means: 96.6% image-level AUROC and 92.7% PRO at 672 resolution; the supplemental Screw row is 93.2% image AUROC and 93.4% PRO. These are reported reference values, not project measurements or pass/fail tolerances. The paper reports three runs and warns against using pixel AUROC alone because anomalous pixels are rare. WinCLIP compares image/window features to text prompts; SAM refinement should be judged against the anomaly-map mask baseline. No experiment was run.
+
+## Editable question-led roadmap
+
+- 2026-12-04 21:26 +0100 — Created a private editable ChatGPT Page, [AnomalyDINO Project Questions and Approaches](https://chatgpt.com/space/page_7c6c94f1f7e88191bedee40f5f68aa72), with only the requested “Questions and ways to answer them” section. Reordered it to start with dataset inventory, baseline reproduction and its published targets, then reference-count and lighting studies, method comparisons, localization/SAM, attention maps, and defect classification versus clustering. Moved E-means and K-means under clustering; no reference-bank compression experiment is proposed here. Read the saved Page back and confirmed its title, section order, and final clustering content. No experiment was run.
+
+## Local Markdown roadmap
+
+- 2026-12-04 21:31 +0100 — Created and read back [`PROJECT_ROADMAP.md`](PROJECT_ROADMAP.md) as a local, editable Markdown version for opening in Orca. It contains only the “Questions and ways to answer them” section, in the agreed order, with the dataset audit first and reference-count/lighting questions early. Preserved the reproduction targets and question-led approaches, and placed E-means/K-means under clustering. No experiment was run.
+
+## Reference requirements, inference, and offline deployment roadmap
+
+- 2026-12-05 11:31 +0100 — Updated [`PROJECT_ROADMAP.md`](PROJECT_ROADMAP.md) with official-repository reproduction, normal-reference-count and batched zero-shot questions, controlled lighting tests, per-image/per-object inference benchmarking, and offline small-device evaluation with a possible distilled student. Verified in the paper that standard AnomalyDINO is few-shot and requires normal references for a single query image; its separate batched zero-shot variant instead assumes most patches in a test batch are normal and reports 94.2% MVTec AD image AUROC at 672 resolution. Clarified that basic AnomalyDINO predicts image-level normal/anomalous status and localizes regions, while naming defect types requires a separate classification task. The official code logs per-image inference and reference-bank setup times; no experiments were run.
+
+## Approved roadmap update
+
+- 2026-12-05 11:51 +0100 — Applied Fabian’s explicit approval to write the exact reviewed draft to [`PROJECT_ROADMAP.md`](PROJECT_ROADMAP.md). Read the file back and confirmed the nine sections cover dataset audit, AnomalyDINO reproduction and outputs, few-shot versus batched zero-shot detection, reference counts and lighting, inference timing, localization/SAM, attention maps, defect classification, clustering, and offline deployment/distillation. No experiment was run.
+
+## Approved pipeline explanation
+
+- 2026-12-05 12:15 +0100 — Applied Fabian’s approval to append the reviewed section to [`PROJECT_ROADMAP.md`](PROJECT_ROADMAP.md). It documents the frozen DINOv2 patch-embedding pipeline, optional PCA foreground filtering, the unclustered normal patch memory bank and nearest-neighbor scoring, image-level score and anomaly-map generation, and quantitative evaluation against image labels and pixel masks. It also adds two proposed SAM studies: foreground masking and defect-region refinement. No experiments were run.
+
+## Dataset audit (PROJECT_ROADMAP item 1)
+
+- 2026-12-05 16:58 +0100 — Audited locally available data and official dataset information; no dataset was downloaded, no source file changed, no model run.
+  - **Local data:** the project has no dataset (`data/` is absent; it is git-ignored). The only MVTec AD files on the machine are 30 screw **test** PNGs in `~/Documents/Codex/2026-11-20/va-sur-ce-site-chez-et-4/outputs/MVTec AD - Screw photo samples/` (5 per folder: good, manipulated_front, scratch_head, scratch_neck, thread_side, thread_top), extracted on 2026-11-21 from an unofficial Hugging Face mirror (`jiang-cc/MMAD`, `MVTec-AD.zip`). PNG headers: all 1024×1024, 8-bit, single-channel grayscale. No training images, no ground-truth masks, no lighting metadata. Not usable for modeling.
+  - **MVTec AD official (CVPR 2019 paper, Table 1, MVTec-hosted PDF):** 15 categories, 3,629 train (defect-free) / 467 test good / 1,258 test defective, 73 defect types, 1,888 annotated regions. Screw: 320 train, 41 test good, 119 test defective, 5 defect groups, 1024 px. Paper: "pixel-precise ground truth labels for each defective image region"; grid, screw, zipper are "single-channel images"; "highly controlled illumination conditions. For some object classes, however, the illumination was altered intentionally" (classes not named, no per-image lighting labels). Licence CC BY-NC-SA 4.0, download via form.
+  - **Screw per-defect counts (inferred, not official):** last file indices in the mirror sample imply manipulated_front 24, scratch_head 24, scratch_neck 25, thread_side 23, thread_top 23 (sum 119) and good 41, matching Table 1. To verify on the official download.
+  - **MVTec AD 2 (official page + arXiv 2503.21622):** 8 categories, 8,004 images (train 2,528, val 302, TESTpub 1,084, TESTpriv 2,045, TESTpriv,mix 2,045), 2.6–5 MP, RGB except Sheet Metal, Vial, Wall Plugs (grayscale). Masks only for TESTpub; private test ground truth is evaluated only on MVTec's server. "At least four different lighting conditions"; TESTpriv,mix "includes both seen and unseen lighting conditions". CC BY-NC-SA 4.0.
+  - **VisA (spot-diff README + arXiv 2207.14315):** 12 categories, 10,821 RGB images (9,621 normal, 1,200 anomalous), pixel masks for anomalous images, 1-class split `split_csv/1cls.csv`, "only slight global differences in lighting". CC BY 4.0, public S3 tarball. README and paper disagree on Pipe fryum anomaly classes (9 vs 6).
+  - **Conclusion:** the dataset inventory cannot be completed from local files. Next step: download official MVTec AD into `data/` and run a read-only audit script (counts, mask-to-image pairing, sizes, channels). VisA is the cleaner second dataset (open, masks for all test anomalies); MVTec AD 2 is the lighting-shift dataset, but only TESTpub has local masks.
+
+## Roadmap filename
+
+- 2026-12-05 17:10 +0100 — Renamed the repository-root roadmap to `PROJECT_ROADMAP.md` at Fabian’s request and updated local experiment-index links. Pushed the rename to GitHub; roadmap content is unchanged.
+
+## Defect-type names and download plan
+
+- 2026-12-05 17:16 +0100 — Looked up defect-type names and download routes; nothing downloaded, no model run.
+  - **MVTec AD:** the CVPR paper gives only counts per category (73 types). Screw folder names (manipulated_front, scratch_head, scratch_neck, thread_side, thread_top) are confirmed by local files; the other 14 categories' folder names come from knowledge of the official release and match Table 1 counts, but must be confirmed after download. Cable, pill, wood and zipper include a `combined` folder (several defects in one image).
+  - **VisA:** per-category defect names are published in `utils/id2class.py` of amazon-science/spot-diff; Pipe fryum has 9 names, supporting the README over the paper (6).
+  - **MVTec AD 2:** only free-text defect descriptions (paper Table III), no defect-type folders verified.
+  - **Pooling:** AnomalyDINO builds one normal reference bank per category, so detection is evaluated per category and per dataset; pooling only makes sense later for defect classification/clustering/distillation, with care for licences, gray vs RGB, resolutions and label vocabularies.
+  - **Download routes:** MVTec AD and MVTec AD 2 through a form on mvtec.com; VisA through a public S3 tar. Recommended order: MVTec AD first (reproduction), VisA after the baseline, MVTec AD 2 for the lighting study.
+
+## How AnomalyDINO handles image sizes (code reading)
+
+- 2026-12-05 17:26 +0100 — Read the official `src/backbones.py`, `src/detection.py` and `src/utils.py` (dammsi/AnomalyDINO, main). Images are loaded as RGB (grayscale is copied to 3 channels), resized with bicubic interpolation so the **smaller edge** equals `smaller_edge_size` (default 448 in `get_model`, aspect ratio kept), ImageNet-normalized, then **top-left cropped** to a multiple of the patch size (14 for DINOv2). MVTec AD images are square, so 448 gives a 32×32 patch grid and 672 a 48×48 grid with no crop; non-square images (e.g. MVTec AD 2, 2448×2048 → 535×448 → 532×448) lose a few right/bottom pixels. The anomaly map is resized back to the original image size with `cv2.resize` (bilinear) and smoothed with a Gaussian (sigma=4 px) only when TIFFs are saved; the image score is the mean of the top 1% patch distances. No experiment was run.
+
+## Roadmap: image-size study added
+
+- 2026-12-05 22:41 +0100 — At Fabian's request, added a to-do to [`PROJECT_ROADMAP.md`](PROJECT_ROADMAP.md) (item 2, "Image resolution and preprocessing"): compare shorter sides of 448 and 672 (and possibly other sizes) on image AUROC, PRO, small defects, latency and memory, check border cropping on rectangular datasets, and keep the smallest size close to the best. 448 may suffice. No experiment was run.
+
+## MVTec AD downloaded, extracted and fully audited
+
+- 2026-12-05 22:51 +0100 — Moved Fabian's official download `mvtec_anomaly_detection.tar.xz` (5,264,982,680 bytes) to `data/archives/` and extracted it to `data/mvtec_ad/` without errors (6,612 PNGs = 5,354 images + 1,258 masks; per-category readme and CC BY-NC-SA 4.0 licence included). Ran the new read-only script [`scripts/audit_mvtec_ad.py`](scripts/audit_mvtec_ad.py); full table in [`reports/mvtec_ad_audit.md`](reports/mvtec_ad_audit.md).
+  - **Result: 0 issues.** All 15 categories match the CVPR 2019 Table 1 (3,629 train normal, 467 test good, 1,258 test defective, 73 defect types, side lengths 700–1024 px, all square). Every defective test image has exactly one same-size binary (0/255), non-empty mask; no orphan masks; no `ground_truth/good`; no byte-identical files across or within splits.
+  - Grid, screw, zipper are single-channel (`L`); the other 12 are RGB. Screw per-defect counts are now confirmed: manipulated_front 24, scratch_head 24, scratch_neck 25, thread_side 23, thread_top 23. Smallest defect classes: wood/color 8, pill/pill_type 9.
+  - Not checked: visual label quality (whether masks are drawn accurately), near-duplicate images.
+  - Created the local `.venv` (Python 3.12, NumPy, Pillow) for the audit; added Mac-vs-A100 and DGX connection/storage rules to `AGENTS.md` after read-only checks on the DGX (SSH key login works, Slurm partitions interactive10/prod10/prod40/prod80, MIG layout 7×1g.10gb + 2×3g.40gb + 2×A100 80GB, SCRATCH quota 600G/800G, PyPI and Hugging Face reachable). No model experiment was run.
+
+## DGX folders, SCRATCH rule and VPN control
+
+- 2026-12-05 23:01 +0100 — Created separate DGX folders per project (`~/anomalydino/`, `~/sia_fraud/`, and the same under `~/scratch/`) and moved the SIA `gpu_test.py` into `~/sia_fraud/`; `~/venv` and `~/slurm-prod10.sbatch` were left at the HOME root (moving a venv breaks it). Added the 4 am SCRATCH-wipe rule (quoted from the admins' email) and the folder table to `AGENTS.md`, plus a pointer line in the SIA project's `AGENTS.md` (uncommitted there). Tested Mac control: set the output volume from 25 to 50 with `osascript`; Tunnelblick answers AppleScript (school VPN profile = CONNECTED, credentials stored in the Keychain), so agents can connect the VPN without the UI. Disconnect/reconnect not tested yet because the MVTec AD upload to the DGX was running (~0.8–1.5 MB/s through the VPN).
+
+## A100 skill, private config, MVTec AD 2 download on the DGX
+
+- 2026-12-05 23:18 +0100 — Created the shared skill `hubia-dgx` (`~/.agents/skills/hubia-dgx/`, linked for Claude Code and Cursor; setup check OK) with `dgx-connect.sh`, which turns on the VPN through Tunnelblick's AppleScript interface when the DGX is unreachable and then tests SSH; tested with the VPN already on (exit 0). Moved private connection values (login, hostname, VPN profile) out of this public repo into `~/.ssh/config` (alias `hubia-dgx`) and `~/.config/hubia-dgx/env`; the project `AGENTS.md` now only references the skill. Added global rules (commit finished work, report uncommitted non-ignored files, keep private values out of repos, use `hubia-dgx` for heavy compute). Git-ignored `results/` (large run outputs pulled from the DGX) and `.env`.
+  - Started the MVTec AD 2 download directly on the DGX from the official direct link on mvtec.com (`mvtec_ad_2.tar.gz`, 32,739,596,982 bytes, last modified 2026-11-27) into `~/anomalydino/data/archives/`: ~80 MB/s, versus ~1 MB/s for the Mac→DGX upload through the VPN. The official page links Vial and Wallplugs per-category downloads to `sheet_metal.tar.gz` (page error); the whole-dataset archive was used instead.

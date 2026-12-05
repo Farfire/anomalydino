@@ -29,6 +29,13 @@ MVTec AD images have different original sizes. The AnomalyDINO `resolution` para
 
 For reproduction, use the official preprocessing and record it exactly. The default “agnostic” option can apply PCA-based masking and rotate reference images. Keep the original images unchanged and treat any alternate resizing or augmentation as a separate experiment.
 
+**To do: test which image size and resizing works best.** 448 may be good enough; do not assume 672 wins.
+
+- Compare a shorter side of 448 and 672 (and possibly other sizes) on the same images and reference counts.
+- Measure image AUROC, PRO, and results on small defects (for example screw scratches), plus per-image latency and memory.
+- For rectangular datasets (MVTec AD 2, VisA), check what the crop to a multiple of 14 pixels removes at the image borders.
+- Keep the smallest size whose accuracy is close to the best one.
+
 Source: [official repository](https://github.com/dammsi/AnomalyDINO), [paper’s input-resolution settings](https://openaccess.thecvf.com/content/WACV2025/papers/Damm_AnomalyDINO_Boosting_Patch-Based_Few-Shot_Anomaly_Detection_with_DINOv2_WACV_2025_paper.pdf).
 
 ## 3. Binary anomaly detection: how many references are needed, and can we use none?
