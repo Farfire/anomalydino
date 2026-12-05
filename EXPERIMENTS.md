@@ -94,3 +94,7 @@ No weekly experiment reports or experiment records were present during the 2026-
 ## Results-backup rule and SIA git review launched
 
 - 2026-12-05 23:45 +0100 — Added the DGX → Mac → GitHub results-backup rule to `AGENTS.md` (jobs copy SCRATCH to DGX HOME, the Mac pulls with rsync into git-ignored `results/`, only small metrics/reports are committed and pushed from the Mac, no GitHub credentials on the DGX). The `hubia-dgx` skill now says exactly where the private connection values are read (`~/.ssh/config` alias and `~/.config/hubia-dgx/env`). Launched an Orca worker (Claude Sonnet 5.5, medium) in the SIA project to explain its hidden worktrees and the 27-commits-behind `main`; no result is recorded here.
+
+## Slack alerts set up (webhook pending)
+
+- 2026-12-05 23:52 +0100 — Created the shared `slack-alert` skill (`~/.agents/skills/slack-alert/alert.sh`): posts a ❌ alert to the project's Slack channel (webhooks read from private `~/.config/slack-alerts/env`, one per project, `WEBHOOK_ANOMALYDINO` for this project), exits non-zero so agents fall back to email when Slack is not configured. Verified against a local fake Slack server (channel mapping and JSON escaping correct); not yet tested on real Slack because the webhooks do not exist yet. The `hubia-dgx` skill and the global rules now send Slack alerts (plus email) when an agent is blocked and needs Fabian.
