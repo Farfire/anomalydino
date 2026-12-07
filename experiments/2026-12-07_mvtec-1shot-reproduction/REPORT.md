@@ -107,12 +107,52 @@ Full per-category tables vs the paper: [`pro_per_category.md`](pro_per_category.
 - **448 px is the better default**: on average it loses only 1.0 PRO and 0.1 image AUROC against 672 px, at about half the inference time (114 vs 218 ms per image on an A100 3g.40gb slice).
 - **Use 672 px when defects are small or thin** (zipper, screw, transistor, cable, grid): there it gains 1–6 PRO points.
 
-## 8. Next steps
+## 8. Context: the authors' results for other numbers of normal images (not tested by us yet)
+MVTec AD, AnomalyDINO with DINOv2 ViT-S/14, 672 px unless stated, mean of the 15 categories, in %:
+
+| Normal images per category | Image AUROC | PRO | Tested by us? | Source |
+|---|---|---|---|---|
+| **0** (batched zero-shot) | 94.2 (93.0 at 448) | not reported | ❌ | main paper, Table 4 |
+| **1** | 96.6 ± 0.4 | 92.7 ± 0.1 | ✅ exact match (this report) | supplement, Table 6 |
+| 2 | 96.9 ± 0.7 | 93.1 ± 0.2 | ❌ | supplement, Table 6 |
+| 4 | 97.7 ± 0.2 | 93.4 ± 0.1 | ❌ | supplement, Table 6 |
+| 8 | 98.2 ± 0.2 | 93.8 ± 0.1 | ❌ | supplement, Table 6 |
+| 16 | 98.4 ± 0.1 | 94.0 ± 0.1 | ❌ | supplement, Table 6 |
+| **All** (full-shot: 60 to 391 training images per category) | 99.5 (99.3 at 448) | 95.0 (93.9 at 448) | ❌ | supplement, Table 5 (deterministic, no std) |
+
+More normal images help, but most of the gain is reached by 8 images. The official README also compares DINOv3-S/16 as the backbone: it is lower than DINOv2-S/14 at every shot count (1-shot image AUROC 93.0 at 512 px vs 96.5 at 448 px), measured "with updated dependencies (so numbers differ slightly from the paper results)".
+
+### 8.1 Batched zero-shot: how it works and where it fails
+**Setting.** No normal reference image is given. Instead, all test images of a category are processed together (the paper calls this "batched zero-shot", following the "mutual scoring" idea of MuSc).
+
+**Method** (main paper, Appendix D; code `run_anomalydino_batched.py`, function `calculate_cosine_distances`, official commit `dd35b0f`):
+1. Every test image of the category goes through DINOv2; PCA masking marks background patches (the script's default preprocessing is `masking_only`, with no rotation augmentation).
+2. For a test image, the memory bank is made of **all patches of all other test images** of that category. In the paper's words: "We score a test sample $x^{(j)}$ in comparison to all remaining test samples".
+3. A plain nearest neighbor no longer works, because "the nearest neighbor in $\mathcal M_j$ for (the representation of) an anomalous patch might also be abnormal". So each patch gets the **mean of its distances below the 0.1% quantile**: the average cosine distance to its closest 0.1% of patches from the other images. Background patches get a score of 0.
+4. The image score is again the mean of the top 1% patch scores.
+
+$$
+s(p) = \operatorname{mean}\Big( L_{\alpha}\big(\{\, d(p, q) \mid q \in \mathcal{M}_j \,\}\big) \Big), \qquad \alpha = 0.1\%
+$$
+
+| Symbol | Meaning |
+|---|---|
+| $p$ | a patch of the test image $x^{(j)}$ |
+| $\mathcal M_j$ | all patches of the other test images of the same category |
+| $d(p,q)$ | cosine distance between the DINOv2 embeddings of $p$ and $q$ |
+| $L_\alpha(\cdot)$ | the distances below the $\alpha$ quantile (the closest 0.1%) |
+
+In plain words: a patch is normal if it has many close look-alikes in the other images, and abnormal if even its closest 0.1% are far away.
+
+**Main assumption and limit.** The paper states that the "underlying (and necessary) assumption ... is that the majority of samples (or in our case, patches) at test time are from the nominal data distribution". At 448 px an MVTec AD category has 43,008 to 171,008 test patches (paper, footnote 7), so the 0.1% quantile averages over roughly **40 to 170 nearest patches**. Consequence (our reasoning, not tested yet): a defect is detected only while **fewer look-alike defect patches than that** exist in the other images. If the **same defect repeats** on enough images (for example a systematic defect caused by a broken tool on a production line), its patches find each other as close neighbors, get a low score and are **missed**. Nothing in the method tells it that a repeated cluster is abnormal. On MVTec AD, defects vary in shape and position and cover few patches, which is why it still reaches 94.2% image AUROC; few-shot avoids the problem because "normal" is defined by verified reference images, not by the majority of the batch. The paper reports ~60 ms per image for batched zero-shot at 448 px (NVIDIA A40).
+
+## 9. Next steps
 - Image-size study (roadmap item 2): add an intermediate size (e.g. 560 px) and check whether it keeps most of 672's gain on zipper and screw.
 - Number of normal reference images (1, 2, 4, 8, 16 shots), and the variance from the choice of reference (capsule).
 - Same protocol on MVTec AD 2 and VisA.
+- Shot-count sweep (2, 4, 8, 16, all) and batched zero-shot, including a test of the repeated-defect limit: give the same defect type to a growing share of a batch and find when zero-shot stops detecting it, compared with 1-shot.
 
-## 9. Files and storage
+## 10. Files and storage
 | What | Where |
 |---|---|
 | This report, tables, figure | `experiments/2026-12-07_mvtec-1shot-reproduction/` (in git) |
