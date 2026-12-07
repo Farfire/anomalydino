@@ -123,3 +123,7 @@ No weekly experiment reports or experiment records were present during the 2026-
   - Median inference time per test image in the official runner: 99 ms (448) and 231 ms (672) on the 1g.10gb slice. PRO still pending (job 12971 queued on `prod40`).
 - 2026-12-06 14:59 +0100 — Backed up the full job 12972 run (11,017 files, 445 MB: plots, anomaly maps, metrics) from DGX HOME to git-ignored `results/mvtec-1shot-12972/`; file counts match on both sides. Five uncapped rsync attempts each died after ~40 MB when the VPN tunnel restarted; with `--bwlimit=400` the copy finished in one attempt. Added the cap to the `hubia-dgx` skill.
 - 2026-12-06 18:53 +0100 — PRO job 12971 still queued: since 2026-12-06 14:37 the admins have drained the DGX node for "Maintenance NVIDIA" (all Slurm partitions inactive, `nvidia-smi` still reports the driver/library mismatch). The job starts automatically when maintenance ends; no ETA published.
+
+## 2026-12-07 08:17 — DGX still unavailable after the NVIDIA maintenance
+- Job 12971 (PRO run, prod40) is still PENDING (`PartitionInactive`); it has not started.
+- All partitions are still inactive. The drain reason changed from "Maintenance NVIDIA - redemarrage prepare 2026-12-06" to "gres/gpu count reported lower than configured (0 < 11)": the node came back, but Slurm sees 0 of its 11 GPU (MIG) slices, so it stays drained. Admin action is needed; the job will start automatically once the GPUs are back.
