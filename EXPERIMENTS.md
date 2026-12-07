@@ -130,3 +130,9 @@ No weekly experiment reports or experiment records were present during the 2026-
 
 ## 2026-12-07 09:20 — DGX back; PRO job 12971 running
 - All Slurm partitions are `up` again (no drain reason). Job 12971 (`prod40`, full MVTec AD 1-shot, 3 seeds, 448 + 672 px, with PRO) started at about 09:06 and was RUNNING for 13:56 at 09:20. Expected wall time ~1.5 h. Results will be copied to DGX `~/anomalydino/results/mvtec-1shot-12971/`.
+
+## 2026-12-07 11:25 — Job 12971: 448 px part finished, PRO matches the paper
+- The 448 px part (15 categories x 3 seeds) finished at 11:13 (about 2 h 07 min after the 09:06 start, data staging included); 672 px started at 11:15.
+- Mean over 15 categories, mean ± std over 3 seeds (std of per-seed means), read from DGX `~/anomalydino/AnomalyDINO/results_MVTec/dinov2_vits14_448/1-shot_preprocess=agnostic_res448_full/metrics_seed=*.json`: **PRO (seg_AUPRO) 91.7 ± 0.1** (paper Table 2, 448 px: 91.7 ± 0.1), pixel AUROC 96.3 ± 0.1, image AUROC 96.5 ± 0.4 (same as job 12972).
+- Screw at 448 px: PRO 90.9 / 90.9 / 90.6 per seed (paper target 93.4 ± 0.4 is at 672 px).
+- Results not yet copied to the Mac: the job copies everything to DGX HOME `~/anomalydino/results/mvtec-1shot-12971/` when it ends.
