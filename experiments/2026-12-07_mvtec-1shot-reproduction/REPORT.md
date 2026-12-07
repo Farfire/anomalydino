@@ -107,18 +107,21 @@ Full per-category tables vs the paper: [`pro_per_category.md`](pro_per_category.
 - **448 px is the better default**: on average it loses only 1.0 PRO and 0.1 image AUROC against 672 px, at about half the inference time (114 vs 218 ms per image on an A100 3g.40gb slice).
 - **Use 672 px when defects are small or thin** (zipper, screw, transistor, cable, grid): there it gains 1–6 PRO points.
 
-## 8. Context: the authors' results for other numbers of normal images (not tested by us yet)
+## 8. Context: the authors' results for other numbers of normal images (not rerun by us)
+
+**Decision (2026-12-07): we only tested 1-shot.** For the other settings we trust the authors' figures and will not rerun them. Reason: our 1-shot run matched the paper to 0.1 points in all 15 categories, and the 2/4/8/16-shot and full-shot runs use the same script (`run_anomalydino.py`) with only the number of shots changed. Batched zero-shot uses a different script (`run_anomalydino_batched.py`) that we have not run; it will be run only if an experiment depends on it (for example the repeated-defect test below). The values below are **reported by the authors, not reproduced by us**.
+
 MVTec AD, AnomalyDINO with DINOv2 ViT-S/14, 672 px unless stated, mean of the 15 categories, in %:
 
 | Normal images per category | Image AUROC | PRO | Tested by us? | Source |
 |---|---|---|---|---|
-| **0** (batched zero-shot) | 94.2 (93.0 at 448) | not reported | ❌ | main paper, Table 4 |
+| **0** (batched zero-shot) | 94.2 (93.0 at 448) | not reported | ❌ not rerun | main paper, Table 4 |
 | **1** | 96.6 ± 0.4 | 92.7 ± 0.1 | ✅ exact match (this report) | supplement, Table 6 |
-| 2 | 96.9 ± 0.7 | 93.1 ± 0.2 | ❌ | supplement, Table 6 |
-| 4 | 97.7 ± 0.2 | 93.4 ± 0.1 | ❌ | supplement, Table 6 |
-| 8 | 98.2 ± 0.2 | 93.8 ± 0.1 | ❌ | supplement, Table 6 |
-| 16 | 98.4 ± 0.1 | 94.0 ± 0.1 | ❌ | supplement, Table 6 |
-| **All** (full-shot: 60 to 391 training images per category) | 99.5 (99.3 at 448) | 95.0 (93.9 at 448) | ❌ | supplement, Table 5 (deterministic, no std) |
+| 2 | 96.9 ± 0.7 | 93.1 ± 0.2 | ❌ not rerun | supplement, Table 6 |
+| 4 | 97.7 ± 0.2 | 93.4 ± 0.1 | ❌ not rerun | supplement, Table 6 |
+| 8 | 98.2 ± 0.2 | 93.8 ± 0.1 | ❌ not rerun | supplement, Table 6 |
+| 16 | 98.4 ± 0.1 | 94.0 ± 0.1 | ❌ not rerun | supplement, Table 6 |
+| **All** (full-shot: 60 to 391 training images per category) | 99.5 (99.3 at 448) | 95.0 (93.9 at 448) | ❌ not rerun | supplement, Table 5 (deterministic, no std) |
 
 More normal images help, but most of the gain is reached by 8 images. The official README also compares DINOv3-S/16 as the backbone: it is lower than DINOv2-S/14 at every shot count (1-shot image AUROC 93.0 at 512 px vs 96.5 at 448 px), measured "with updated dependencies (so numbers differ slightly from the paper results)".
 
@@ -150,7 +153,8 @@ In plain words: a patch is normal if it has many close look-alikes in the other 
 - Image-size study (roadmap item 2): add an intermediate size (e.g. 560 px) and check whether it keeps most of 672's gain on zipper and screw.
 - Number of normal reference images (1, 2, 4, 8, 16 shots), and the variance from the choice of reference (capsule).
 - Same protocol on MVTec AD 2 and VisA.
-- Shot-count sweep (2, 4, 8, 16, all) and batched zero-shot, including a test of the repeated-defect limit: give the same defect type to a growing share of a batch and find when zero-shot stops detecting it, compared with 1-shot.
+- No shot-count sweep: the authors' 2/4/8/16-shot and full-shot figures are used as they are (section 8).
+- Optional: test the repeated-defect limit of batched zero-shot (give the same defect type to a growing share of a batch and find when it stops being detected, compared with 1-shot). This would first need one validation run of the batched zero-shot script.
 
 ## 10. Files and storage
 | What | Where |
