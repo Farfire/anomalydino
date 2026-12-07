@@ -127,3 +127,6 @@ No weekly experiment reports or experiment records were present during the 2026-
 ## 2026-12-07 08:17 — DGX still unavailable after the NVIDIA maintenance
 - Job 12971 (PRO run, prod40) is still PENDING (`PartitionInactive`); it has not started.
 - All partitions are still inactive. The drain reason changed from "Maintenance NVIDIA - redemarrage prepare 2026-12-06" to "gres/gpu count reported lower than configured (0 < 11)": the node came back, but Slurm sees 0 of its 11 GPU (MIG) slices, so it stays drained. Admin action is needed; the job will start automatically once the GPUs are back.
+
+## 2026-12-07 09:20 — DGX back; PRO job 12971 running
+- All Slurm partitions are `up` again (no drain reason). Job 12971 (`prod40`, full MVTec AD 1-shot, 3 seeds, 448 + 672 px, with PRO) started at about 09:06 and was RUNNING for 13:56 at 09:20. Expected wall time ~1.5 h. Results will be copied to DGX `~/anomalydino/results/mvtec-1shot-12971/`.
