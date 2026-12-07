@@ -1,5 +1,5 @@
 """Summarize AnomalyDINO 1-shot image AUROC over seeds and compare with the paper.
-Usage: python scripts/summarize_mvtec_auroc.py results/<run>  -> writes reports/mvtec_1shot_auroc_<run>.md"""
+Usage: python scripts/summarize_mvtec_auroc.py results/<run> [out_dir=reports]  -> writes <out_dir>/mvtec_1shot_auroc_<run>.md"""
 import json, sys
 from pathlib import Path
 import numpy as np
@@ -31,5 +31,5 @@ for c in PAPER672:
     lines.append(f"| {c} | {f(res[448][c])} | {f(res[672][c])} | {p[0]:.1f} ± {p[1]:.1f} | {res[672][c].mean() - p[0]:+.1f} |")
 lines.append(f"| **Mean (15 categories)** | **{f(res[448]['_mean'])}** (paper {PAPER_MEAN[448][0]}) | **{f(res[672]['_mean'])}** | **{PAPER_MEAN[672][0]} ± {PAPER_MEAN[672][1]}** | **{res[672]['_mean'].mean() - PAPER_MEAN[672][0]:+.1f}** |")
 lines += ["", f"Median inference time per test image (official runner, all seeds): {res[448]['_ms']:.0f} ms at 448 px, {res[672]['_ms']:.0f} ms at 672 px."]
-out = Path(f"reports/mvtec_1shot_auroc_{run.name}.md"); out.write_text("\n".join(lines) + "\n")
+out = Path(sys.argv[2] if len(sys.argv) > 2 else "reports") / f"mvtec_1shot_auroc_{run.name}.md"; out.write_text("\n".join(lines) + "\n")
 print("\n".join(lines))

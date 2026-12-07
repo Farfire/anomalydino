@@ -1,5 +1,5 @@
 """Summarize AnomalyDINO 1-shot PRO (segmentation) over seeds and compare with the paper.
-Usage: python scripts/summarize_mvtec_pro.py results/<run>  -> writes reports/mvtec_1shot_pro_<run>.md"""
+Usage: python scripts/summarize_mvtec_pro.py results/<run> [out_dir=reports]  -> writes <out_dir>/mvtec_1shot_pro_<run>.md"""
 import json, sys
 from pathlib import Path
 import numpy as np
@@ -30,5 +30,5 @@ for c, p in PAPER672.items():
 lines.append(f"| **Mean (15 categories)** | **{f(res[448]['_mean'])}** (paper {PAPER_MEAN[448][0]} ± {PAPER_MEAN[448][1]}) | **{f(res[672]['_mean'])}** "
              f"| **{PAPER_MEAN[672][0]} ± {PAPER_MEAN[672][1]}** | **{res[672]['_mean'].mean() - PAPER_MEAN[672][0]:+.1f}** |")
 lines += ["", f"Pixel AUROC (mean of 15 categories): {f(res[448]['_pix'])} at 448 px, {f(res[672]['_pix'])} at 672 px."]
-out = Path(f"reports/mvtec_1shot_pro_{run.name}.md"); out.write_text("\n".join(lines) + "\n")
+out = Path(sys.argv[2] if len(sys.argv) > 2 else "reports") / f"mvtec_1shot_pro_{run.name}.md"; out.write_text("\n".join(lines) + "\n")
 print("\n".join(lines))

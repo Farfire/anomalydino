@@ -1,0 +1,121 @@
+# EXP-001: AnomalyDINO 1-shot reproduction on MVTec AD (448 and 672 px)
+
+| Field | Value |
+|---|---|
+| ID | EXP-001 |
+| Dates | 2026-12-06 (job 12972, detection) and 2026-12-07 (job 12971, detection + localization) |
+| Status | **Done: reproduced exactly** |
+| Roadmap item | 2: reproduce the official AnomalyDINO results; image-size to-do (448 vs 672 px) |
+| Author | Fabian Arfire, run by a coding agent |
+
+## 1. Objective
+Check that the official AnomalyDINO code reproduces the paper's 1-shot MVTec AD results for detection (image AUROC) and localization (PRO), and measure what 672 px brings over 448 px, per category and in time per image.
+
+## 2. Hypotheses
+| ID | Hypothesis | Verdict |
+|---|---|---|
+| H1 | The official code gives the paper's 1-shot image AUROC: 96.6 ± 0.4 (672 px) and 96.5 ± 0.4 (448 px). | ✅ Confirmed: 96.6 ± 0.4 and 96.5 ± 0.4 |
+| H2 | The official code gives the paper's 1-shot PRO: 92.7 ± 0.1 (672 px), 91.7 ± 0.1 (448 px), screw 93.4 ± 0.4 (672 px). | ✅ Confirmed: 92.7 ± 0.1, 91.7 ± 0.1, screw 93.4 ± 0.4; all 15 categories within 0.1 points of the supplement |
+| H3 | 672 px mainly helps categories with small or thin defects. | ✅ Confirmed: largest PRO gains on zipper, transistor, screw, cable, grid |
+| H4 | 448 px is close enough to 672 px on average (within ~1 point). | ✅ Confirmed: −1.0 PRO and −0.1 image AUROC on average, at about half the time per image |
+
+## 3. Setup
+| Item | Value |
+|---|---|
+| Method | AnomalyDINO (Damm et al., WACV 2025), official code, commit `dd35b0f1f6ff6146d196fe4efd3457a58ebcb1e0` |
+| Backbone | DINOv2 ViT-S/14 (frozen, no training) |
+| Setting | 1-shot (1 normal reference image per category), 3 seeds (seeds 0, 1, 2 pick different reference images) |
+| Preprocessing | `agnostic`, the official default ("apply masking whenever PCA-based masking works well & augment reference samples by rotations", official README): rotation augmentation for all 15 categories, PCA foreground masking for capsule, hazelnut, pill, screw and toothbrush |
+| Scoring | nearest neighbor (k = 1), cosine distance (`L2_normalized`), image score = mean of the top 1% patch distances |
+| Resolutions | shorter side 448 px and 672 px |
+| Dataset | MVTec AD (official release, SHA-256 `cf4313b1…cd3d`), 15 categories, 1,725 test images per seed (467 good, 1,258 defective), audited with 0 issues |
+| Command | `python run_anomalydino.py --dataset MVTec --shots 1 --num_seeds 3 --preprocess agnostic --resolution {448,672} --eval_segm` |
+| Job script | [`jobs/mvtec_1shot.sbatch`](../../jobs/mvtec_1shot.sbatch) |
+| Software | Python 3.12.3, PyTorch 2.15.0 (CUDA 13.2), faiss-gpu 1.14.1, OpenCV 4.11.0, scikit-learn 1.9.1 |
+| Paper reference | Detection and PRO per category: WACV 2025 supplement, Table 6 (672 px). 448 px means: main paper, Table 2. |
+
+## 4. Runs and hardware
+| | Job 12971 (main run) | Job 12972 (detection only) |
+|---|---|---|
+| Date | 2026-12-07, 09:06 to 13:08 | 2026-12-06, 13:08 to 14:13 |
+| **Wall time** | **4 h 02 min** (448 px: ~2 h 07 min incl. data staging; 672 px: ~1 h 53 min) | **1 h 05 min** (both resolutions) |
+| Metrics | image AUROC, pixel AUROC, **PRO** | image AUROC only (`--no-eval_segm`) |
+| Machine | HubIA DGX A100 (CentraleSupélec), Slurm partition `prod40` | same DGX, partition `prod10` |
+| GPU | NVIDIA A100-SXM4-80GB, **MIG slice 3g.40gb** (3/7 of one A100, 40 GB) | MIG slice **1g.10gb** (1/7 of one A100, 10 GB) |
+| CPU / RAM allocated | 16 cores of an AMD EPYC 7742 / 60 GB | 4 cores / 15 GB |
+| Peak RAM used | 34.7 GB | 5.0 GB |
+| Images processed | 10,350 (1,725 × 3 seeds × 2 resolutions) | 10,350 |
+
+The first attempt with PRO (job 12967, `prod10`) was killed out of memory: PRO scoring needs more than the 15 GB of that partition. Job 12971 waited ~18 h in the queue because of a DGX outage (NVIDIA driver maintenance, 2026-12-06 14:37 to 2026-12-07 ~09:05).
+
+## 5. Results
+### 5.1 Mean over the 15 categories (mean ± std over 3 seeds, %)
+| Metric | Ours 448 px | Paper 448 px | Ours 672 px | Paper 672 px |
+|---|---|---|---|---|
+| **Image AUROC** (detection) | **96.5 ± 0.4** | 96.5 ± 0.4 | **96.6 ± 0.4** | 96.6 ± 0.4 |
+| **PRO** (localization) | **91.7 ± 0.1** | 91.7 ± 0.1 | **92.7 ± 0.1** | 92.7 ± 0.1 |
+| Pixel AUROC | 96.3 ± 0.1 | not compared | 96.8 ± 0.1 | not compared |
+
+Full per-category tables vs the paper: [`pro_per_category.md`](pro_per_category.md) (job 12971) and [`auroc_per_category.md`](auroc_per_category.md) (job 12972; job 12971 gives the same image AUROC).
+
+### 5.2 Time per image
+| Measure | 448 px | 672 px | Source |
+|---|---|---|---|
+| **Inference per test image, median** (features + nearest-neighbor search + score, as logged by the official runner) | **114 ms** (mean 113, p95 129) | **218 ms** (mean 219, p95 232) | job 12971, 3g.40gb, 5,175 images per resolution |
+| Same, on the smaller 1g.10gb slice | 99 ms (mean 133, p95 226) | 231 ms (mean 254, p95 352) | job 12972 |
+| Memory-bank build per category (1 reference image), median | 0.8 s | 1.7 s | both jobs |
+| **Wall time per test image incl. PRO evaluation** | ~1.5 s | ~1.3 s | job 12971 wall time / 5,175 |
+| Wall time per test image, detection only | ~0.38 s (both resolutions together) | | job 12972 |
+
+**672 px costs ~1.9× the inference time of 448 px.** The full run is dominated by the PRO evaluation on the CPU, not by the model.
+
+### 5.3 Effect of 672 px vs 448 px, per category (mean of 3 seeds, percentage points)
+![Gain from 672 px over 448 px](resolution_gain.png)
+
+*Real data from job 12971. Blue: PRO gain; orange: image AUROC gain. Bars to the right mean 672 px is better.*
+
+| Category | PRO 448 | PRO 672 | **Δ PRO** | AUROC 448 | AUROC 672 | **Δ AUROC** |
+|---|---|---|---|---|---|---|
+| zipper | 83.2 | 89.2 | **+6.0** | 98.9 | 97.4 | −1.5 |
+| transistor | 64.4 | 67.3 | **+2.9** | 90.9 | 90.9 | 0.0 |
+| screw | 90.8 | 93.4 | **+2.7** | 89.2 | 93.2 | **+4.0** |
+| cable | 88.2 | 89.4 | **+1.2** | 91.6 | 92.7 | **+1.1** |
+| grid | 96.1 | 97.2 | **+1.1** | 99.2 | 99.1 | −0.1 |
+| wood | 93.9 | 94.7 | +0.8 | 98.8 | 98.0 | −0.8 |
+| pill | 96.7 | 97.3 | +0.6 | 92.3 | 93.7 | **+1.4** |
+| capsule | 96.6 | 97.1 | +0.6 | 90.0 | 90.2 | +0.2 |
+| metal_nut | 93.8 | 94.2 | +0.4 | 99.9 | 99.9 | 0.0 |
+| leather | 97.9 | 97.9 | +0.1 | 100.0 | 100.0 | 0.0 |
+| hazelnut | 97.4 | 97.4 | 0.0 | 98.0 | 97.5 | −0.5 |
+| carpet | 97.9 | 97.8 | 0.0 | 100.0 | 100.0 | 0.0 |
+| bottle | 96.1 | 95.9 | −0.2 | 99.5 | 99.7 | +0.3 |
+| toothbrush | 94.3 | 94.0 | −0.3 | 99.6 | 97.4 | **−2.2** |
+| tile | 88.6 | 88.0 | −0.6 | 100.0 | 100.0 | 0.0 |
+| **Mean** | **91.7** | **92.7** | **+1.0** | **96.5** | **96.6** | **+0.1** |
+
+## 6. Observations
+1. **Exact match.** Every per-category PRO at 672 px equals the supplement's Table 6 to 0.1 points, and so does every mean. The official seeds select the same reference images as the authors, so the results are deterministic.
+2. **672 px helps localization of small or thin defects**: zipper (+6.0 PRO), transistor (+2.9), screw (+2.7), cable (+1.2), grid (+1.1).
+3. **672 px helps detection only on screw (+4.0), pill (+1.4) and cable (+1.1)**, and hurts it on toothbrush (−2.2), zipper (−1.5) and wood (−0.8). On average it changes image AUROC by only +0.1.
+4. **Textures (carpet, leather, tile) and large objects (bottle, hazelnut) gain nothing** from 672 px.
+5. **Transistor is the weak spot** (PRO 64–67%). Hypothesis, not tested: its defects include missing or misplaced parts, which a nearest-neighbor patch comparison may localize poorly.
+6. **Capsule detection is unstable across reference images** (paper: 90.2 ± 5.5); the choice of the single reference image matters in 1-shot.
+7. PRO evaluation needs a lot of RAM (34.7 GB peak) and CPU time; it does not fit the 15 GB `prod10` partition.
+
+## 7. Conclusion
+- **The AnomalyDINO 1-shot MVTec AD results are reproduced exactly**, for both detection (image AUROC 96.6 / 96.5) and localization (PRO 92.7 / 91.7) at 672 / 448 px. Our setup (data, code, DGX environment, metrics) can be trusted as the baseline for the next experiments.
+- **448 px is the better default**: on average it loses only 1.0 PRO and 0.1 image AUROC against 672 px, at about half the inference time (114 vs 218 ms per image on an A100 3g.40gb slice).
+- **Use 672 px when defects are small or thin** (zipper, screw, transistor, cable, grid): there it gains 1–6 PRO points.
+
+## 8. Next steps
+- Image-size study (roadmap item 2): add an intermediate size (e.g. 560 px) and check whether it keeps most of 672's gain on zipper and screw.
+- Number of normal reference images (1, 2, 4, 8, 16 shots), and the variance from the choice of reference (capsule).
+- Same protocol on MVTec AD 2 and VisA.
+
+## 9. Files and storage
+| What | Where |
+|---|---|
+| This report, tables, figure | `experiments/2026-12-07_mvtec-1shot-reproduction/` (in git) |
+| Raw outputs (metrics JSON, per-image CSV, anomaly maps), git-ignored | Mac `results/mvtec-1shot-12971/` (437 MB, 11,017 files) and `results/mvtec-1shot-12972/`; DGX `~/anomalydino/results/<run>/` |
+| Scripts | [`scripts/summarize_mvtec_pro.py`](../../scripts/summarize_mvtec_pro.py), [`scripts/summarize_mvtec_auroc.py`](../../scripts/summarize_mvtec_auroc.py), [`scripts/plot_resolution_gain.py`](../../scripts/plot_resolution_gain.py) |
+| Chronological log | [`EXPERIMENTS.md`](../../EXPERIMENTS.md), entries from 2026-12-06 11:07 to 2026-12-07 13:20 |

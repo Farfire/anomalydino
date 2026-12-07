@@ -8,6 +8,7 @@ Project-only rules and facts go here. Global rules: ~/.agents/AGENTS.md.
 ## Experiment records
 - The global append-only logging rule applies here: after every experiment, run, benchmark or investigation, append a timestamped (`YYYY-MM-DD HH:MM`) recap to `EXPERIMENTS.md`.
 - Project addition: for runs on the DGX, also record the Slurm job ID, partition/GPU slice, code commit, and where outputs were copied in HOME.
+- **One dated folder per finished experiment:** `experiments/YYYY-MM-DD_<short-name>/REPORT.md` with, in order: objective, hypotheses (with verdicts), setup, runs and hardware (job IDs, wall time, GPU slice, CPU/RAM), results (tables, time per image), observations, conclusion, next steps, files. Put its small tables and figures in the same folder; raw outputs stay git-ignored in `results/<run>/`. Then add one row (ID `EXP-NNN`, date, key result, link) to the "Experiment reports" table at the top of `EXPERIMENTS.md`. Template: `experiments/2026-12-07_mvtec-1shot-reproduction/REPORT.md`.
 
 ## Data
 - MVTec AD (official, CC BY-NC-SA 4.0, non-commercial) is extracted at `data/mvtec_ad/` (read-only files); the original archive is `data/archives/mvtec_anomaly_detection.tar.xz`. `data/` is git-ignored: never commit data.

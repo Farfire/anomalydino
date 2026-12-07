@@ -2,6 +2,14 @@
 
 No weekly experiment reports or experiment records were present during the 2026-12-03 review. This index is the root record until weekly reports are established; it links no separate records yet.
 
+## Experiment reports (one dated folder per experiment)
+
+Each finished experiment has a folder `experiments/YYYY-MM-DD_<short-name>/` with a `REPORT.md` (objective, hypotheses, setup, runs and hardware, results, conclusion) plus its small tables and figures. Raw outputs stay git-ignored in `results/<run>/`. The chronological log below keeps the step-by-step details.
+
+| ID | Date | Experiment | Key result | Report |
+|---|---|---|---|---|
+| EXP-001 | 2026-12-07 | AnomalyDINO 1-shot reproduction on MVTec AD, 448 vs 672 px | Paper reproduced exactly: image AUROC 96.6 / 96.5, PRO 92.7 / 91.7 (672 / 448 px); 448 px is ~2× faster for −1.0 PRO | [REPORT](experiments/2026-12-07_mvtec-1shot-reproduction/REPORT.md) |
+
 ## Project setup evidence
 
 - 2026-11-28 22:31 +0100 — Commit [`2751226`](https://github.com/Farfire/anomalydino/commit/27512267f9eff1530aee5d093ae2510ad04e5eb1) created the project scaffolding (`.gitignore`, `AGENTS.md`, `CLAUDE.md`). It contains no experiment results.
@@ -117,7 +125,7 @@ No weekly experiment reports or experiment records were present during the 2026-
 
 ## Result: AnomalyDINO 1-shot image AUROC reproduced exactly (job 12972)
 
-- 2026-12-06 14:16 +0100 — Slurm job **12972** (`prod10`, A100 1g.10gb slice, 65 min wall time, COMPLETED), official AnomalyDINO commit `dd35b0f`, DINOv2 ViT-S/14, agnostic preprocessing, 1-shot, 3 seeds, 448 and 672 px, image-level metrics only (`--no-eval_segm`). Outputs: DGX `~/anomalydino/results/mvtec-1shot-12972/`; metrics and timings pulled to `results/mvtec-1shot-12972/`; summary [`reports/mvtec_1shot_auroc_mvtec-1shot-12972.md`](reports/mvtec_1shot_auroc_mvtec-1shot-12972.md) from [`scripts/summarize_mvtec_auroc.py`](scripts/summarize_mvtec_auroc.py).
+- 2026-12-06 14:16 +0100 — Slurm job **12972** (`prod10`, A100 1g.10gb slice, 65 min wall time, COMPLETED), official AnomalyDINO commit `dd35b0f`, DINOv2 ViT-S/14, agnostic preprocessing, 1-shot, 3 seeds, 448 and 672 px, image-level metrics only (`--no-eval_segm`). Outputs: DGX `~/anomalydino/results/mvtec-1shot-12972/`; metrics and timings pulled to `results/mvtec-1shot-12972/`; summary [`experiments/2026-12-07_mvtec-1shot-reproduction/auroc_per_category.md`](experiments/2026-12-07_mvtec-1shot-reproduction/auroc_per_category.md) (moved there on 2026-12-07) from [`scripts/summarize_mvtec_auroc.py`](scripts/summarize_mvtec_auroc.py).
   - **Mean image AUROC: 96.6 ± 0.4 at 672 px (paper 96.6 ± 0.4) and 96.5 ± 0.4 at 448 px (paper 96.5 ± 0.4).** All 15 per-category means and stds at 672 px match the supplement's Table 6 to 0.1 points. **Screw: 93.2 ± 0.3 at 672 px (paper 93.2 ± 0.3), but 89.2 ± 0.9 at 448 px.**
   - 672 vs 448: screw +4.0, pill +1.4, cable +1.1 (small defects benefit), but toothbrush −2.2, zipper −1.5, wood −0.8; the category mean barely changes (+0.1).
   - Median inference time per test image in the official runner: 99 ms (448) and 231 ms (672) on the 1g.10gb slice. PRO still pending (job 12971 queued on `prod40`).
@@ -139,7 +147,12 @@ No weekly experiment reports or experiment records were present during the 2026-
 
 ## 2026-12-07 13:20 — Job 12971 done: PRO reproduced exactly at 448 and 672 px
 - Slurm job **12971** (`prod40`, A100 MIG 3g.40gb, 16 CPUs), official AnomalyDINO commit `dd35b0f`, DINOv2 ViT-S/14, agnostic preprocessing, 1-shot, 3 seeds, 448 and 672 px, with segmentation metrics. COMPLETED, wall time **4 h 02 min** (09:06 to 13:08; 448 px part ~2 h 07 min including data staging, 672 px ~1 h 53 min). Delayed ~18 h by the DGX outage (NVIDIA driver maintenance, then GPUs undetected until ~09:05).
-- Outputs: DGX `~/anomalydino/results/mvtec-1shot-12971/` (441 MB), pulled to `results/mvtec-1shot-12971/` (11,017 files). Summary [`reports/mvtec_1shot_pro_mvtec-1shot-12971.md`](reports/mvtec_1shot_pro_mvtec-1shot-12971.md) from [`scripts/summarize_mvtec_pro.py`](scripts/summarize_mvtec_pro.py).
+- Outputs: DGX `~/anomalydino/results/mvtec-1shot-12971/` (441 MB), pulled to `results/mvtec-1shot-12971/` (11,017 files). Summary [`experiments/2026-12-07_mvtec-1shot-reproduction/pro_per_category.md`](experiments/2026-12-07_mvtec-1shot-reproduction/pro_per_category.md) (moved there on 2026-12-07) from [`scripts/summarize_mvtec_pro.py`](scripts/summarize_mvtec_pro.py).
 - **PRO (mean of 15 categories, mean ± std over 3 seeds): 92.7 ± 0.1 at 672 px (paper 92.7 ± 0.1), 91.7 ± 0.1 at 448 px (paper 91.7 ± 0.1).** Every per-category 672 px PRO matches supplement Table 6 to 0.1 points, including **screw 93.4 ± 0.4** (paper 93.4 ± 0.4). Image AUROC again 96.6 ± 0.4 (672) and 96.5 ± 0.4 (448), as in job 12972. Pixel AUROC 96.8 ± 0.1 (672), 96.3 ± 0.1 (448).
 - 448 vs 672 px for PRO: 672 helps most on zipper (+6.0), screw (+2.6), transistor (+2.9), grid (+1.1) and cable (+1.2); 448 is slightly better on tile (+0.6), toothbrush (+0.3) and bottle (+0.2). Mean gain of 672: +1.0 PRO, at ~1.9x the inference time (median 114 vs 218 ms per image on the 3g.40gb slice).
 - Conclusion: the official 1-shot MVTec AD results (detection and localization) are reproduced exactly; the reproduction step of the roadmap is complete.
+
+## 2026-12-07 13:50 — EXP-001 report and experiment-folder structure
+- Wrote [`experiments/2026-12-07_mvtec-1shot-reproduction/REPORT.md`](experiments/2026-12-07_mvtec-1shot-reproduction/REPORT.md): hypotheses H1–H4 (all confirmed), setup, jobs 12971/12972 with hardware and wall times, mean and per-category results, time per image, 448 vs 672 px per category, conclusion. Added the figure `resolution_gain.png` (real data, [`scripts/plot_resolution_gain.py`](scripts/plot_resolution_gain.py)).
+- Moved the two per-category tables into that folder (`pro_per_category.md`, `auroc_per_category.md`) and updated their links above; the summary scripts now take an optional output folder.
+- New structure: one `experiments/YYYY-MM-DD_<short-name>/` folder per finished experiment, indexed in the "Experiment reports" table at the top of this file; rule added to `AGENTS.md`.
