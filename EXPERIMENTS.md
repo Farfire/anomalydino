@@ -180,3 +180,13 @@ Each finished experiment has a folder `experiments/YYYY-MM-DD_<short-name>/` wit
 - Caveat: the lighting sets differ by category (fruit_jelly has no shift_2/shift_3; vial also has shift_4), so the shift rows average different categories.
 - Suspicious: wallplugs image AUROC 16.7 (seed 0) and can 38-40 (seed 0), below chance; to investigate before the report.
 - B (13163, 16 and 1000 shots) pending on prod80 (Resources); C, E, S wait on dependencies. Outputs not yet copied to HOME results (copied at job end).
+
+### 2026-12-08 10:45 — Why AnomalyDINO 1-shot scores low on MVTec AD 2 (findings, job 13162 seeds 0-1)
+- **Dataset in use:** MVTec AD 2, `test_public` split (the only split with labels), 8 categories x 6 lighting conditions; reference images from `train/good` (regular lighting). Not MVTec AD.
+- **Not a code bug (checked):** wallplugs and can have varied per-image scores (no NaN or constant scores); normal images simply score higher than defective ones. Example, wallplugs regular seed 0: mean score good 0.273 vs bad 0.218; can seed 0: good 0.408 vs bad 0.375. Custom-dataset preprocessing = rotation on, masking off (`src/utils.py` `get_dataset_info`).
+- **Finding 1, defects are tiny compared with a patch:** at 448 px the image is downscaled so one DINOv2 patch covers about 32x32 original pixels (can, 2232x1024 image -> 32x69 patch map). Can defect 000 = 0.003% of the image (about 1/15 of one patch); sheet_metal 0.26%, walnuts 0.25%, wallplugs 0.40%, vial 1.07% (vial is the best category, PRO about 90).
+- **Finding 2, normal variation is larger than the defect signal with 1 reference:** can shows a different side of its label in each image, so a normal can that shows another side than the single reference scores high (figure: normal 0.504 > defect 0.331). Wallplugs are random piles of many parts. Hypothesis (not yet tested): more reference shots fix part of this.
+- **Finding 3, seed variance is large at 1 shot:** the seed picks which training image is the reference. can image AUROC 38.3 (seed 0) vs 51.1 (seed 1); wallplugs 16.7 vs 52.7.
+- **Finding 4, lighting barely matters:** at most -3.1 AUROC and -2.2 PRO vs regular (see 10:25 entry).
+- **Metric caveat:** our PRO uses a 30% false-positive limit (as for MVTec AD); the MVTec AD 2 benchmark uses AU-PRO up to 5% because defects are small, so our PRO is not directly comparable to published MVTec AD 2 numbers. A secondary source (SuperAD, arXiv 2505.19750) quotes EfficientAD 58.7% and PatchCore 53.8% AU-PRO_0.05 on the private set; not checked against the original paper yet.
+- Figure: `reports/figures/ad2_examples.png` (script `scripts/plot_ad2_examples.py`, inputs pulled to git-ignored `data/ad2_samples/`).
