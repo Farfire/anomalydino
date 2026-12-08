@@ -190,3 +190,9 @@ Each finished experiment has a folder `experiments/YYYY-MM-DD_<short-name>/` wit
 - **Finding 4, lighting barely matters:** at most -3.1 AUROC and -2.2 PRO vs regular (see 10:25 entry).
 - **Metric caveat:** our PRO uses a 30% false-positive limit (as for MVTec AD); the MVTec AD 2 benchmark uses AU-PRO up to 5% because defects are small, so our PRO is not directly comparable to published MVTec AD 2 numbers. A secondary source (SuperAD, arXiv 2505.19750) quotes EfficientAD 58.7% and PatchCore 53.8% AU-PRO_0.05 on the private set; not checked against the original paper yet.
 - Figure: `reports/figures/ad2_examples.png` (script `scripts/plot_ad2_examples.py`, inputs pulled to git-ignored `data/ad2_samples/`).
+
+### 2026-12-08 10:50 — AD 2 queue replaced; Slack progress reporter
+- Decision (Fabian): keep 1-shot with 3 seeds (job 13162, nearly done), then 4-shot and 16-shot with 1 seed on all 8 categories x all lighting conditions. Dropped: 672 px (gained only +0.1 AUROC on MVTec AD), 1000-shot, private-set export (postponed until the best shot count is known).
+- Cancelled 13163 (16+1000 shot), 13164 (672 px), 13165 (export), 13166 (old summary). Submitted 13285 (4+16 shot, 1 seed, 448 px, prod80 full A100, tag lshots) and 13286 (summary after 13162 + 13285).
+- Timing observation from 13162's log: inference is fast (0.15 s/image, 6.5 images/s); about 90% of the ~77 min per seed goes to evaluation (PRO sorts ~110 M pixel scores per object at full resolution). So more shots barely change run time; fewer categories or lighting conditions would.
+- `jobs/ad2_progress_slack.sh`: plain script, launchd on the Mac every 15 min (`~/Library/LaunchAgents/com.fabian.ad2-progress.plist`), posts to Slack #anomalydino: state, % done, ETA, and a stuck warning if no part finished and the log was silent for >15 min. Takes no action; stops itself when no AD 2 job is left. Needs the Mac awake and the DGX reachable.
