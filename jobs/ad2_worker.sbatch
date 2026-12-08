@@ -32,9 +32,15 @@ run_unit() {  # $1 kind $2 model $3 shots $4 seed $5 object $6 src ; $u unit nam
   if [ "$1" = run ]; then
     ln -s $D/$5 $W/data/$5
     local RES=448; [[ $2 == dinov3* ]] && RES=512  # same 32 patches per short side (448/14 = 512/16)
-    (cd $W && python $P/AnomalyDINO/run_anomalydino.py --dataset MVTecAD2 --data_root $W/data --model_name $2 \
-       --shots $3 --just_seed $4 --preprocess agnostic --resolution $RES --eval_clf --no-eval_segm \
-       --no-save_examples --warmup_iters 0 --tag u) || return 1
+    # faiss on GPU runs out of the 10 GB slice for big memory banks: CPU search for >= 32 refs, and as a fallback
+    local args="--dataset MVTecAD2 --data_root $W/data --model_name $2 --shots $3 --just_seed $4 --preprocess agnostic
+       --resolution $RES --eval_clf --no-eval_segm --no-save_examples --warmup_iters 0 --tag u"
+    local cpu=""; [ "$3" -ge 32 ] && cpu=--faiss_on_cpu
+    if ! (cd $W && python $P/AnomalyDINO/run_anomalydino.py $args $cpu); then
+      [ -n "$cpu" ] && return 1
+      echo "GPU faiss failed, retrying with --faiss_on_cpu"; rm -rf $W/results_MVTecAD2
+      (cd $W && python $P/AnomalyDINO/run_anomalydino.py $args --faiss_on_cpu) || return 1
+    fi
     R=$(ls -d $W/results_MVTecAD2/*/*-shot*_u | head -1)
   else
     R=$6
