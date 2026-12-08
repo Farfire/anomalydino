@@ -22,6 +22,7 @@ release_stale() {  # claims of jobs that are no longer running and never finishe
   for c in $OUT/claims/*; do
     [ -e "$c" ] || continue; u=$(basename $c); [[ "$u" == *.failed-* ]] && continue
     [ -f $OUT/done/$u.json ] && continue
+    [ $(( $(date +%s) - $(stat -c %Y $c) )) -lt 300 ] && continue  # just claimed: its job id may not be written yet
     [[ "$live" == *" $(cat $c/job 2>/dev/null) "* ]] || rm -rf "$c"
   done
 }
@@ -66,7 +67,7 @@ while true; do
     echo $SLURM_JOB_ID > $OUT/claims/$u/job; picked=1
     echo "=== UNIT $u $(date '+%F %T')"
     s=$(date +%s)
-    if run_unit "$kind" "$model" "$shots" "$seed" "$obj" "$src" > $OUT/logs/$u.log 2>&1; then
+    if run_unit "$kind" "$model" "$shots" "$seed" "$obj" "$src" >> $OUT/logs/$u.log 2>&1; then
       echo "=== DONE $u $(( $(date +%s) - s ))s"
     else
       echo "=== FAIL $u (see logs/$u.log)"; rm -rf $OUT/claims/$u
