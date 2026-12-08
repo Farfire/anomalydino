@@ -211,3 +211,8 @@ Each finished experiment has a folder `experiments/YYYY-MM-DD_<short-name>/` wit
 - Fabian could not see the defects under the drawn contours. New `reports/figures/ad2_clean_grid.png` (`scripts/plot_ad2_clean_grid.py`): normal | defective | plain zoom, nothing drawn. The 10 raw images are copied with readable names to git-ignored `data/ad2_samples/clean/`.
 - Visual reading: can defect is a few pixels and practically invisible even at full resolution; wallplugs = a small notch on one plug among ~40; fabric = a tiny red speck in the pattern; walnuts = a crack that looks like natural shell texture; vial = large dark blob (easy).
 - Job 13285 (4+16 shot, all 47 objects, prod80 full A100) started about 12:35. Also submitted 13313: same shots, normal lighting only (8 objects, layout `ad2_layout/regular`), prod10 1g.10gb, 4 CPU, 15 GB RAM, tag `reg`, to test whether a small slice is enough.
+
+### 2026-12-08 16:00 — MVTec AD 2 4-shot result (job 13285, first half, 1 seed)
+- 4-shot finished at about 15:50 (13285 started about 13:07 on a full A100; the 4-shot half took about 2h45 for 47 objects). 16-shot half running, expected end about 18:40.
+- 4-shot image AUROC / PRO (mean over categories): regular 75.2 / 62.9 (1-shot: 67.7 / 60.8), overexposed 73.3 / 62.7, underexposed 76.2 / 61.7, shift_1 72.4 / 61.4, shift_2 69.2 / 61.2, shift_3 68.8 / 61.2. More references help image-level detection (+7.5 AUROC under regular light) much more than localisation (+2.1 PRO).
+- Per category, regular light, image AUROC: fruit_jelly 91, vial 87, walnuts 84, sheet_metal 83, rice 78, fabric 75, can 57, wallplugs 47 (still at chance).
