@@ -216,3 +216,9 @@ Each finished experiment has a folder `experiments/YYYY-MM-DD_<short-name>/` wit
 - 4-shot finished at about 15:50 (13285 started about 13:07 on a full A100; the 4-shot half took about 2h45 for 47 objects). 16-shot half running, expected end about 18:40.
 - 4-shot image AUROC / PRO (mean over categories): regular 75.2 / 62.9 (1-shot: 67.7 / 60.8), overexposed 73.3 / 62.7, underexposed 76.2 / 61.7, shift_1 72.4 / 61.4, shift_2 69.2 / 61.2, shift_3 68.8 / 61.2. More references help image-level detection (+7.5 AUROC under regular light) much more than localisation (+2.1 PRO).
 - Per category, regular light, image AUROC: fruit_jelly 91, vial 87, walnuts 84, sheet_metal 83, rice 78, fabric 75, can 57, wallplugs 47 (still at chance).
+
+### 2026-12-08 19:00 — Investigation: VLM object detection (Roboflow RF-ODv2) and AnomalyDINO paper takeaways
+- No experiment run. Read Roboflow's RF-ODv2 post (Skalski, 2026-12-03) and "Best VLMs for Object Detection" (2026-11-27): general VLMs get a fixed class list in the prompt and return boxes + labels as text, no task-specific training; scored by mAP@50 against mask-derived boxes. Weak spots reported: small objects (best ~23% mAP on the smallest), recall 56-72% at low effort, 17-60 s per image via API. Prompt, coordinate format and confidence scoring are not published.
+- Confirmed the AnomalyDINO GitHub repo (dammsi/AnomalyDINO) holds no PDF; the README links arXiv 2405.14529; the WACV 2025 PDF is on CVF Open Access.
+- Paper takeaways relevant here: masking + rotation preprocessing ~+2% AUROC; top-1% mean distance beats max; 448 px best speed/accuracy; ViT-S best on single-object MVTec AD, larger ViTs better on multi-object VisA; fails on semantic/logical anomalies (Cable swap AUROC 50.2%).
+- Idea for wallplugs (still at chance, 47 AUROC at 4-shot): object-centric crops (detect or segment each plug, crop, run AnomalyDINO per crop against a bank of normal plug crops). Proposal only, not run.
