@@ -259,3 +259,8 @@ Each finished experiment has a folder `experiments/YYYY-MM-DD_<short-name>/` wit
 - Job 13367 (prod40 3g.40gb, 04:25-04:42, worker `RES_OVERRIDE=672`, 24 units; 13368/13369 on prod10 stayed pending and were cancelled). 0.54 s per test image (median).
 - Mean over 8 categories, 448 → 672 px: image AUROC 72.6 ± 2.7 → 73.4 ± 2.1 (within noise), AU-PRO 30% 62.8 → 64.6, AU-PRO 5% 41.1 → 43.1, pixel AUROC 89.8 → 90.3.
 - Per category (image AUROC; AU-PRO 5%): wallplugs 43.3 → 46.4; 10.7 → **24.1**; fabric 61.0 → 56.0; 19.1 → **30.7**; rice **78.7 → 89.5**; 57.5 → 54.1; vial 86.7 → 92.0; 72.6 → 74.8; walnuts 81.8 → 82.2; 59.3 → 64.6; sheet_metal **88.3 → 77.8**; 50.6 → 43.0; can 49.4 → 52.2; 12.7 → 5.7; fruit_jelly 91.6 → 90.7; 46.3 → 47.5. Higher resolution mainly helps **localization of small defects** (wallplugs, fabric), not detection on average. Started 896 px (job 13370) to test the trend.
+
+### 2026-12-09 05:30 — Resolution 896 px (4 refs, 3 seeds, regular light)
+- Job 13370 (prod40 3g.40gb, 04:43-05:25, 24 units), 1.03 s per test image (median).
+- 448 / 672 / 896 px, mean over 8 categories: image AUROC 72.6 / 73.4 / 70.7 (flat within noise); **AU-PRO 5% 41.1 / 43.1 / 46.7**; AU-PRO 30% 62.8 / 64.6 / 68.8; pixel AUROC 89.8 / 90.3 / 90.6. Localization improves steadily with resolution, detection does not.
+- Per category, image AUROC / AU-PRO 5% at 448 → 896: fabric 61.0 / 19.1 → 48.7 / **45.6**; wallplugs 43.3 / 10.7 → 51.1 / **29.0**; walnuts 81.8 / 59.3 → 84.2 / 68.7; vial 86.7 / 72.6 → 95.1 / 73.4; sheet_metal 88.3 / 50.6 → 72.8 / 47.1; can 49.4 / 12.7 → 48.3 / 6.5. Started 1120 px (job 13371) to see where the localization gain stops.
