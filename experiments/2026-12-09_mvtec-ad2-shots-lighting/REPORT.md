@@ -185,7 +185,21 @@ Per category, image AUROC / AU-PRO 5% (mean of 3 seeds):
 
 **Resolution is the strongest lever for localization:** AU-PRO 5% rises from 41.1 (448 px) to 46.7 (896 px) and 47.6 (1120 px), mainly from fabric (19 → 58) and wallplugs (11 → 29), whose defects then cover several patches. **Detection does not improve** (70.7 to 73.4, within seed noise), and sheet_metal gets worse. 896 px gives most of the localization gain at half the time of 1120 px. Jobs 13367 (672), 13370 (896), 13372 (1120), prod40 3g.40gb, 04:25 to 06:50.
 
-### 6.7 Context: published MVTec AD 2 baselines (not directly comparable)
+### 6.7 Image score rule (post-hoc, no new inference)
+The image score is computed from the saved patch-distance maps ([`jobs/ad2_image_score.py`](../../jobs/ad2_image_score.py), job 13374, 616 units of the night runs; the default rule reproduces the stored AUROC in all 616). Image AUROC, normal light, mean over 8 categories and the seeds available in these runs:
+
+| Setting | top 1% (default) | top 0.1% | top 5% | max | max of blurred map |
+|---|---|---|---|---|---|
+| 4 refs, 448 px (seeds 1-2) | 71.3 | **73.5** | 68.9 | 73.2 | 71.7 |
+| 4 refs, 672 px | 73.4 | **76.8** | 68.6 | 75.5 | 73.2 |
+| 4 refs, 896 px | 70.7 | 74.1 | 66.7 | **75.0** | 74.2 |
+| 4 refs, 1120 px | 71.2 | 74.1 | 67.3 | **74.3** | 72.2 |
+| 16 refs, 448 px (seeds 1-2) | 71.9 | **73.2** | 68.0 | **73.2** | 72.6 |
+| 32 refs, 448 px | 70.9 | **73.8** | 67.8 | 73.6 | 72.0 |
+
+Averaging fewer patches (top 0.1% or the max) gains 1.3 to 3.4 points at every setting, and more at high resolution: at 896 px the top 1% covers ~160 patches, far more than a tiny defect. ⚠️ **This rule was chosen after looking at test results**, so these gains are optimistic; they must be confirmed on data not used for the choice (MVTec AD 2 `test_private` through the server, or MVTec AD). DINOv3 gains almost nothing from it.
+
+### 6.8 Context: published MVTec AD 2 baselines (not directly comparable)
 The MVTec AD 2 paper ([arXiv 2503.21622](https://arxiv.org/abs/2503.21622)) reports AU-PRO 5% on the **private** test set with **all** training images: mean 20 to 31% at 256 × 256 input (Table VII; e.g. EfficientAD 30.8, PatchCore 28.8), and up to 62.3% (PatchCore) at half the original resolution (Table XI). It states that "All methods achieve less than 31% segmentation performance on the TESTpriv of MVTec AD 2" at the default size. Our 41 to 43% AU-PRO 5% with 4 to 32 references is on `test_public`, so it is indicative only; a fair comparison needs a submission of `test_private` maps to the evaluation server.
 
 ## 7. Observations
@@ -207,7 +221,7 @@ The MVTec AD 2 paper ([arXiv 2503.21622](https://arxiv.org/abs/2503.21622)) repo
 - **Higher resolution fixes localization, not detection**: 896 px raises AU-PRO 5% from 41 to 47 (fabric 19 → 46) at ~2.5× the time per image; image AUROC stays ~71 to 73. Detection on can and wallplugs needs a different idea (object-centric crops, a different image score).
 
 ## 9. Next steps
-- Use 896 px for localization; test a different image-level score (for example the max over a smoothed map, or top 0.1% instead of top 1%) since higher resolution improved maps but not image scores.
+- Use 896 px for localization, and validate the top 0.1% image score (section 6.7) on data not used to choose it; the best post-hoc combination is 672 px + top 0.1% (76.8 image AUROC).
 - Object-centric crops for wallplugs (one plug per crop) to remove the pile-layout variation.
 - Submit `test_private` maps (best setting: 16 references) to the MVTec benchmark server for a fair comparison with the paper's baselines (needs Fabian's go: it publishes results).
 - Upstream the memory-light evaluator (it makes MVTec AD 2 evaluation feasible on small GPUs).
