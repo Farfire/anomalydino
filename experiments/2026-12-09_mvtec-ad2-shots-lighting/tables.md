@@ -79,3 +79,25 @@ Paired per category and seed, then averaged; mean ± std over seeds.
 | all | off | 71.6 (n=1) | 65.8 (n=1) | 43.2 (n=1) | 91.4 (n=1) |
 
 All training images, rotation off, per category (image AUROC / AU-PRO 5%): can 47.2 / 14.4, fabric 57.6 / 17.6, fruit_jelly 86.7 / 46.1, rice 78.1 / 60.3, sheet_metal 85.0 / 52.0, vial 94.7 / 79.6, wallplugs 38.0 / 14.4, walnuts 85.3 / 61.5
+
+## Resolution (DINOv2, 4 refs, normal light, mean ± std over seeds)
+
+| Short side (px) | Patches per short side | Image AUROC | AU-PRO 30% | AU-PRO 5% | Pixel AUROC | s/image |
+|---|---|---|---|---|---|---|
+| 448 | 32 | 72.6 ± 2.7 (n=3) | 62.8 ± 0.1 (n=3) | 41.1 ± 0.9 (n=3) | 89.8 ± 0.7 (n=3) | 0.42 |
+| 672 | 48 | 73.4 ± 2.1 (n=3) | 64.6 ± 0.6 (n=3) | 43.1 ± 0.5 (n=3) | 90.3 ± 0.9 (n=3) | 0.54 |
+| 896 | 64 | 70.7 ± 2.9 (n=3) | 68.8 ± 1.4 (n=3) | 46.7 ± 1.0 (n=3) | 90.6 ± 1.2 (n=3) | 1.03 |
+| 1120 | 80 | 71.2 ± 1.6 (n=3) | 70.3 ± 1.4 (n=3) | 47.6 ± 1.2 (n=3) | 90.4 ± 1.1 (n=3) | 2.21 |
+
+Per category, image AUROC / AU-PRO 5% (mean over seeds):
+
+| Category | 448 px | 672 px | 896 px | 1120 px |
+|---|---|---|---|---|
+| can | 49.4 / 12.7 | 52.2 / 5.7 | 48.3 / 6.5 | 48.3 / 9.1 |
+| fabric | 61.0 / 19.1 | 56.0 / 30.7 | 48.7 / 45.6 | 52.1 / 57.5 |
+| fruit_jelly | 91.6 / 46.3 | 90.7 / 47.5 | 89.8 / 47.0 | 96.0 / 46.8 |
+| rice | 78.7 / 57.5 | 89.5 / 54.1 | 75.2 / 55.9 | 76.5 / 55.2 |
+| sheet_metal | 88.3 / 50.6 | 77.8 / 43.0 | 72.8 / 47.1 | 71.7 / 49.7 |
+| vial | 86.7 / 72.6 | 92.0 / 74.8 | 95.1 / 73.4 | 93.8 / 72.9 |
+| wallplugs | 43.3 / 10.7 | 46.4 / 24.1 | 51.1 / 29.0 | 45.6 / 22.0 |
+| walnuts | 81.8 / 59.3 | 82.2 / 64.6 | 84.2 / 68.7 | 85.3 / 67.5 |

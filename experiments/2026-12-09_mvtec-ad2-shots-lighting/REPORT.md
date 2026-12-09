@@ -162,7 +162,30 @@ This agrees with the official README, which reports DINOv3 below DINOv2 on MVTec
 
 Rotation augmentation changes image AUROC by about 1 point (within seed noise) at 4 and 16 references, so the all-image row can be compared with the others. **Using every training image does not improve detection** (71.6 vs 72.6 at 4 references); it gives the best localization (AU-PRO 30% 65.8). Per category (image AUROC / AU-PRO 5%): vial 94.7 / 79.6, walnuts 85.3 / 61.5, fruit_jelly 86.7 / 46.1, sheet_metal 85.0 / 52.0, rice 78.1 / 60.3, fabric 57.6 / 17.6, can 47.2 / 14.4, wallplugs 38.0 / 14.4: can and wallplugs stay below chance even with all training images.
 
-### 6.6 Context: published MVTec AD 2 baselines (not directly comparable)
+### 6.6 Resolution (DINOv2, 4 references, normal light, 3 seeds)
+| Short side (px) | Patches per short side | Image AUROC | AU-PRO 30% | AU-PRO 5% | Pixel AUROC | s/image (3g.40gb) |
+|---|---|---|---|---|---|---|
+| 448 | 32 | 72.6 ± 2.7 | 62.8 ± 0.1 | 41.1 ± 0.9 | 89.8 ± 0.7 | 0.42 (1g slice) |
+| 672 | 48 | **73.4 ± 2.1** | 64.6 ± 0.6 | 43.1 ± 0.5 | 90.3 ± 0.9 | 0.54 |
+| **896** | 64 | 70.7 ± 2.9 | 68.8 ± 1.4 | 46.7 ± 1.0 | **90.6 ± 1.2** | 1.03 |
+| 1120 | 80 | 71.2 ± 1.6 | **70.3 ± 1.4** | **47.6 ± 1.2** | 90.4 ± 1.1 | 2.21 |
+
+Per category, image AUROC / AU-PRO 5% (mean of 3 seeds):
+
+| Category | 448 px | 672 px | 896 px | 1120 px |
+|---|---|---|---|---|
+| fabric | 61.0 / 19.1 | 56.0 / 30.7 | 48.7 / 45.6 | 52.1 / **57.5** |
+| wallplugs | 43.3 / 10.7 | 46.4 / 24.1 | 51.1 / **29.0** | 45.6 / 22.0 |
+| walnuts | 81.8 / 59.3 | 82.2 / 64.6 | 84.2 / **68.7** | 85.3 / 67.5 |
+| vial | 86.7 / 72.6 | 92.0 / 74.8 | **95.1** / 73.4 | 93.8 / 72.9 |
+| fruit_jelly | 91.6 / 46.3 | 90.7 / 47.5 | 89.8 / 47.0 | **96.0** / 46.8 |
+| rice | 78.7 / 57.5 | **89.5** / 54.1 | 75.2 / 55.9 | 76.5 / 55.2 |
+| sheet_metal | **88.3 / 50.6** | 77.8 / 43.0 | 72.8 / 47.1 | 71.7 / 49.7 |
+| can | 49.4 / **12.7** | 52.2 / 5.7 | 48.3 / 6.5 | 48.3 / 9.1 |
+
+**Resolution is the strongest lever for localization:** AU-PRO 5% rises from 41.1 (448 px) to 46.7 (896 px) and 47.6 (1120 px), mainly from fabric (19 → 58) and wallplugs (11 → 29), whose defects then cover several patches. **Detection does not improve** (70.7 to 73.4, within seed noise), and sheet_metal gets worse. 896 px gives most of the localization gain at half the time of 1120 px. Jobs 13367 (672), 13370 (896), 13372 (1120), prod40 3g.40gb, 04:25 to 06:50.
+
+### 6.7 Context: published MVTec AD 2 baselines (not directly comparable)
 The MVTec AD 2 paper ([arXiv 2503.21622](https://arxiv.org/abs/2503.21622)) reports AU-PRO 5% on the **private** test set with **all** training images: mean 20 to 31% at 256 × 256 input (Table VII; e.g. EfficientAD 30.8, PatchCore 28.8), and up to 62.3% (PatchCore) at half the original resolution (Table XI). It states that "All methods achieve less than 31% segmentation performance on the TESTpriv of MVTec AD 2" at the default size. Our 41 to 43% AU-PRO 5% with 4 to 32 references is on `test_public`, so it is indicative only; a fair comparison needs a submission of `test_private` maps to the evaluation server.
 
 ## 7. Observations
@@ -181,9 +204,10 @@ The MVTec AD 2 paper ([arXiv 2503.21622](https://arxiv.org/abs/2503.21622)) repo
 - **4 reference images are enough for detection**: 16, 32 and even all training images give the same ~72% image AUROC, with slightly better localization and more stable results. The "16 is worse" result was seed noise.
 - **Keep DINOv2**: DINOv3 is clearly worse here, especially for localization.
 - The bottleneck is **small defects relative to the patch size and large normal variation** (can, wallplugs, fabric), not lighting.
+- **Higher resolution fixes localization, not detection**: 896 px raises AU-PRO 5% from 41 to 47 (fabric 19 → 46) at ~2.5× the time per image; image AUROC stays ~71 to 73. Detection on can and wallplugs needs a different idea (object-centric crops, a different image score).
 
 ## 9. Next steps
-- Higher resolution (672 px) or tiling for the tiny-defect categories (can, fabric, wallplugs): the defect must cover more than a few patches.
+- Use 896 px for localization; test a different image-level score (for example the max over a smoothed map, or top 0.1% instead of top 1%) since higher resolution improved maps but not image scores.
 - Object-centric crops for wallplugs (one plug per crop) to remove the pile-layout variation.
 - Submit `test_private` maps (best setting: 16 references) to the MVTec benchmark server for a fair comparison with the paper's baselines (needs Fabian's go: it publishes results).
 - Upstream the memory-light evaluator (it makes MVTec AD 2 evaluation feasible on small GPUs).

@@ -264,3 +264,8 @@ Each finished experiment has a folder `experiments/YYYY-MM-DD_<short-name>/` wit
 - Job 13370 (prod40 3g.40gb, 04:43-05:25, 24 units), 1.03 s per test image (median).
 - 448 / 672 / 896 px, mean over 8 categories: image AUROC 72.6 / 73.4 / 70.7 (flat within noise); **AU-PRO 5% 41.1 / 43.1 / 46.7**; AU-PRO 30% 62.8 / 64.6 / 68.8; pixel AUROC 89.8 / 90.3 / 90.6. Localization improves steadily with resolution, detection does not.
 - Per category, image AUROC / AU-PRO 5% at 448 → 896: fabric 61.0 / 19.1 → 48.7 / **45.6**; wallplugs 43.3 / 10.7 → 51.1 / **29.0**; walnuts 81.8 / 59.3 → 84.2 / 68.7; vial 86.7 / 72.6 → 95.1 / 73.4; sheet_metal 88.3 / 50.6 → 72.8 / 47.1; can 49.4 / 12.7 → 48.3 / 6.5. Started 1120 px (job 13372) to see where the localization gain stops.
+
+### 2026-12-09 06:55 — Resolution 1120 px; EXP-002 resolution section
+- Job 13372 (prod40 3g.40gb, 05:26-06:50, 24 units, 2.21 s per test image). 448 / 672 / 896 / 1120 px (4 refs, 3 seeds, regular light): image AUROC 72.6 / 73.4 / 70.7 / 71.2; AU-PRO 5% 41.1 / 43.1 / 46.7 / **47.6**; AU-PRO 30% 62.8 / 64.6 / 68.8 / 70.3.
+- Localization gain saturates around 896-1120 px (fabric keeps improving: AU-PRO 5% 19.1 → 57.5; wallplugs peaks at 896 px: 29.0). Detection unchanged. Added as EXP-002 section 6.6 with tables in `tables.md`.
+- Night total: 851 unit results (Mac `results/ad2-night/done/`). No GPU job of ours left after 13372.
