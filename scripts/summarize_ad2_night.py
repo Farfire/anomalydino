@@ -88,6 +88,28 @@ for lg in LIGHTS:
                      if rows else "n/a")
     L.append(f"| {lg} | " + " | ".join(cells) + " |")
 
+# Fair lighting comparison: only categories that have all six main lighting conditions (fruit_jelly lacks shift_2/3,
+# shift_4 exists only for vial), paired with regular light per category and seed.
+SIX = LIGHTS[:6]
+full = sorted(c for c in {r["cat"] for r in R} if all(any(r["cat"] == c and r["light"] == lg for r in R) for lg in SIX))
+L += ["", f"## Lighting effect on the same {len(full)} categories ({', '.join(full)}): change vs normal light, image AUROC / AU-PRO 5% (points)",
+      "Paired per category and seed, then averaged; mean ± std over seeds.", "",
+      "| Backbone, refs | " + " | ".join(SIX[1:]) + " |", "|---" * 6 + "|"]
+for mdl, s in [("dinov2_vits14", 1), ("dinov2_vits14", 4), ("dinov2_vits14", 16), ("dinov3_vits16", 4)]:
+    cells = []
+    for lg in SIX[1:]:
+        dd = {}
+        for key in ("classification_AUROC", "seg_AUPRO@0.05"):
+            reg = {(r["cat"], r["seed"]): r[key] for r in sel(mdl, s, "regular") if r["cat"] in full}
+            sh = {(r["cat"], r["seed"]): r[key] for r in sel(mdl, s, lg) if r["cat"] in full}
+            by = defaultdict(list)
+            for k in set(reg) & set(sh):
+                by[k[1]].append(100 * (sh[k] - reg[k]))
+            dd[key] = [np.mean(v) for v in by.values() if len(v) == len(full)]
+        a, b = dd["classification_AUROC"], dd["seg_AUPRO@0.05"]
+        cells.append(f"{np.mean(a):+.1f} ± {np.std(a):.1f} / {np.mean(b):+.1f}" if a else "n/a")
+    L.append(f"| {mdl}, {s} | " + " | ".join(cells) + " |")
+
 v3 = [s for s in (1, 4, 16) if sel("dinov3_vits16", s, "regular")]
 if v3:
     L += ["", "## DINOv3-S/16 (512 px) vs DINOv2-S/14 (448 px), normal light (same 32 patches per short side)", "",
