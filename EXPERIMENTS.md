@@ -265,16 +265,16 @@ Each finished experiment has a folder `experiments/YYYY-MM-DD_<short-name>/` wit
 - 448 / 672 / 896 px, mean over 8 categories: image AUROC 72.6 / 73.4 / 70.7 (flat within noise); **AU-PRO 5% 41.1 / 43.1 / 46.7**; AU-PRO 30% 62.8 / 64.6 / 68.8; pixel AUROC 89.8 / 90.3 / 90.6. Localization improves steadily with resolution, detection does not.
 - Per category, image AUROC / AU-PRO 5% at 448 → 896: fabric 61.0 / 19.1 → 48.7 / **45.6**; wallplugs 43.3 / 10.7 → 51.1 / **29.0**; walnuts 81.8 / 59.3 → 84.2 / 68.7; vial 86.7 / 72.6 → 95.1 / 73.4; sheet_metal 88.3 / 50.6 → 72.8 / 47.1; can 49.4 / 12.7 → 48.3 / 6.5. Started 1120 px (job 13372) to see where the localization gain stops.
 
-### 2026-12-09 06:55 — Resolution 1120 px; EXP-002 resolution section
+### 2026-12-09 06:51 — Resolution 1120 px; EXP-002 resolution section
 - Job 13372 (prod40 3g.40gb, 05:26-06:50, 24 units, 2.21 s per test image). 448 / 672 / 896 / 1120 px (4 refs, 3 seeds, regular light): image AUROC 72.6 / 73.4 / 70.7 / 71.2; AU-PRO 5% 41.1 / 43.1 / 46.7 / **47.6**; AU-PRO 30% 62.8 / 64.6 / 68.8 / 70.3.
 - Localization gain saturates around 896-1120 px (fabric keeps improving: AU-PRO 5% 19.1 → 57.5; wallplugs peaks at 896 px: 29.0). Detection unchanged. Added as EXP-002 section 6.6 with tables in `tables.md`.
 - Night total: 851 unit results (Mac `results/ad2-night/done/`). No GPU job of ours left after 13372.
 
-### 2026-12-09 07:00 — Image score rule, post-hoc on saved patch maps
+### 2026-12-09 06:52 — Image score rule, post-hoc on saved patch maps
 - `jobs/ad2_image_score.py`, job 13374 (prod40 3g.40gb, 51 s): 616 night units, the default rule (mean of top 1% patch distances) reproduces the stored image AUROC in 616/616.
 - Normal light, mean image AUROC, top 1% → top 0.1% / max: 4 refs 448 px 71.3 → 73.5 / 73.2; 672 px 73.4 → **76.8** / 75.5; 896 px 70.7 → 74.1 / 75.0; 1120 px 71.2 → 74.1 / 74.3; 32 refs 70.9 → 73.8 / 73.6. top 5% is worse everywhere (−2 to −4). Interpretation: tiny defects cover far fewer than 1% of patches, especially at high resolution.
 - Caveat: chosen after seeing test results (no validation split), so optimistic; needs confirmation on held-out data. Added as EXP-002 section 6.7; raw output `results/ad2-night/image_score_rules.json`.
 
-### 2026-12-09 07:10 — Image score rule checked on MVTec AD (held-out)
+### 2026-12-09 06:53 — Image score rule checked on MVTec AD (held-out)
 - On the saved EXP-001 patch maps (job 12971, 1-shot, 15 categories, 3 seeds; computed on the Mac in 8 s, rank-based AUROC): top 1% = 96.5 ± 0.4 (448 px) / 96.6 ± 0.4 (672 px), reproducing the paper; **top 0.1% = 95.0 ± 0.5 / 95.2 ± 0.3; max = 95.0 ± 0.5 / 94.6 ± 0.2.**
 - Conclusion: the smaller top fraction that gains +1.3 to +3.4 on MVTec AD 2 loses ~1.5 on MVTec AD. It is dataset-dependent (defect size relative to the image), not a general fix; select it on a validation split. EXP-002 section 6.7 updated.
