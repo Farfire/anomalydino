@@ -17,8 +17,11 @@ R = [json.load(open(f)) for f in glob.glob(f"{src}/*.json")]
 for r in R:
     r["cat"], r["light"] = r["object"].split("__")
     r.setdefault("preprocess", "agnostic")
+    r.setdefault("resolution", 512 if r["model"].startswith("dinov3") else 448)
+DEFAULT_RES = lambda r: r["resolution"] == (512 if r["model"].startswith("dinov3") else 448)
 NOROT = [r for r in R if r["preprocess"] != "agnostic"]  # rotation augmentation off (all-image setting + control)
-R = [r for r in R if r["preprocess"] == "agnostic"]
+HIRES = [r for r in R if r["preprocess"] == "agnostic" and not DEFAULT_RES(r)]  # resolution study
+R = [r for r in R if r["preprocess"] == "agnostic" and DEFAULT_RES(r)]
 LIGHTS = ["regular", "overexposed", "underexposed", "shift_1", "shift_2", "shift_3", "shift_4"]
 MET = [("classification_AUROC", "Image AUROC"), ("seg_AUPRO@0.3", "AU-PRO 30%"), ("seg_AUPRO@0.05", "AU-PRO 5%"),
        ("seg_AUROC", "Pixel AUROC")]
@@ -136,6 +139,27 @@ if NOROT:
     if allr:
         L += ["", "All training images, rotation off, per category (image AUROC / AU-PRO 5%): "
               + ", ".join(f"{r['cat']} {100 * r['classification_AUROC']:.1f} / {100 * r['seg_AUPRO@0.05']:.1f}" for r in allr)]
+
+if HIRES:
+    ress = [448] + sorted({r["resolution"] for r in HIRES})
+    rows_at = lambda res: sel("dinov2_vits14", 4, "regular") if res == 448 else \
+        [r for r in HIRES if r["resolution"] == res and r["shots"] == 4 and r["light"] == "regular"]
+    L += ["", "## Resolution (DINOv2, 4 refs, normal light, mean ± std over seeds)", "",
+          "| Short side (px) | Patches per short side | " + " | ".join(m[1] for m in MET) + " | s/image |",
+          "|---" * (len(MET) + 3) + "|"]
+    for res in ress:
+        rows = rows_at(res)
+        t = [r["sec_per_image"] for r in rows if r["kind"] == "run"]
+        L.append(f"| {res} | {res // 14} | " + " | ".join(ms(per_seed(rows, k).values()) for k, _ in MET)
+                 + (f" | {np.median(t):.2f} |" if t else " | n/a |"))
+    L += ["", "Per category, image AUROC / AU-PRO 5% (mean over seeds):", "",
+          "| Category | " + " | ".join(f"{res} px" for res in ress) + " |", "|---" * (len(ress) + 1) + "|"]
+    for c in sorted({r["cat"] for r in HIRES}):
+        cells = []
+        for res in ress:
+            v = [r for r in rows_at(res) if r["cat"] == c]
+            cells.append(f"{np.mean([100 * r['classification_AUROC'] for r in v]):.1f} / {np.mean([100 * r['seg_AUPRO@0.05'] for r in v]):.1f}" if v else "n/a")
+        L.append(f"| {c} | " + " | ".join(cells) + " |")
 
 (out / "tables.md").write_text("\n".join(L) + "\n")
 print("\n".join(L))
