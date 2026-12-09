@@ -138,17 +138,19 @@ ax[0].set_xticks(range(len(shots_v2)), [SHOT(s) for s in shots_v2])
 ax[0].set_xlabel("number of reference (normal) images")
 ax[0].set_ylabel("image AUROC (%), mean over seeds")
 ax[0].set_title("Normal light: more references help large defects, not tiny ones")
-ax[0].legend(fontsize=8, ncol=2)
+ax[0].set_ylim(20, 100)
+ax[0].legend(fontsize=7, ncol=3, loc="lower right")
 # Figure 1b: lighting
 lg_avail = [lg for lg in LIGHTS[:6] if sel("dinov2_vits14", 4, lg)]
 for i, s in enumerate((1, 4, 16)):
-    y = [np.mean(list(per_seed(sel("dinov2_vits14", s, lg), "classification_AUROC").values()) or [np.nan]) for lg in lg_avail]
-    e = [np.std(list(per_seed(sel("dinov2_vits14", s, lg), "classification_AUROC").values()) or [0]) for lg in lg_avail]
+    sub = lambda lg: [r for r in sel("dinov2_vits14", s, lg) if r["cat"] in full]  # same categories in every lighting
+    y = [np.mean(list(per_seed(sub(lg), "classification_AUROC", set(full)).values()) or [np.nan]) for lg in lg_avail]
+    e = [np.std(list(per_seed(sub(lg), "classification_AUROC", set(full)).values()) or [0]) for lg in lg_avail]
     ax[1].bar(np.arange(len(lg_avail)) + (i - 1) * 0.27, y, 0.27, yerr=e, capsize=3, label=f"{s} references")
 ax[1].axhline(50, color="grey", lw=1, ls=":")
 ax[1].set_xticks(range(len(lg_avail)), lg_avail, rotation=20)
 ax[1].set_ylim(40, 90)
-ax[1].set_ylabel("image AUROC (%), mean over categories")
+ax[1].set_ylabel(f"image AUROC (%), mean over the {len(full)} categories\nthat have all six lightings")
 ax[1].set_title("Lighting changes cost only a few points")
 ax[1].legend(fontsize=8)
 fig.suptitle("MVTec AD 2 test_public, AnomalyDINO DINOv2-S/14 448 px (real results; error bars = std over seeds)")

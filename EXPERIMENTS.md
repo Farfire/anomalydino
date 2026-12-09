@@ -9,6 +9,7 @@ Each finished experiment has a folder `experiments/YYYY-MM-DD_<short-name>/` wit
 | ID | Date | Experiment | Key result | Report |
 |---|---|---|---|---|
 | EXP-001 | 2026-12-07 | AnomalyDINO 1-shot reproduction on MVTec AD, 448 vs 672 px | Paper reproduced exactly: image AUROC 96.6 / 96.5, PRO 92.7 / 91.7 (672 / 448 px); 448 px is ~2× faster for −1.0 PRO | [REPORT](experiments/2026-12-07_mvtec-1shot-reproduction/REPORT.md) |
+| EXP-002 | 2026-12-09 | AnomalyDINO on MVTec AD 2: 1-32 reference images, 6 lighting conditions, DINOv3, memory-light PRO | 4 refs: 72.6 ± 2.7 image AUROC, 41.1 AU-PRO 5%; 16 refs not worse than 4 (−0.5 ± 1.7); lighting costs 0-4 points; DINOv3 lower (−4 AUROC, −12 AU-PRO 5%); evaluation RAM 55 GB → 0.4 GB | [REPORT](experiments/2026-12-09_mvtec-ad2-shots-lighting/REPORT.md) |
 
 ## Project setup evidence
 
@@ -241,3 +242,10 @@ Each finished experiment has a folder `experiments/YYYY-MM-DD_<short-name>/` wit
 - **Lighting (fair comparison, 7 categories that have all six lightings, paired with regular):** 4-shot image AUROC change overexposed -0.6, underexposed +1.1, shift_1 -2.0, shift_2 -2.5, shift_3 -3.8. The unpaired means exaggerated the shift_2/shift_3 drop because fruit_jelly (an easy category) has no shift_2/shift_3 images.
 - **DINOv3-S/16 512 px vs DINOv2-S/14 448 px (regular, 3 seeds):** image AUROC 64.2 vs 67.7 (1-shot), 68.0 vs 72.6 (4), 68.3 vs 72.1 (16); AU-PRO@0.05 23.5 vs 37.6, 29.3 vs 41.1, 31.3 vs 42.6. DINOv3 is clearly worse on MVTec AD 2, especially for localization, in line with the upstream README's MVTec AD/VisA comparison.
 - Extra units queued at 01:55 to use the free slices: 32-shot seeds 1-2, 2- and 8-shot seeds 0-2, DINOv3 4-shot (3 seeds) and 16-shot (seed 0) on the other lighting conditions.
+
+### 2026-12-09 03:45 — Night queue finished; EXP-002 report written
+- Work queue complete at 03:24: 723/723 units (jobs 13353-13356, prod10 4 × 1g.10gb, 00:36-03:24). All 723 JSON files parse; no permanent failure. Results pulled to Mac `results/ad2-night/done/`.
+- Extras done: 2/8/32 references (3 seeds, regular light) and DINOv3 4-shot (3 seeds) and 16-shot (seed 0) on all lighting conditions. Image AUROC plateaus after 4 references (2: 70.0, 4: 72.6, 8: 71.3, 16: 72.1, 32: 70.9), AU-PRO 5% keeps rising (39.1 → 42.9). DINOv3 loses less under lighting changes (shift_3: +0.8 vs −3.8 for DINOv2 at 4 refs) but from a lower level.
+- Fair lighting figure: bars now use the 7 categories with all six lighting conditions (fruit_jelly lacks shift_2/3).
+- All-image setting (1000-shot, regular light, 8 objects) running as job 13362 on prod40 3g.40gb (56 GB RAM, GPU faiss).
+- Report: [EXP-002](experiments/2026-12-09_mvtec-ad2-shots-lighting/REPORT.md).
