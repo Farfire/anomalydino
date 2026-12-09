@@ -8,6 +8,20 @@
 | Roadmap item | Lighting robustness on MVTec AD 2; number of reference images; DINOv3 vs DINOv2 |
 | Author | Fabian Arfire, run by a coding agent |
 
+## 0. Answers at a glance
+Common to every row unless stated: **method** AnomalyDINO (official code, commit `dd35b0f`): frozen backbone, no training; every test patch is compared with all patches of the reference (normal training) images by cosine distance to the nearest neighbor (k = 1, faiss); image score = mean of the top 1% patch distances; pixel map = patch distances upsampled and smoothed. **Data**: MVTec AD 2 `test_public` (the only split with public ground truth): 8 categories, 184 test images per lighting condition (1,084 over all conditions); references taken from `train` (regular light only). **Seeds**: 0, 1, 2 (disjoint reference images). **Numbers**: mean over the 8 categories, then mean ± std over the 3 seeds; image AUROC = detection, AU-PRO 5% = localization (section 3).
+
+| # | Question | Answer | Exactly what was run | Compute |
+|---|---|---|---|---|
+| 1 | Do more reference images help? | **Up to 4 only.** Image AUROC 1 → 67.7, 2 → 70.0, **4 → 72.6**, 8 → 71.3, 16 → 72.1, 32 → 70.9, all → 71.6. AU-PRO 5% keeps rising slowly: 37.6 → 41.1 (4) → 42.9 (32) → 43.2 (all). | DINOv2 ViT-S/14, 448 px, references 1/2/4/8/16/32 × 3 seeds, plus "all" (137 to 432 images per category, 1 deterministic run, rotation augmentation off). Regular light only, 8 categories, 184 test images. 144 units. | 1 ref: job 13162 (full A100 80 GB, ~4 h, all lightings). 4/16 refs seed 0: job 13285 (full A100, 3 h 59 min). Rest: 4 × MIG 1g.10gb slices overnight, 103 min of summed inference time (32 refs dominates: exact CPU search, 4.4 s/image). "All": job 13363, MIG 3g.40gb, 20 min. |
+| 2 | Are 16 references worse than 4? | **No.** 16 minus 4 = −0.5 ± 1.7 (standard error) under regular light; within ±1.4 under every lighting. The seed-0 gap (72.5 vs 75.2) was chance in which references were drawn. | Same model and resolution, 4 and 16 references × 3 seeds × all 47 category × lighting objects (1,084 test images per seed). Paired by category and seed. | Inside rows 1 and 3. |
+| 3 | Does lighting hurt? | **A little.** Paired with regular light on the same 7 categories (4 refs): overexposed −0.6, underexposed +1.1, shift_1 −2.0, shift_2 −2.5, shift_3 −3.8 image AUROC. | DINOv2, 448 px, 1/4/16 refs × 3 seeds on all 6 conditions. Comparison restricted to the 7 categories that have all six conditions (fruit_jelly has no shift_2/3; vial's shift_4 left out), each condition vs regular for the same category and seed. 156 inference units + 195 re-evaluations. | 1 ref from job 13162; 4/16 refs: 4 × 1g.10gb slices, 52 min summed inference. |
+| 4 | Is DINOv3 better? | **No.** −3.5 to −4.6 image AUROC and **−11 to −14 AU-PRO 5%** at 1, 4 and 16 refs. Slightly more robust to lighting, from a lower level. | DINOv3 ViT-S/16 (`timm` `vit_small_patch16_dinov3.lvd1689m`) at 512 px, so the same 32 patches per short side as DINOv2 at 448 px. 1 ref: regular × 3 seeds; 4 refs: all 47 objects × 3 seeds; 16 refs: regular × 3 seeds + other lightings seed 0. 228 units. | 4 × 1g.10gb slices, 83 min summed inference (0.36 to 0.59 s/image). |
+| 5 | Does higher resolution help? | **For localization, not detection.** AU-PRO 5%: 41.1 (448) → 43.1 (672) → 46.7 (896) → 47.6 (1120); fabric 19 → 58. Image AUROC stays 70.7 to 73.4 (noise). | DINOv2, 4 refs × 3 seeds, regular light, 8 categories, short side 672/896/1120 px (48/64/80 patches). 72 units. | Jobs 13367/13370/13372, MIG 3g.40gb, 04:25 to 06:50; 0.54/1.03/2.21 s/image. |
+| 6 | Does rotation augmentation matter? | **No** (about 1 point, within noise). | DINOv2, 448 px, 4 and 16 refs × 3 seeds, regular, `agnostic` (8 rotations of the references) vs `force_no_mask_no_rotation`. 48 units. | Job 13366, MIG 3g.40gb, 24 min. |
+| 7 | Is "mean of top 1%" the best image score? | **Not in general.** Top 0.1% or max gains +1.3 to +3.4 image AUROC on MVTec AD 2 (best 76.8 at 672 px), but **loses 1.5** on MVTec AD. Chosen after seeing test results, so optimistic. | Post-hoc on the 616 saved patch-distance maps of rows 1 and 5 (no new inference); held-out check on the EXP-001 MVTec AD maps (job 12971, 15 categories, 3 seeds). | Job 13374 (CPU only), a few minutes. |
+| 8 | Can the PRO evaluation run on a small GPU slice? | **Yes.** Streaming histogram version, results identical to the official code (to 1e-7), RAM 55 GB → 0.3 to 0.45 GB, 7 to 12 s per object. | Synthetic data + 3 real objects compared with the official `compute_pro` (jobs 13329/13330). | 1g.10gb slice. |
+
 ## 1. Objective
 Measure how well AnomalyDINO (frozen DINOv2, nearest-neighbor patch matching, no training) works on **MVTec AD 2**, a harder dataset with tiny defects and 6 lighting conditions, and answer three questions:
 1. Does it hold up under **changed lighting**?
@@ -50,6 +64,52 @@ $$
 | $\ell$ | integration limit on the FPR: 0.30 (common) or 0.05 (MVTec AD 2) |
 
 In words: for each threshold, the average fraction of every defect region that is flagged, integrated while the false-positive rate stays below the limit. One threshold is shared by all test images, so the curve needs information from every image at once.
+
+### 3.1 The lighting conditions of MVTec AD 2
+Source: the MVTec AD 2 paper ([arXiv 2503.21622](https://arxiv.org/abs/2503.21622)), Sections III-B, III-C, III-E and Tables V and VI. Quotes are verbatim.
+
+- **Same scene, only the light changes.** "When varying the lighting condition, all other parameters such as the position of the object or the camera parameters (apart from the exposure time) were kept constant." In `test_public`, file `000_regular.png`, `000_overexposed.png`, ... of a category show the same physical scene.
+- **Training uses regular light only**: "The training data consists of scenes acquired with regular lighting only".
+- **Over- and underexposure** are a camera setting, not a different lamp: "brighter or darker than the images seen during training" "by adjusting the exposure time accordingly." The Figure 3 caption calls them "minor over- and underexposure".
+- **shift_1 to shift_3** add LED spotlights to the regular light: "we varied the exposure time and installed additional light sources that are used in combination with the regular lighting". Effects named in the Figure 3 caption: "reflections (Vial), uneven illumination (Wall Plugs), or slight changes in color temperature (Rice, Walnuts)".
+- **shift_4** (vial only) exists in the data but is not described in the paper.
+- Per category (Section III-E, Table VI; B = bar light, F = flat light, R = ring light, S = spotlight). Reading of Table VI: its four value columns are regular (also used for over/under), shift_1, shift_2, shift_3.
+
+| Category | Regular light (paper) | shift_1 | shift_2 | shift_3 | Camera (from the images) |
+|---|---|---|---|---|---|
+| can | "A large bar light ... from above", white paper behind for diffuse light | B + S1 | B + S2 | B + S1 + S2 | color |
+| fabric | "a flat light that illuminates the fabric piece from above" | F + S1 | F + S2 | F + S1 + S2 | color |
+| fruit_jelly | flat light as back light + front spotlight (F + S1) | F + S1 + S2 | none | none | color |
+| rice | "a large flat light, ensuring that no disturbing shadows occur" | F + S1 | F + S2 | F + S1 + S2 | color |
+| sheet_metal | "dark field illumination with a low angle of incidence ... using a ring light" (R1) | R2 | R2 | R2 | grayscale |
+| vial | "a flat light as back light illumination" | F + S1 | F + S2 | F + S3 | grayscale |
+| wallplugs | "illuminated from above using a large flat light" | F + S1 | F + S2 | F + S1 + S2 | grayscale |
+| walnuts | flat light "along with two additional LED spotlights" | F + S1 | F + S2 | F + S1 + S2 | color |
+
+For sheet_metal, the second ring light R2 sits at a steeper angle and the three shifts use three exposure times ("both ring lights deploy three distinct exposure times"). The paper gives no spotlight positions, colors or distances.
+
+![Same scene under every lighting](ad2_lighting_grid.jpg)
+
+*Real images: one normal `test_public` scene per category (rows) under each condition (columns), downscaled. Look at rice and walnuts turning warmer (yellow) under the shifts, wallplugs getting darker and uneven under shift_2/3, and how small the over/under change is.*
+
+![Light setups](ad2_lighting_setups.png)
+
+*Schematic, not to scale. Main light types and which lights are on per condition come from Table VI of the paper; the spotlight positions are drawn for illustration only because the paper does not give them.*
+
+Measured on the thumbnails above (mean gray level 0 to 255, and red/blue ratio in brackets; grayscale cameras have ratio 1.00):
+
+| Category | regular | overexposed | underexposed | shift_1 | shift_2 | shift_3 |
+|---|---|---|---|---|---|---|
+| can | 143 (1.47) | 150 (1.51) | 135 (1.43) | 148 (1.50) | 146 (1.49) | 157 (1.54) |
+| fabric | 115 (0.91) | 126 (0.91) | 104 (0.91) | 118 (0.96) | 112 (0.99) | 114 (1.02) |
+| fruit_jelly | 222 (1.19) | 226 (1.20) | 218 (1.18) | 223 (1.21) | none | none |
+| rice | 151 (1.03) | 170 (1.03) | 132 (1.03) | 134 (1.14) | 141 (1.10) | 141 (1.18) |
+| sheet_metal | 50 | 59 | 42 | 53 | 60 | 45 |
+| vial | 207 | 214 | 185 | 208 | 209 | 207 |
+| wallplugs | 59 | 65 | 53 | 49 | 35 | 41 |
+| walnuts | 48 (1.47) | 57 (1.48) | 37 (1.48) | 43 (1.66) | 49 (1.79) | 41 (1.89) |
+
+Over/underexposure changes brightness by about ±10%; the shifts change color (rice, walnuts: warmer), local brightness (wallplugs: up to −40%) and reflections, which matches the larger drop under shift_1 to shift_3 in section 6.3.
 
 ## 4. Memory-light evaluation (engineering result)
 **Problem.** The official evaluation (`src/post_eval.py::compute_pro`, adapted from MVTec's reference script) stacks every full-resolution anomaly map of an object into one array (~110 million pixels on MVTec AD 2, images up to 4224 × 1056), builds two more arrays of that size (8 bytes per pixel for the overlap weights), argsorts all pixels and keeps sorted copies and cumulative sums; scikit-learn's pixel AUROC and F1 sort another full copy. Peak RAM was **~55 GB** (job 13162), so it ran only on a full A100 node, and a 1g.10gb slice (15 GB RAM) was killed (job 13313). This is a scaling problem of an exact, simple method written for 1-megapixel MVTec AD images, not a wrong metric.
@@ -151,6 +211,13 @@ Comparing raw means per lighting exaggerates the drop (−6.5 for shift_3), beca
 
 This agrees with the official README, which reports DINOv3 below DINOv2 on MVTec AD and VisA ("With the default settings, DINOv2 seems to stay the better choice").
 
+**Why DINOv3 loses (hypotheses, not tested):**
+- **Not the patch size.** DINOv3 uses 16-pixel patches and DINOv2 14-pixel patches, but we ran DINOv3 at 512 px and DINOv2 at 448 px, so both cut the image into the same 32 patches per short side, and each patch covers the same area of the object.
+- **The loss is mainly in localization at low false-positive rates.** Pixel AUROC is equal or higher with DINOv3 (90.0 vs 89.8 at 4 refs), but AU-PRO 5% is 12 points lower. So DINOv3 ranks pixels about as well overall, but its normal regions produce more high-distance patches, which use up the 5% false-positive budget before the defects are found.
+- **Possible causes:** DINOv3 was trained to give dense features that work well for segmentation and depth (with "Gram anchoring" to keep patch features consistent over long training); such features may group a small scratch with the surrounding normal texture, while k-NN anomaly detection needs features that change with small local differences. The AnomalyDINO defaults (448 px, top 1%, smoothing) were tuned on DINOv2. DINOv3 ViT-S is distilled from a 7B teacher and may keep less fine detail.
+
+Testing these would need e.g. intermediate-layer features or a per-layer comparison; not done here.
+
 ### 6.5 All training images and rotation augmentation (normal light, DINOv2)
 | References | Rotation of references | Image AUROC | AU-PRO 30% | AU-PRO 5% | Pixel AUROC |
 |---|---|---|---|---|---|
@@ -225,14 +292,15 @@ The MVTec AD 2 paper ([arXiv 2503.21622](https://arxiv.org/abs/2503.21622)) repo
 ## 9. Next steps
 - Use 896 px for localization. The top 0.1% image score helps on MVTec AD 2 (post-hoc best: 672 px + top 0.1%, 76.8 image AUROC) but hurts on MVTec AD (−1.5): choose the top fraction on held-out data before using it (MVTec AD 2's `validation` split has only normal images, so it cannot rank rules by AUROC; the `test_private` server score can).
 - Object-centric crops for wallplugs (one plug per crop) to remove the pile-layout variation.
-- Submit `test_private` maps (best setting: 16 references) to the MVTec benchmark server for a fair comparison with the paper's baselines (needs Fabian's go: it publishes results).
+- Submit `test_private` and `test_private_mixed` maps to the MVTec AD 2 benchmark server ([benchmark.mvtec.com](https://benchmark.mvtec.com), MVTec AD 2 only) for a fair comparison with the paper's baselines. Rules read from the site on 2026-12-09: "You have **two** uploads available within 7 days. Starting an upload counts towards your upload contingent."; "By uploading your submission you consent to your results being published on this page." (a submission can be deleted from the leaderboard later). The leaderboard reports AucPro_0.05, ClassF1 and SegF1 on `private` (regular light) and `private_mixed` (random seen and unseen lighting), so SegF1 needs binarized maps too; the site's suggested baseline threshold is the mean + 3 std of the pixel scores on the normal `validation` images. Not submitted: needs Fabian's go.
 - Upstream the memory-light evaluator (it makes MVTec AD 2 evaluation feasible on small GPUs).
 
 ## 10. Files and storage
 | What | Where |
 |---|---|
 | This report, tables, figures | `experiments/2026-12-09_mvtec-ad2-shots-lighting/` (in git) |
-| One JSON per unit (723 files) | Mac `results/ad2-night/done/`, DGX `~/anomalydino/results/ad2-night/done/` (git-ignored) |
+| Lighting sample thumbnails (110 images) | Mac `results/ad2-lighting-samples/`, DGX `~/anomalydino/results/ad2-lighting-samples/` (git-ignored); figures made by [`scripts/plot_ad2_lighting.py`](../../scripts/plot_ad2_lighting.py) |
+| One JSON per unit (851 files) | Mac `results/ad2-night/done/`, DGX `~/anomalydino/results/ad2-night/done/` (git-ignored) |
 | Per-unit run outputs (patch-distance maps, metrics, logs) | DGX `~/anomalydino/results/ad2-night/runs/` and `logs/` |
 | Earlier runs | `results/ad2-lshots-13285/` (Mac and DGX), DGX `~/anomalydino/results/ad2-l448-13162/` |
 | Code | [`jobs/ad2_eval_stream.py`](../../jobs/ad2_eval_stream.py), [`jobs/ad2_worker.sbatch`](../../jobs/ad2_worker.sbatch), [`jobs/ad2_night_slack.sh`](../../jobs/ad2_night_slack.sh), [`scripts/summarize_ad2_night.py`](../../scripts/summarize_ad2_night.py), [`scripts/plot_ad2_clean_grid.py`](../../scripts/plot_ad2_clean_grid.py) |
