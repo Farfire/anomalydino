@@ -35,7 +35,7 @@ run_unit() {  # $1 kind $2 model $3 shots $4 seed $5 object $6 src ; $u unit nam
     # faiss on GPU runs out of the 10 GB slice for big memory banks: CPU search for >= 32 refs, and as a fallback
     local args="--dataset MVTecAD2 --data_root $W/data --model_name $2 --shots $3 --just_seed $4 --preprocess agnostic
        --resolution $RES --eval_clf --no-eval_segm --no-save_examples --warmup_iters 0 --tag u"
-    local cpu=""; [ "$3" -ge 32 ] && cpu=--faiss_on_cpu
+    local cpu=""; [ "$3" -ge ${CPU_FAISS_MIN:-32} ] && cpu=--faiss_on_cpu  # set CPU_FAISS_MIN high on big GPUs
     if ! (cd $W && python $P/AnomalyDINO/run_anomalydino.py $args $cpu); then
       [ -n "$cpu" ] && return 1
       echo "GPU faiss failed, retrying with --faiss_on_cpu"; rm -rf $W/results_MVTecAD2
