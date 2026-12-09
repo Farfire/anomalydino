@@ -21,7 +21,7 @@ nc -z -G 10 "$host" 22 2>/dev/null || { [ -f $ST/unreachable ] || post ":warning
 rm -f $ST/unreachable
 out=$(ssh -o BatchMode=yes -o ConnectTimeout=20 hubia-dgx 'bash -s' <<'EOF' 2>/dev/null
 O=~/anomalydino/results/ad2-night
-echo "N|$(grep -c . $O/queue.txt)|$(ls $O/done | wc -l)|$(squeue -h -u $USER -n ad2w -t R | wc -l)|$(squeue -h -u $USER -n ad2w -t PD | wc -l)|$(( $(date +%s) - $(stat -c %Y $(ls -t $O/done/* 2>/dev/null | head -1) 2>/dev/null || date +%s) ))|$(sort -u $O/failed.txt 2>/dev/null | wc -l)"
+echo "N|$(grep -c . $O/queue_all.txt)|$(ls $O/done | grep -v s1000 | wc -l)|$(squeue -h -u $USER -n ad2w -t R | wc -l)|$(squeue -h -u $USER -n ad2w -t PD | wc -l)|$(( $(date +%s) - $(stat -c %Y $(ls -t $O/done/* 2>/dev/null | head -1) 2>/dev/null || date +%s) ))|$(sort -u $O/failed.txt 2>/dev/null | wc -l)"
 ~/anomalydino/venv/bin/python - <<'PY'
 import glob, json, os, numpy as np
 r = [json.load(open(f)) for f in glob.glob(os.path.expanduser("~/anomalydino/results/ad2-night/done/*.json"))]
@@ -29,7 +29,7 @@ r = [x for x in r if x["object"].endswith("__regular")]
 def m(s):
     by = {}
     for x in r:
-        if x["shots"] == s: by.setdefault(x["seed"], []).append(x["classification_AUROC"])
+        if x["shots"] == s and x["model"] == "dinov2_vits14": by.setdefault(x["seed"], []).append(x["classification_AUROC"])
     full = [100 * np.mean(v) for v in by.values() if len(v) == 8]
     return f"{np.mean(full):.0f}% ({len(full)} seed{'s' * (len(full) != 1)})" if full else "n/a"
 print(f"R|{m(4)}|{m(16)}")
