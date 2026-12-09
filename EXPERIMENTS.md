@@ -249,3 +249,8 @@ Each finished experiment has a folder `experiments/YYYY-MM-DD_<short-name>/` wit
 - Fair lighting figure: bars now use the 7 categories with all six lighting conditions (fruit_jelly lacks shift_2/3).
 - All-image setting (1000-shot, regular light, 8 objects) running as job 13362 on prod40 3g.40gb (56 GB RAM, GPU faiss).
 - Report: [EXP-002](experiments/2026-12-09_mvtec-ad2-shots-lighting/REPORT.md).
+
+### 2026-12-09 04:25 — All training images (rotation off) and rotation-off control; EXP-002 updated
+- Job 13362 (all training images, rotation x8, prod40 3g.40gb, 56 GB RAM) cancelled at 03:40: 35 GB RSS at 36% of the can memory bank, ~100 GB projected. Rerun without rotation augmentation (`--preprocess force_no_mask_no_rotation`, worker `PREPROC` override): job 13363 (prod40 3g.40gb, 03:40-04:00, 8 objects, 1-2.5 min each, GPU faiss). Control: 4 and 16 refs x 3 seeds without rotation, job 13366 (prod40 3g.40gb, 03:55-04:19); 13364/13365 (prod10) were pending and cancelled.
+- Results (regular light, image AUROC / AU-PRO 5%): all training images 71.6 / 43.2 (AU-PRO 30% 65.8, best localization); rotation off vs on: 4 refs 71.7 vs 72.6, 16 refs 71.1 vs 72.1 (within seed noise). Detection plateaus from 4 references to all 137-432 images; can (47.2) and wallplugs (38.0) stay below chance even with all images.
+- Total: 779 unit results on Mac `results/ad2-night/done/`, all parse. EXP-002 report sections 2, 5, 6.5 and 8 updated.

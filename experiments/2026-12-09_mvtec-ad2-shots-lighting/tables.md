@@ -67,3 +67,15 @@ Paired per category and seed, then averaged; mean ± std over seeds.
 | 4 | dinov3_vits16 | 68.0 ± 4.4 (n=3) | 50.3 ± 1.2 (n=3) | 29.3 ± 0.8 (n=3) | 90.0 ± 0.5 (n=3) | 0.56 |
 | 16 | dinov2_vits14 | 72.1 ± 1.7 (n=3) | 63.8 ± 0.1 (n=3) | 42.6 ± 0.2 (n=3) | 90.4 ± 0.2 (n=3) | 0.86 |
 | 16 | dinov3_vits16 | 68.3 ± 2.8 (n=3) | 54.6 ± 1.4 (n=3) | 31.3 ± 1.4 (n=3) | 91.7 ± 0.4 (n=3) | 1.18 |
+
+## Rotation augmentation off (normal light, DINOv2): control and all training images
+
+| References | Rotation | Image AUROC | AU-PRO 30% | AU-PRO 5% | Pixel AUROC |
+|---|---|---|---|---|---|
+| 4 | on (x8) | 72.6 ± 2.7 (n=3) | 62.8 ± 0.1 (n=3) | 41.1 ± 0.9 (n=3) | 89.8 ± 0.7 (n=3) |
+| 4 | off | 71.7 ± 1.9 (n=3) | 63.2 ± 0.5 (n=3) | 41.0 ± 0.5 (n=3) | 89.7 ± 0.5 (n=3) |
+| 16 | on (x8) | 72.1 ± 1.7 (n=3) | 63.8 ± 0.1 (n=3) | 42.6 ± 0.2 (n=3) | 90.4 ± 0.2 (n=3) |
+| 16 | off | 71.1 ± 1.7 (n=3) | 64.5 ± 0.6 (n=3) | 42.9 ± 0.4 (n=3) | 90.3 ± 0.1 (n=3) |
+| all | off | 71.6 (n=1) | 65.8 (n=1) | 43.2 (n=1) | 91.4 (n=1) |
+
+All training images, rotation off, per category (image AUROC / AU-PRO 5%): can 47.2 / 14.4, fabric 57.6 / 17.6, fruit_jelly 86.7 / 46.1, rice 78.1 / 60.3, sheet_metal 85.0 / 52.0, vial 94.7 / 79.6, wallplugs 38.0 / 14.4, walnuts 85.3 / 61.5

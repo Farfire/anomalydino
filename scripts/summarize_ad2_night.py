@@ -16,6 +16,9 @@ out.mkdir(parents=True, exist_ok=True)
 R = [json.load(open(f)) for f in glob.glob(f"{src}/*.json")]
 for r in R:
     r["cat"], r["light"] = r["object"].split("__")
+    r.setdefault("preprocess", "agnostic")
+NOROT = [r for r in R if r["preprocess"] != "agnostic"]  # rotation augmentation off (all-image setting + control)
+R = [r for r in R if r["preprocess"] == "agnostic"]
 LIGHTS = ["regular", "overexposed", "underexposed", "shift_1", "shift_2", "shift_3", "shift_4"]
 MET = [("classification_AUROC", "Image AUROC"), ("seg_AUPRO@0.3", "AU-PRO 30%"), ("seg_AUPRO@0.05", "AU-PRO 5%"),
        ("seg_AUROC", "Pixel AUROC")]
@@ -120,6 +123,19 @@ if v3:
             t = [r["sec_per_image"] for r in rows if r["kind"] == "run"]
             L.append(f"| {s} | {mdl} | " + " | ".join(ms(per_seed(rows, k).values()) for k, _ in MET)
                      + (f" | {np.mean(t):.2f} |" if t else " | n/a |"))
+
+if NOROT:
+    L += ["", "## Rotation augmentation off (normal light, DINOv2): control and all training images", "",
+          "| References | Rotation | " + " | ".join(m[1] for m in MET) + " |", "|---" * (len(MET) + 2) + "|"]
+    for s in sorted({r["shots"] for r in NOROT}):
+        for name, rows in (("on (x8)", sel("dinov2_vits14", s, "regular")),
+                           ("off", [r for r in NOROT if r["shots"] == s and r["light"] == "regular"])):
+            if rows:
+                L.append(f"| {SHOT(s)} | {name} | " + " | ".join(ms(per_seed(rows, k).values()) for k, _ in MET) + " |")
+    allr = sorted((r for r in NOROT if r["shots"] >= 1000), key=lambda r: r["cat"])
+    if allr:
+        L += ["", "All training images, rotation off, per category (image AUROC / AU-PRO 5%): "
+              + ", ".join(f"{r['cat']} {100 * r['classification_AUROC']:.1f} / {100 * r['seg_AUPRO@0.05']:.1f}" for r in allr)]
 
 (out / "tables.md").write_text("\n".join(L) + "\n")
 print("\n".join(L))

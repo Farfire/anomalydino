@@ -4,7 +4,7 @@
 |---|---|
 | ID | EXP-002 |
 | Dates | 2026-12-07 (data), 2026-12-08 (1-shot job 13162, 4/16-shot seed 0 job 13285), night of 2026-12-08 to 09 (work queue: seeds 1-2, 2/8/32-shot, DINOv3, memory-light evaluation) |
-| Status | **Done** (all-image setting still running at the time of writing, see section 9) |
+| Status | **Done** |
 | Roadmap item | Lighting robustness on MVTec AD 2; number of reference images; DINOv3 vs DINOv2 |
 | Author | Fabian Arfire, run by a coding agent |
 
@@ -18,7 +18,7 @@ Measure how well AnomalyDINO (frozen DINOv2, nearest-neighbor patch matching, no
 | ID | Hypothesis | Verdict |
 |---|---|---|
 | H1 | 16 references score lower than 4 (seed-0 result: 72.5 vs 75.2 image AUROC). | ❌ **Rejected.** Over 3 seeds, 16 minus 4 = −0.5 ± 1.7 (standard error) under normal light, and within ±1.4 under every lighting condition. The seed-0 gap was noise from the choice of reference images. |
-| H2 | More references keep improving detection, as on MVTec AD. | ⚠️ **Only up to 4.** Image AUROC rises from 67.7 (1) to 72.6 (4), then plateaus (71 to 72 for 8, 16, 32). Localization (AU-PRO 5%) keeps rising slowly: 37.6 → 41.1 → 42.9. |
+| H2 | More references keep improving detection, as on MVTec AD. | ⚠️ **Only up to 4.** Image AUROC rises from 67.7 (1) to 72.6 (4), then plateaus (71 to 72 for 8, 16, 32 and even **all 137 to 432 training images: 71.6**). Localization (AU-PRO 5%) keeps rising slowly: 37.6 → 41.1 → 42.9 → 43.2 (all). |
 | H3 | Lighting changes hurt AnomalyDINO strongly. | ❌ **Rejected.** On the same 7 categories, paired with normal light: brightness changes cost 0 to 1 point, the colored/directional shifts 1 to 4 points (worst: shift_3, −3.8 at 4 references). |
 | H4 | DINOv3 beats DINOv2. | ❌ **Rejected.** DINOv3-S/16 is 3.5 to 4.6 points lower on image AUROC and **11 to 14 points lower on AU-PRO 5%** at every reference count. It is slightly more robust to lighting, but from a lower level. |
 | H5 | The low scores are caused by a code bug. | ❌ **Rejected** (2026-12-08 investigation). The defects are tiny relative to a model patch, and normal images vary more than defects (section 6). |
@@ -74,16 +74,18 @@ This turned a ~4 h full-A100 job into ~45 to 80 s units that run on the small 1g
 | 4- and 16-shot, seed 0 | 13285 | full A100 80 GB | 3 h 59 min | 47 objects, old evaluation; re-evaluated for AU-PRO 5% |
 | Small-slice test (old evaluation) | 13313 | 1g.10gb | killed after 12 min | out of memory in PRO (motivated section 4) |
 | Work queue (night) | 13353 to 13356 (earlier attempts 13331-13334, 13344-13347, 13349-13352 cancelled for fixes) | 4 × MIG 1g.10gb (prod10), 4 CPU, 14 GB RAM each | 00:36 to 03:24 (2 h 47 min) | 723 units: 488 inference + evaluation, 235 evaluation-only |
-| All-image setting | 13362 | MIG 3g.40gb (prod40), 8 CPU, 56 GB RAM | running | 8 objects, regular light |
+| All-image setting, rotation x8 | 13362 | MIG 3g.40gb (prod40), 8 CPU, 56 GB RAM | cancelled | memory bank would need ~100 GB RAM (35 GB at 36% of can) |
+| All-image setting, rotation off | 13363 | MIG 3g.40gb (prod40) | 03:40 to 04:00 | 8 objects, regular light, 1 to 2.5 min per category |
+| Rotation-off control, 4 and 16 refs, 3 seeds | 13366 | MIG 3g.40gb (prod40) | 03:55 to 04:19 | 48 units, regular light |
 
 **Work queue design** ([`jobs/ad2_worker.sbatch`](../../jobs/ad2_worker.sbatch)). A unit is one backbone × shots × seed × object. Workers on any GPU claim the next unit with an atomic `mkdir`, write `done/<unit>.json`, and release claims of dead jobs, so the run is resumable and nothing runs twice. The cluster allows 4 running jobs per user, so 4 small slices were used; the big GPUs were busy with other teams all night.
 
 **Bugs found and fixed during the night:**
 1. A worker could release a claim whose job id was not written yet, so a few units ran twice and one copy failed. Fix: never release a claim younger than 5 min.
 2. faiss GPU search intermittently ran out of the 10 GB slice at 16 references. Fix: automatic retry with exact CPU search (`--faiss_on_cpu`, same result), and CPU search by default for 32+ references.
-3. All-image (up to 432 references with rotation augmentation) exceeded 14 GB RAM; moved to a 3g.40gb slice.
+3. All-image (up to 432 references with 8 rotations each) exceeded 14 GB RAM on the small slices and would need ~100 GB on a 3g.40gb slice; it was rerun **without rotation augmentation** (`--preprocess force_no_mask_no_rotation`), with a rotation-off control at 4 and 16 references.
 
-Every one of the 723 result files was checked to parse; no unit failed permanently.
+Every one of the 779 result files was checked to parse; no unit failed permanently.
 
 **Inference time per test image** on a 1g.10gb slice (median over units, DINOv2): 0.27 s (2 refs), 0.42 s (4), 0.49 s (8), 0.68 s (16), 4.4 s (32, CPU search). DINOv3: 0.36 s (4), 0.59 s (16). For reference, a full A100 needs ~0.15 s at 1 reference.
 
@@ -149,7 +151,18 @@ Comparing raw means per lighting exaggerates the drop (−6.5 for shift_3), beca
 
 This agrees with the official README, which reports DINOv3 below DINOv2 on MVTec AD and VisA ("With the default settings, DINOv2 seems to stay the better choice").
 
-### 6.5 Context: published MVTec AD 2 baselines (not directly comparable)
+### 6.5 All training images and rotation augmentation (normal light, DINOv2)
+| References | Rotation of references | Image AUROC | AU-PRO 30% | AU-PRO 5% | Pixel AUROC |
+|---|---|---|---|---|---|
+| 4 | on (x8) | 72.6 ± 2.7 | 62.8 ± 0.1 | 41.1 ± 0.9 | 89.8 ± 0.7 |
+| 4 | off | 71.7 ± 1.9 | 63.2 ± 0.5 | 41.0 ± 0.5 | 89.7 ± 0.5 |
+| 16 | on (x8) | 72.1 ± 1.7 | 63.8 ± 0.1 | 42.6 ± 0.2 | 90.4 ± 0.2 |
+| 16 | off | 71.1 ± 1.7 | 64.5 ± 0.6 | 42.9 ± 0.4 | 90.3 ± 0.1 |
+| **all (137 to 432)** | off | **71.6** (1 run, deterministic) | **65.8** | **43.2** | **91.4** |
+
+Rotation augmentation changes image AUROC by about 1 point (within seed noise) at 4 and 16 references, so the all-image row can be compared with the others. **Using every training image does not improve detection** (71.6 vs 72.6 at 4 references); it gives the best localization (AU-PRO 30% 65.8). Per category (image AUROC / AU-PRO 5%): vial 94.7 / 79.6, walnuts 85.3 / 61.5, fruit_jelly 86.7 / 46.1, sheet_metal 85.0 / 52.0, rice 78.1 / 60.3, fabric 57.6 / 17.6, can 47.2 / 14.4, wallplugs 38.0 / 14.4: can and wallplugs stay below chance even with all training images.
+
+### 6.6 Context: published MVTec AD 2 baselines (not directly comparable)
 The MVTec AD 2 paper ([arXiv 2503.21622](https://arxiv.org/abs/2503.21622)) reports AU-PRO 5% on the **private** test set with **all** training images: mean 20 to 31% at 256 × 256 input (Table VII; e.g. EfficientAD 30.8, PatchCore 28.8), and up to 62.3% (PatchCore) at half the original resolution (Table XI). It states that "All methods achieve less than 31% segmentation performance on the TESTpriv of MVTec AD 2" at the default size. Our 41 to 43% AU-PRO 5% with 4 to 32 references is on `test_public`, so it is indicative only; a fair comparison needs a submission of `test_private` maps to the evaluation server.
 
 ## 7. Observations
@@ -165,12 +178,11 @@ The MVTec AD 2 paper ([arXiv 2503.21622](https://arxiv.org/abs/2503.21622)) repo
 
 ## 8. Conclusion
 - **AnomalyDINO is robust to lighting on MVTec AD 2** (0 to 4 points), but its absolute level is low: ~72% image AUROC, ~42% AU-PRO 5%, versus 96.5% AUROC on MVTec AD.
-- **4 reference images are enough for detection**; 16 to 32 give slightly better localization and more stable results. The "16 is worse" result was seed noise.
+- **4 reference images are enough for detection**: 16, 32 and even all training images give the same ~72% image AUROC, with slightly better localization and more stable results. The "16 is worse" result was seed noise.
 - **Keep DINOv2**: DINOv3 is clearly worse here, especially for localization.
 - The bottleneck is **small defects relative to the patch size and large normal variation** (can, wallplugs, fabric), not lighting.
 
 ## 9. Next steps
-- All-image setting (job 13362, running on a 3g.40gb slice): add its row to 6.1 when it finishes.
 - Higher resolution (672 px) or tiling for the tiny-defect categories (can, fabric, wallplugs): the defect must cover more than a few patches.
 - Object-centric crops for wallplugs (one plug per crop) to remove the pile-layout variation.
 - Submit `test_private` maps (best setting: 16 references) to the MVTec benchmark server for a fair comparison with the paper's baselines (needs Fabian's go: it publishes results).
