@@ -4,6 +4,7 @@
 # stopped: a unit is done when $OUT/done/<unit>.json exists; a claim whose job is gone is released.
 # Unit line: kind|model|shots|seed|object   kind = run (inference + streaming eval) | eval (streaming eval of an
 # existing run dir, given in the 6th field). Order of the file = priority.
+# PREPROC=<AnomalyDINO --preprocess option> overrides 'agnostic' (unit names get a suffix).
 # Submit from the DGX: sbatch -p prod10 --gres=gpu:nvidia_a100_1g.10gb:1 --mem=14G ~/anomalydino/jobs/ad2_worker.sbatch
 #SBATCH --job-name=ad2w
 #SBATCH --cpus-per-task=4
@@ -33,7 +34,7 @@ run_unit() {  # $1 kind $2 model $3 shots $4 seed $5 object $6 src ; $u unit nam
     ln -s $D/$5 $W/data/$5
     local RES=448; [[ $2 == dinov3* ]] && RES=512  # same 32 patches per short side (448/14 = 512/16)
     # faiss on GPU runs out of the 10 GB slice for big memory banks: CPU search for >= 32 refs, and as a fallback
-    local args="--dataset MVTecAD2 --data_root $W/data --model_name $2 --shots $3 --just_seed $4 --preprocess agnostic
+    local args="--dataset MVTecAD2 --data_root $W/data --model_name $2 --shots $3 --just_seed $4 --preprocess ${PREPROC:-agnostic}
        --resolution $RES --eval_clf --no-eval_segm --no-save_examples --warmup_iters 0 --tag u"
     local cpu=""; [ "$3" -ge ${CPU_FAISS_MIN:-32} ] && cpu=--faiss_on_cpu  # set CPU_FAISS_MIN high on big GPUs
     if ! (cd $W && python $P/AnomalyDINO/run_anomalydino.py $args $cpu); then
@@ -53,7 +54,7 @@ m = json.load(open(f"{R}/metrics_seed={seed}.json"))[obj]
 r = {k: v for k, v in m.items() if k.startswith("classification")}
 r.update(json.load(open(seg)))
 t = [float(x["Inference_Time"]) for x in csv.DictReader(open(f"{R}/measurements_seed={seed}.csv")) if x["Object"] == obj]
-r.update(kind=kind, model=model, shots=int(shots), seed=int(seed), object=obj, sec_per_image=sum(t) / len(t),
+r.update(preprocess=__import__('os').environ.get('PREPROC', 'agnostic'), kind=kind, model=model, shots=int(shots), seed=int(seed), object=obj, sec_per_image=sum(t) / len(t),
          source=R)
 json.dump(r, open(out, "w"), indent=1)
 PY
@@ -66,7 +67,7 @@ while true; do
   release_stale; picked=""
   while IFS='|' read kind model shots seed obj src; do
     [ -z "$kind" ] && continue
-    u=${kind}_${model}_s${shots}_seed${seed}_${obj}
+    u=${kind}_${model}_s${shots}_seed${seed}_${obj}; [ "${PREPROC:-agnostic}" != agnostic ] && u=${u}_$PREPROC
     [ -f $OUT/done/$u.json ] && continue
     nf=$(grep -cx "$u" $OUT/failed.txt 2>/dev/null); [ "${nf:-0}" -ge 2 ] && continue  # failed twice: give up on it
     mkdir $OUT/claims/$u 2>/dev/null || continue
