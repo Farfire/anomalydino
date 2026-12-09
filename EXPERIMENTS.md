@@ -278,3 +278,7 @@ Each finished experiment has a folder `experiments/YYYY-MM-DD_<short-name>/` wit
 ### 2026-12-09 06:53 — Image score rule checked on MVTec AD (held-out)
 - On the saved EXP-001 patch maps (job 12971, 1-shot, 15 categories, 3 seeds; computed on the Mac in 8 s, rank-based AUROC): top 1% = 96.5 ± 0.4 (448 px) / 96.6 ± 0.4 (672 px), reproducing the paper; **top 0.1% = 95.0 ± 0.5 / 95.2 ± 0.3; max = 95.0 ± 0.5 / 94.6 ± 0.2.**
 - Conclusion: the smaller top fraction that gains +1.3 to +3.4 on MVTec AD 2 loses ~1.5 on MVTec AD. It is dataset-dependent (defect size relative to the image), not a general fix; select it on a validation split. EXP-002 section 6.7 updated.
+
+### 2026-12-09 07:45 — 896 px with 16 refs: stopped (too slow on a 3g.40gb slice)
+- Job 13375 (prod40 3g.40gb, 06:55-07:43): 16 refs x 8 rotations at 896 px makes a memory bank too large for GPU faiss on the 40 GB slice (faiss `allocMemory` failure on sheet_metal); the CPU fallback needed ~335 s per test image (~1.5 h per object), so the run could not finish before morning. Cancelled after 4 of 24 units (seed 0: can, fabric, fruit_jelly, rice); partial results are not reported. Feasible later on a full A100 80 GB, or without rotation augmentation (which changed image AUROC by only ~1 point, EXP-002 section 6.5).
+- No GPU job of ours left on the DGX.
