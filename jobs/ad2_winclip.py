@@ -40,6 +40,53 @@ PROMPTS = {
         "foreign_object": ("a hazelnut mixed into a pile of walnuts",),
     },
 }
+MVTEC_AD_DESCRIPTIONS = {
+    "bottle": ("a glass bottle", "a chipped glass rim", "a broken section of the bottle", "contamination inside the bottle"),
+    "cable": ("an electrical cable", "a bent or missing wire", "cut or punctured cable insulation", "swapped wires in a cable"),
+    "capsule": ("a pharmaceutical capsule", "a cracked or punctured capsule shell", "a scratched or squeezed capsule", "faulty printing on a capsule"),
+    "carpet": ("a carpet surface", "a cut or hole in a carpet", "a discolored patch in a carpet", "a stray thread or metal fragment on a carpet"),
+    "grid": ("a metal mesh grid", "a bent or broken grid wire", "a glue spot on a grid", "a foreign thread or metal fragment on a grid"),
+    "hazelnut": ("a hazelnut shell", "a crack in a hazelnut shell", "a cut or hole in a hazelnut shell", "an unusual printed mark on a hazelnut"),
+    "leather": ("a leather surface", "a cut or puncture in leather", "a stained or glued spot on leather", "an abnormal fold in leather"),
+    "metal_nut": ("a metal hex nut", "a bent or scratched metal nut", "a discolored metal nut", "an upside-down metal nut"),
+    "pill": ("a tablet pill", "a cracked or scratched pill", "a stained or discolored pill", "a pill with incorrect printing or shape"),
+    "screw": ("a metal screw", "a scratch on a screw head or neck", "damaged screw threads", "a damaged screw tip"),
+    "tile": ("a ceramic tile", "a crack or rough patch on a tile", "a glue strip or oil stain on a tile", "a gray streak on a tile"),
+    "toothbrush": ("a toothbrush head", "a toothbrush head with missing bristles", "uneven or damaged toothbrush bristles", "a gap in a toothbrush bristle tuft"),
+    "transistor": ("an electronic transistor", "a bent or cut transistor lead", "a damaged transistor case", "a misplaced transistor"),
+    "wood": ("a wood surface", "a hole or scratch in wood", "a discolored patch on wood", "a liquid stain on wood"),
+    "zipper": ("a zipper", "broken or split zipper teeth", "squeezed or rough zipper teeth", "defective zipper fabric"),
+}
+
+
+def mvtec_ad_prompts():
+    return {
+        category: {
+            "normal": tuple(f"{obj} {state}" for state in ("without damage", "in normal condition", "without defects")),
+            "generic": tuple(f"{obj} {state}" for state in ("with a defect", "with damage", "with an anomaly")),
+            **{f"defect_{i}": (description,) for i, description in enumerate(descriptions, start=1)},
+        }
+        for category, (obj, *descriptions) in MVTEC_AD_DESCRIPTIONS.items()
+    }
+
+
+def test_images(dataset, category, original):
+    root = dataset / ("test" if original else "test_public")
+    if original:
+        photos = sorted(root.glob("*/*.png"))
+    else:
+        photos = sorted(root.glob("good/*_regular.png")) + sorted(root.glob("bad/*_regular.png"))
+        assert len(photos) == 15 + {"can": 12, "walnuts": 10}[category]
+    assert photos and any(photo.parent.name == "good" for photo in photos)
+    for photo in photos:
+        label = photo.parent.name
+        mask = None
+        if label != "good":
+            gt = (dataset if original else root) / "ground_truth" / label
+            mask = gt / f"{photo.stem}_mask.png"
+            if not mask.is_file():
+                raise FileNotFoundError(mask)
+        yield photo, mask
 
 
 def text_embeddings(model, tokenizer, prompts):
@@ -108,8 +155,15 @@ def main():
     parser.add_argument("dataset", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--commit", required=True)
+    parser.add_argument("--benchmark", choices=("mvtec-ad-2", "mvtec-ad"), default="mvtec-ad-2")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
+    original = args.benchmark == "mvtec-ad"
+    prompt_sets = mvtec_ad_prompts() if original else PROMPTS
+    inputs = {category: list(test_images(args.dataset / category, category, original)) for category in prompt_sets}
+    if original:
+        counts = [mask is None for samples in inputs.values() for _, mask in samples]
+        assert len(counts) == 1725 and sum(counts) == 467, "unexpected MVTec AD test split"
     started = time.monotonic()
     torch.cuda.get_device_properties(0)
     model, _, transform = open_clip.create_model_and_transforms(BACKBONE, pretrained=WEIGHTS, device="cuda")
@@ -119,36 +173,30 @@ def main():
     height, width = model.visual.image_size
     results = {"model": BACKBONE, "weights": WEIGHTS, "commit": args.commit, "torch": torch.__version__,
                "open_clip": open_clip.__version__, "gpu": torch.cuda.get_device_name(0),
-               "model_setup_seconds": time.monotonic() - started, "split": "test_public/regular",
-               "image_size": [width, height], "templates": TEMPLATES, "prompts": PROMPTS, "categories": {}}
-    for category, prompts in PROMPTS.items():
+               "model_setup_seconds": time.monotonic() - started, "split": "test" if original else "test_public/regular",
+               "benchmark": args.benchmark, "image_size": [width, height], "templates": TEMPLATES,
+               "prompts": prompt_sets, "categories": {}}
+    for category, prompts in prompt_sets.items():
         names, embeddings = text_embeddings(model, tokenizer, prompts)
-        split = args.dataset / category / "test_public"
         records = []
         output = args.output / category
         output.mkdir(exist_ok=True)
-        for label in ("good", "bad"):
-            photos = sorted((split / label).glob("*_regular.png"))
-            assert len(photos) == (15 if label == "bad" else {"can": 12, "walnuts": 10}[category])
-            for photo in photos:
-                with Image.open(photo) as original:
-                    size = original.size
-                    # Keep the entire field of view, including border defects.
-                    batch = transform(resize(original.convert("RGB"), [height, width],
-                                             InterpolationMode.BICUBIC)).unsqueeze(0).to("cuda")
-                start_image = time.monotonic()
-                global_score, maps = infer(model, batch, embeddings, geometry)
-                assert np.isfinite(maps).all() and maps.shape == (len(names), 15, 15)
-                elapsed = time.monotonic() - start_image
-                path = output / f"{label}_{photo.stem}.npz"
-                np.savez_compressed(path, scores=maps)
-                mask = split / "ground_truth" / "bad" / f"{photo.stem}_mask.png" if label == "bad" else None
-                if mask is not None:
-                    assert mask.is_file()
-                records.append({"file": str(photo.relative_to(args.dataset)), "size": size,
-                                "mask": str(mask) if mask else None, "map": str(path),
-                                "global": global_score.tolist(), "peak": maps.max(axis=(1, 2)).tolist(),
-                                "inference_seconds": elapsed})
+        for photo, mask in inputs[category]:
+            with Image.open(photo) as source:
+                size = source.size
+                # Keep the entire field of view, including border defects.
+                batch = transform(resize(source.convert("RGB"), [height, width],
+                                         InterpolationMode.BICUBIC)).unsqueeze(0).to("cuda")
+            start_image = time.monotonic()
+            global_score, maps = infer(model, batch, embeddings, geometry)
+            assert np.isfinite(maps).all() and maps.shape == (len(names), 15, 15)
+            elapsed = time.monotonic() - start_image
+            path = output / f"{photo.parent.name}_{photo.stem}.npz"
+            np.savez_compressed(path, scores=maps)
+            records.append({"file": str(photo.relative_to(args.dataset)), "size": size,
+                            "mask": str(mask) if mask else None, "map": str(path),
+                            "global": global_score.tolist(), "peak": maps.max(axis=(1, 2)).tolist(),
+                            "inference_seconds": elapsed})
         print(f"{category}: encoded {len(records)} images", flush=True)
         results["categories"][category] = {
             "map_order": names,
@@ -157,6 +205,10 @@ def main():
             "images": [{k: v for k, v in record.items() if k not in ("mask", "map")} |
                        {"map": str(Path(record["map"]).relative_to(args.output))} for record in records],
         }
+        partial = args.output / "summary.partial.json"
+        temporary = partial.with_suffix(".tmp")
+        temporary.write_text(json.dumps(results, indent=2, allow_nan=False) + "\n")
+        temporary.replace(partial)
     results["total_seconds"] = time.monotonic() - started
     (args.output / "summary.json").write_text(json.dumps(results, indent=2, allow_nan=False) + "\n")
     print("WinCLIP pilot finished", flush=True)
