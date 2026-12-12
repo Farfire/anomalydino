@@ -16,7 +16,7 @@ mkdir -p "$work" "$dest"
 
 trap 'rsync -a --exclude="_tmp_sam" --exclude="cache_maps" "$work"/ "$dest"/' EXIT
 
-export PYTHONPATH="$project/pilot-deps/openclip-2.32.0:${PYTHONPATH:-}"
+export PYTHONPATH="$project/pilot-deps/openclip-2.32.0:$project/pilot-deps/sam:${PYTHONPATH:-}"
 export HF_HOME="$project/model-cache/huggingface"
 export TORCH_HOME="$project/model-cache/torch"
 export OMP_NUM_THREADS="$SLURM_CPUS_PER_TASK"
@@ -26,6 +26,7 @@ if [[ ! -d "$dataset/bottle/test/good" || ! -d "$dataset/zipper/ground_truth" ]]
     tar -xJf "$project/data/archives/mvtec_anomaly_detection.tar.xz" -C "$dataset"
 fi
 
+cd "$project/AnomalyDINO"
 "$project/venv/bin/python" -u "$1/mvtec_study.py" \
     "$dataset" \
     "$work" \

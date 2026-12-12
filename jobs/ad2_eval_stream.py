@@ -21,8 +21,25 @@ from scipy.ndimage import label
 
 sys.path.insert(0, os.getcwd())  # the AnomalyDINO checkout
 
-from src.post_eval import parse_dataset_files, trapezoid
-from src.utils import dists2map
+try:
+    from src.post_eval import parse_dataset_files, trapezoid
+    from src.utils import dists2map
+except ModuleNotFoundError:
+    parse_dataset_files = dists2map = None
+
+    def trapezoid(x, y, x_max=None):
+        """Piecewise-linear integral of y(x) up to x_max (matches upstream src.post_eval.trapezoid)."""
+        x = np.asarray(x, dtype=np.float64)
+        y = np.asarray(y, dtype=np.float64)
+        if x_max is not None:
+            mask = x <= x_max
+            x_cut, y_cut = x[mask], y[mask]
+            if len(x_cut) == 0 or x_cut[-1] < x_max:
+                y_end = float(np.interp(x_max, x, y))
+                x_cut = np.append(x_cut, x_max)
+                y_cut = np.append(y_cut, y_end)
+            x, y = x_cut, y_cut
+        return float(getattr(np, "trapezoid", getattr(np, "trapz", None))(y, x))
 
 NBINS = 1 << 20
 LIMITS = (0.05, 0.3)
