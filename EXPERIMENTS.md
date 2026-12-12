@@ -10,6 +10,7 @@ Each finished experiment has a folder `experiments/YYYY-MM-DD_<short-name>/` wit
 |---|---|---|---|---|
 | EXP-001 | 2026-12-07 | AnomalyDINO 1-shot reproduction on MVTec AD, 448 vs 672 px | Paper reproduced exactly: image AUROC 96.6 / 96.5, PRO 92.7 / 91.7 (672 / 448 px); 448 px is ~2× faster for −1.0 PRO | [REPORT](experiments/2026-12-07_mvtec-1shot-reproduction/REPORT.md) |
 | EXP-002 | 2026-12-09 | AnomalyDINO on MVTec AD 2: 1-32 reference images, 6 lighting conditions, DINOv3, memory-light PRO | 4 refs: 72.6 ± 2.7 image AUROC, 41.1 AU-PRO 5%; 16 refs not worse than 4 (−0.5 ± 1.7); lighting costs 0-4 points; DINOv3 lower (−4 AUROC, −12 AU-PRO 5%); evaluation RAM 55 GB → 0.4 GB | [REPORT](experiments/2026-12-09_mvtec-ad2-shots-lighting/REPORT.md) |
+| EXP-003 | 2026-12-12 | Zero-shot WinCLIP generic vs specific prompts, MVTec AD 2 can and walnuts | Specific minus generic AU-PRO 5%: can -4.1 pp, walnuts -3.2 pp | [REPORT](experiments/2026-12-12_mvtec-ad2-winclip-prompts/REPORT.md) |
 
 ## Project setup evidence
 
@@ -290,3 +291,5 @@ Each finished experiment has a folder `experiments/YYYY-MM-DD_<short-name>/` wit
 - 2026-12-12 11:52 — Queued the zero-shot WinCLIP pilot as Slurm job `13600` (`prod10`, A100 `1g.10gb`, 4 CPU, 12 GB RAM, 40 min limit, code `0213afb`). Status at submission was pending for resources. The paired test uses 52 regular-light MVTec AD 2 public images (27 can, 25 walnuts), OpenCLIP ViT-B/16+ at 240 px, and the same 2×2 and 3×3 masked patch windows for generic and defect-specific prompts. Ground-truth masks are used only for evaluation. The run writes scores, maps and a log to DGX HOME `~/anomalydino/results/ad2-winclip-13600/`. A Mac watcher pulls that directory into `results/ad2-winclip-13600/` after the job exits. No metrics yet.
 
 - 2026-12-12 11:57 — Visualized two saved AnomalyDINO DINOv2 maps (can 002 and walnuts 003, MVTec AD 2 public regular light, 4 references, 896 px, seed 0) alongside the dataset masks. The highest score was outside the annotated defect in both examples. Views saved in `results/ad2-defect-originals/viewer/`. These are selected qualitative examples. WinCLIP job 13600 remained pending. No new inference.
+
+- 2026-12-12 12:51 — Completed [EXP-003](experiments/2026-12-12_mvtec-ad2-winclip-prompts/REPORT.md) on Colab L4 with code `0213afb`. Verified 52 score-map bundles and the summary on the Mac at `results/ad2-winclip-colab/output/`. Specific minus generic whole-image AUROC / AU-PRO 5%: can -20.0 / -4.1 pp, walnuts -12.7 / -3.2 pp. Cancelled queued DGX fallback 13600 after Colab finished (zero runtime). No benchmark upload.
