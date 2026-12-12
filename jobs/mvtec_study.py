@@ -281,7 +281,7 @@ def run_part1_dinov2(dataset: Path, output: Path, categories, device: torch.devi
                 grids_list.append(grid)
                 sizes_list.append(size_wh)
 
-            # Mutual scoring (exact upstream run_anomalydino_batched.py)
+            # Mutual scoring (exact upstream run_anomalydino_batched.py, row-chunked to fit 10 GB VRAM)
             normed = [F.normalize(torch.tensor(f, device=device, dtype=torch.float32), dim=1) for f in feats_list]
             patch_maps = []
             image_scores = []
@@ -291,19 +291,22 @@ def run_part1_dinov2(dataset: Path, output: Path, categories, device: torch.devi
                 ts = time.monotonic()
                 sample_f = normed[idx]
                 others_f = torch.cat([normed[j] for j in range(len(normed)) if j != idx], dim=0)
-                cos_dist = 1.0 - (sample_f @ others_f.T)
-                k = max(1, int(0.001 * cos_dist.shape[1]))
-                q_dist = torch.kthvalue(cos_dist, k, dim=1).values.unsqueeze(1)
-                low_mask = (cos_dist < q_dist) if k > 1 else (cos_dist <= q_dist)
-                denom = low_mask.sum(dim=1).clamp(min=1)
-                means = (cos_dist * low_mask).sum(dim=1) / denom
-                dists = means.cpu().numpy()
+                k = max(1, int(0.001 * others_f.shape[0]))
+                means_chunks = []
+                for r0 in range(0, sample_f.shape[0], 256):
+                    cos_dist = 1.0 - (sample_f[r0:r0 + 256] @ others_f.T)
+                    q_dist = torch.kthvalue(cos_dist, k, dim=1).values.unsqueeze(1)
+                    low_mask = (cos_dist < q_dist) if k > 1 else (cos_dist <= q_dist)
+                    denom = low_mask.sum(dim=1, dtype=torch.float32).clamp(min=1.0)
+                    means_chunks.append((cos_dist * low_mask).sum(dim=1) / denom)
+                    del cos_dist, q_dist, low_mask
+                dists = torch.cat(means_chunks, dim=0).cpu().numpy()
                 dists[~masks_list[idx]] = 0.0
                 sync_if_cuda(device)
                 score_times.append(time.monotonic() - ts)
                 patch_maps.append(dists.reshape(grids_list[idx]).astype(np.float32))
                 image_scores.append(mean_top1p(dists))
-                del cos_dist, others_f
+                del others_f, means_chunks
 
             del normed
             if device.type == "cuda":
@@ -981,9 +984,9 @@ def sam_grid_regions(predictor, size_wh: tuple[int, int], device: torch.device, 
     lbl_t = torch.ones((pts_t.shape[0], 1), dtype=torch.int, device=device)
 
     masks_out = []
-    for s0 in range(0, pts_t.shape[0], 32):
-        p_chunk = pts_t[s0:s0 + 32]
-        l_chunk = lbl_t[s0:s0 + 32]
+    for s0 in range(0, pts_t.shape[0], 16):
+        p_chunk = pts_t[s0:s0 + 16]
+        l_chunk = lbl_t[s0:s0 + 16]
         sparse_emb, dense_emb = predictor.model.prompt_encoder(points=(p_chunk, l_chunk), boxes=None, masks=None)
         low_res, iou_preds = predictor.model.mask_decoder(
             image_embeddings=predictor.features,

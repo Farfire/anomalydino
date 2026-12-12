@@ -20,6 +20,7 @@ export PYTHONPATH="$project/pilot-deps/openclip-2.32.0:$project/pilot-deps/sam:$
 export HF_HOME="$project/model-cache/huggingface"
 export TORCH_HOME="$project/model-cache/torch"
 export OMP_NUM_THREADS="$SLURM_CPUS_PER_TASK"
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 
 if [[ ! -d "$dataset/bottle/test/good" || ! -d "$dataset/zipper/ground_truth" ]]; then
     mkdir -p "$dataset"
