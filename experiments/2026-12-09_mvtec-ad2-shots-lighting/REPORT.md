@@ -9,7 +9,7 @@
 | Author | Fabian Arfire, run by a coding agent |
 
 ## 0. Answers at a glance
-Common to every row unless stated: **method** AnomalyDINO (official code, commit `dd35b0f`): frozen backbone, no training; every test patch is compared with all patches of the reference (normal training) images by cosine distance to the nearest neighbor (k = 1, faiss); image score = mean of the top 1% patch distances; pixel map = patch distances upsampled and smoothed. **Data**: MVTec AD 2 `test_public` (the only split with public ground truth): 8 categories, 184 test images per lighting condition (1,084 over all conditions); references taken from `train` (regular light only). **Seeds**: 0, 1, 2 (disjoint reference images). **Numbers**: mean over the 8 categories, then mean ± std over the 3 seeds; image AUROC = detection, AU-PRO 5% = localization (section 3).
+Common to every row unless stated: **method** AnomalyDINO (official code, commit `dd35b0f`): frozen backbone, no training; every test patch is compared with all patches of the reference (normal training) images by cosine distance to the nearest neighbor (k = 1, faiss); image score = mean of the top 1% patch distances; pixel map = patch distances upsampled and smoothed. **Data**: MVTec AD 2 `test_public` (the only split with public ground truth): 8 categories, 184 regular-light test images (1,084 over all conditions); references taken from `train` (regular light only). **Seeds**: 0, 1, 2 (disjoint reference images). **Numbers**: mean over the 8 categories, then mean ± std over the 3 seeds; image AUROC = detection, AU-PRO 5% = localization (section 3).
 
 | # | Question | Answer | Exactly what was run | Compute |
 |---|---|---|---|---|
@@ -145,7 +145,7 @@ This turned a ~4 h full-A100 job into ~45 to 80 s units that run on the small 1g
 2. faiss GPU search intermittently ran out of the 10 GB slice at 16 references. Fix: automatic retry with exact CPU search (`--faiss_on_cpu`, same result), and CPU search by default for 32+ references.
 3. All-image (up to 432 references with 8 rotations each) exceeded 14 GB RAM on the small slices and would need ~100 GB on a 3g.40gb slice; it was rerun **without rotation augmentation** (`--preprocess force_no_mask_no_rotation`), with a rotation-off control at 4 and 16 references.
 
-Every one of the 779 result files was checked to parse; no unit failed permanently.
+The overnight queue and follow-up runs produced 851 result JSON files used in the analysis. Four additional units from stopped job 13375 are retained separately and excluded from the analysis.
 
 **Inference time per test image** on a 1g.10gb slice (median over units, DINOv2): 0.27 s (2 refs), 0.42 s (4), 0.49 s (8), 0.68 s (16), 4.4 s (32, CPU search). DINOv3: 0.36 s (4), 0.59 s (16). For reference, a full A100 needs ~0.15 s at 1 reference.
 
@@ -281,6 +281,19 @@ The MVTec AD 2 paper ([arXiv 2503.21622](https://arxiv.org/abs/2503.21622)) repo
 ![Clean examples](ad2_clean_grid.png)
 
 *Real test images, nothing drawn on them. Columns: normal | defective | plain zoom on the defect. Rows: can, wallplugs, fabric, walnuts, vial.*
+
+### 7.1 Original-resolution defect examples
+
+Six regular-light images from the public test split were copied from the original dataset and verified by SHA-256 against the DGX copies. Each example has an untouched PNG, a close-up and an outline derived from its dataset ground-truth mask.
+
+| Category | Original size | Image IDs | Annotated pixels in ID order |
+|---|---|---|---|
+| Can | 2232 × 1024 | 000, 002, 008 | 60, 25, 450 |
+| Walnuts | 2448 × 2048 | 000, 003, 013 | 12,406, 1,340, 119,115 |
+
+These are selected examples for inspection. The can marks are small even at native resolution. Walnut 003 shows a small dark defect amid the shell texture. The 4-reference, 448 px model scored 49.4 ± 7.3 image AUROC on can and 81.8 ± 1.9 on walnuts. The examples illustrate defect visibility. Establishing what caused each model error requires comparing the anomaly maps with the masks.
+
+The originals, matching masks, checksums and individual viewers are under `results/ad2-defect-originals/` on the Mac (git-ignored). To recover any original from the dataset, use `<category>/test_public/bad/<ID>_regular.png` and `<category>/test_public/ground_truth/bad/<ID>_regular_mask.png`.
 
 ## 8. Conclusion
 - **AnomalyDINO is robust to lighting on MVTec AD 2** (0 to 4 points), but its absolute level is low: ~72% image AUROC, ~42% AU-PRO 5%, versus 96.5% AUROC on MVTec AD.
