@@ -1,0 +1,983 @@
+{
+  "model": "ViT-B-16-plus-240",
+  "weights": "laion400m_e31",
+  "commit": "357fe7d",
+  "torch": "2.14.1+cu130",
+  "open_clip": "2.32.0",
+  "gpu": "NVIDIA L4",
+  "model_setup_seconds": 13.663182476999992,
+  "split": "test",
+  "benchmark": "mvtec-ad",
+  "image_size": [
+    240,
+    240
+  ],
+  "templates": [
+    "a photo of {}",
+    "a close-up of {}",
+    "an inspection image of {}"
+  ],
+  "prompts": {
+    "bottle": {
+      "normal": [
+        "a glass bottle without damage",
+        "a glass bottle in normal condition",
+        "a glass bottle without defects"
+      ],
+      "generic": [
+        "a glass bottle with a defect",
+        "a glass bottle with damage",
+        "a glass bottle with an anomaly"
+      ],
+      "defect_1": [
+        "a chipped glass rim"
+      ],
+      "defect_2": [
+        "a broken section of the bottle"
+      ],
+      "defect_3": [
+        "contamination inside the bottle"
+      ]
+    },
+    "cable": {
+      "normal": [
+        "an electrical cable without damage",
+        "an electrical cable in normal condition",
+        "an electrical cable without defects"
+      ],
+      "generic": [
+        "an electrical cable with a defect",
+        "an electrical cable with damage",
+        "an electrical cable with an anomaly"
+      ],
+      "defect_1": [
+        "a bent or missing wire"
+      ],
+      "defect_2": [
+        "cut or punctured cable insulation"
+      ],
+      "defect_3": [
+        "swapped wires in a cable"
+      ]
+    },
+    "capsule": {
+      "normal": [
+        "a pharmaceutical capsule without damage",
+        "a pharmaceutical capsule in normal condition",
+        "a pharmaceutical capsule without defects"
+      ],
+      "generic": [
+        "a pharmaceutical capsule with a defect",
+        "a pharmaceutical capsule with damage",
+        "a pharmaceutical capsule with an anomaly"
+      ],
+      "defect_1": [
+        "a cracked or punctured capsule shell"
+      ],
+      "defect_2": [
+        "a scratched or squeezed capsule"
+      ],
+      "defect_3": [
+        "faulty printing on a capsule"
+      ]
+    },
+    "carpet": {
+      "normal": [
+        "a carpet surface without damage",
+        "a carpet surface in normal condition",
+        "a carpet surface without defects"
+      ],
+      "generic": [
+        "a carpet surface with a defect",
+        "a carpet surface with damage",
+        "a carpet surface with an anomaly"
+      ],
+      "defect_1": [
+        "a cut or hole in a carpet"
+      ],
+      "defect_2": [
+        "a discolored patch in a carpet"
+      ],
+      "defect_3": [
+        "a stray thread or metal fragment on a carpet"
+      ]
+    },
+    "grid": {
+      "normal": [
+        "a metal mesh grid without damage",
+        "a metal mesh grid in normal condition",
+        "a metal mesh grid without defects"
+      ],
+      "generic": [
+        "a metal mesh grid with a defect",
+        "a metal mesh grid with damage",
+        "a metal mesh grid with an anomaly"
+      ],
+      "defect_1": [
+        "a bent or broken grid wire"
+      ],
+      "defect_2": [
+        "a glue spot on a grid"
+      ],
+      "defect_3": [
+        "a foreign thread or metal fragment on a grid"
+      ]
+    },
+    "hazelnut": {
+      "normal": [
+        "a hazelnut shell without damage",
+        "a hazelnut shell in normal condition",
+        "a hazelnut shell without defects"
+      ],
+      "generic": [
+        "a hazelnut shell with a defect",
+        "a hazelnut shell with damage",
+        "a hazelnut shell with an anomaly"
+      ],
+      "defect_1": [
+        "a crack in a hazelnut shell"
+      ],
+      "defect_2": [
+        "a cut or hole in a hazelnut shell"
+      ],
+      "defect_3": [
+        "an unusual printed mark on a hazelnut"
+      ]
+    },
+    "leather": {
+      "normal": [
+        "a leather surface without damage",
+        "a leather surface in normal condition",
+        "a leather surface without defects"
+      ],
+      "generic": [
+        "a leather surface with a defect",
+        "a leather surface with damage",
+        "a leather surface with an anomaly"
+      ],
+      "defect_1": [
+        "a cut or puncture in leather"
+      ],
+      "defect_2": [
+        "a stained or glued spot on leather"
+      ],
+      "defect_3": [
+        "an abnormal fold in leather"
+      ]
+    },
+    "metal_nut": {
+      "normal": [
+        "a metal hex nut without damage",
+        "a metal hex nut in normal condition",
+        "a metal hex nut without defects"
+      ],
+      "generic": [
+        "a metal hex nut with a defect",
+        "a metal hex nut with damage",
+        "a metal hex nut with an anomaly"
+      ],
+      "defect_1": [
+        "a bent or scratched metal nut"
+      ],
+      "defect_2": [
+        "a discolored metal nut"
+      ],
+      "defect_3": [
+        "an upside-down metal nut"
+      ]
+    },
+    "pill": {
+      "normal": [
+        "a tablet pill without damage",
+        "a tablet pill in normal condition",
+        "a tablet pill without defects"
+      ],
+      "generic": [
+        "a tablet pill with a defect",
+        "a tablet pill with damage",
+        "a tablet pill with an anomaly"
+      ],
+      "defect_1": [
+        "a cracked or scratched pill"
+      ],
+      "defect_2": [
+        "a stained or discolored pill"
+      ],
+      "defect_3": [
+        "a pill with incorrect printing or shape"
+      ]
+    },
+    "screw": {
+      "normal": [
+        "a metal screw without damage",
+        "a metal screw in normal condition",
+        "a metal screw without defects"
+      ],
+      "generic": [
+        "a metal screw with a defect",
+        "a metal screw with damage",
+        "a metal screw with an anomaly"
+      ],
+      "defect_1": [
+        "a scratch on a screw head or neck"
+      ],
+      "defect_2": [
+        "damaged screw threads"
+      ],
+      "defect_3": [
+        "a damaged screw tip"
+      ]
+    },
+    "tile": {
+      "normal": [
+        "a ceramic tile without damage",
+        "a ceramic tile in normal condition",
+        "a ceramic tile without defects"
+      ],
+      "generic": [
+        "a ceramic tile with a defect",
+        "a ceramic tile with damage",
+        "a ceramic tile with an anomaly"
+      ],
+      "defect_1": [
+        "a crack or rough patch on a tile"
+      ],
+      "defect_2": [
+        "a glue strip or oil stain on a tile"
+      ],
+      "defect_3": [
+        "a gray streak on a tile"
+      ]
+    },
+    "toothbrush": {
+      "normal": [
+        "a toothbrush head without damage",
+        "a toothbrush head in normal condition",
+        "a toothbrush head without defects"
+      ],
+      "generic": [
+        "a toothbrush head with a defect",
+        "a toothbrush head with damage",
+        "a toothbrush head with an anomaly"
+      ],
+      "defect_1": [
+        "a toothbrush head with missing bristles"
+      ],
+      "defect_2": [
+        "uneven or damaged toothbrush bristles"
+      ],
+      "defect_3": [
+        "a gap in a toothbrush bristle tuft"
+      ]
+    },
+    "transistor": {
+      "normal": [
+        "an electronic transistor without damage",
+        "an electronic transistor in normal condition",
+        "an electronic transistor without defects"
+      ],
+      "generic": [
+        "an electronic transistor with a defect",
+        "an electronic transistor with damage",
+        "an electronic transistor with an anomaly"
+      ],
+      "defect_1": [
+        "a bent or cut transistor lead"
+      ],
+      "defect_2": [
+        "a damaged transistor case"
+      ],
+      "defect_3": [
+        "a misplaced transistor"
+      ]
+    },
+    "wood": {
+      "normal": [
+        "a wood surface without damage",
+        "a wood surface in normal condition",
+        "a wood surface without defects"
+      ],
+      "generic": [
+        "a wood surface with a defect",
+        "a wood surface with damage",
+        "a wood surface with an anomaly"
+      ],
+      "defect_1": [
+        "a hole or scratch in wood"
+      ],
+      "defect_2": [
+        "a discolored patch on wood"
+      ],
+      "defect_3": [
+        "a liquid stain on wood"
+      ]
+    },
+    "zipper": {
+      "normal": [
+        "a zipper without damage",
+        "a zipper in normal condition",
+        "a zipper without defects"
+      ],
+      "generic": [
+        "a zipper with a defect",
+        "a zipper with damage",
+        "a zipper with an anomaly"
+      ],
+      "defect_1": [
+        "broken or split zipper teeth"
+      ],
+      "defect_2": [
+        "squeezed or rough zipper teeth"
+      ],
+      "defect_3": [
+        "defective zipper fabric"
+      ]
+    }
+  },
+  "total_seconds": 359.29286934999993,
+  "n_categories": 15,
+  "n_images": 1725,
+  "n_normal": 467,
+  "n_defective": 1258,
+  "overall_median_inference_seconds": 0.08156708799998569,
+  "macro": {
+    "generic": {
+      "image_auroc_global": 0.8386147677759049,
+      "image_auroc_peak": 0.8316284490990777,
+      "seg_AUROC": 0.7851691156412831,
+      "seg_AUPRO@0.3": 0.5590781314836789,
+      "seg_AUPRO@0.05": 0.22788104453620842
+    },
+    "specific": {
+      "image_auroc_global": 0.7669876303377535,
+      "image_auroc_peak": 0.7672497564763328,
+      "seg_AUROC": 0.7300626423340166,
+      "seg_AUPRO@0.3": 0.42840956898378485,
+      "seg_AUPRO@0.05": 0.16303147253238212
+    },
+    "anomalydino_1shot_672": {
+      "image_auroc": 0.9664509218422918,
+      "seg_AUROC": 0.9684005539604452,
+      "seg_AUPRO@0.3": 0.9273285667198469
+    },
+    "anomalydino_1shot_448": {
+      "image_auroc": 0.9651921988152378,
+      "seg_AUROC": 0.9626194094720476,
+      "seg_AUPRO@0.3": 0.9172033658130818
+    }
+  },
+  "subgroups": {
+    "textures": {
+      "generic": {
+        "image_auroc_global": 0.9939446247060005,
+        "image_auroc_peak": 0.9904661969593641,
+        "seg_AUROC": 0.8421388670769658,
+        "seg_AUPRO@0.3": 0.5858204331463904,
+        "seg_AUPRO@0.05": 0.2612860619621712
+      },
+      "specific": {
+        "image_auroc_global": 0.9845180193775619,
+        "image_auroc_peak": 0.9763245616098877,
+        "seg_AUROC": 0.8350280878224715,
+        "seg_AUPRO@0.3": 0.5409791167814395,
+        "seg_AUPRO@0.05": 0.22670510962059653
+      },
+      "anomalydino_1shot_672": {
+        "image_auroc": 0.9941057188425609,
+        "seg_AUPRO@0.3": 0.9513964072478639
+      }
+    },
+    "objects": {
+      "generic": {
+        "image_auroc_global": 0.7609498393108572,
+        "image_auroc_peak": 0.7522095751689345,
+        "seg_AUROC": 0.7566842399234417,
+        "seg_AUPRO@0.3": 0.5457069806523233,
+        "seg_AUPRO@0.05": 0.21117853582322704
+      },
+      "specific": {
+        "image_auroc_global": 0.6582224358178493,
+        "image_auroc_peak": 0.6627123539095554,
+        "seg_AUROC": 0.6775799195897891,
+        "seg_AUPRO@0.3": 0.37212479508495755,
+        "seg_AUPRO@0.05": 0.1311946539882749
+      },
+      "anomalydino_1shot_672": {
+        "image_auroc": 0.9526235233421572,
+        "seg_AUPRO@0.3": 0.9152946464558382
+      }
+    }
+  },
+  "categories": {
+    "bottle": {
+      "type": "object",
+      "map_order": [
+        "generic",
+        "defect_1",
+        "defect_2",
+        "defect_3",
+        "specific"
+      ],
+      "metrics": {
+        "generic": {
+          "seg_AUPRO@0.05": 0.27634974070222534,
+          "seg_AUPRO@0.3": 0.5602482422102089,
+          "seg_AUPRO": 0.5602482422102089,
+          "seg_AUROC": 0.7709095291966365,
+          "seg_F1": 0.41286564807949955,
+          "n_images": 83,
+          "image_auroc_global": 0.9182539682539682,
+          "image_auroc_peak": 0.9253968253968254
+        },
+        "specific": {
+          "seg_AUPRO@0.05": 0.28601355009512786,
+          "seg_AUPRO@0.3": 0.5579183931996853,
+          "seg_AUPRO": 0.5579183931996853,
+          "seg_AUROC": 0.7093481519690681,
+          "seg_F1": 0.2795437407094208,
+          "n_images": 83,
+          "image_auroc_global": 0.8865079365079365,
+          "image_auroc_peak": 0.8904761904761905
+        }
+      },
+      "anomalydino_1shot_672": {
+        "image_auroc": 0.9973544973544973,
+        "seg_AUPRO@0.3": 0.9594842875602192,
+        "seg_AUROC": 0.9877042407680126
+      },
+      "median_inference_seconds": 0.07888467200001514
+    },
+    "cable": {
+      "type": "object",
+      "map_order": [
+        "generic",
+        "defect_1",
+        "defect_2",
+        "defect_3",
+        "specific"
+      ],
+      "metrics": {
+        "generic": {
+          "seg_AUPRO@0.05": 0.01471767470024966,
+          "seg_AUPRO@0.3": 0.11727907554114547,
+          "seg_AUPRO": 0.11727907554114547,
+          "seg_AUROC": 0.4824131606438683,
+          "seg_F1": 0.09390077153385396,
+          "n_images": 150,
+          "image_auroc_global": 0.6823463268365817,
+          "image_auroc_peak": 0.6763493253373314
+        },
+        "specific": {
+          "seg_AUPRO@0.05": 0.026877918550824453,
+          "seg_AUPRO@0.3": 0.1783118279037404,
+          "seg_AUPRO": 0.1783118279037404,
+          "seg_AUROC": 0.5860967590691253,
+          "seg_F1": 0.07623603828026787,
+          "n_images": 150,
+          "image_auroc_global": 0.4943778110944527,
+          "image_auroc_peak": 0.470952023988006
+        }
+      },
+      "anomalydino_1shot_672": {
+        "image_auroc": 0.9265992003998001,
+        "seg_AUPRO@0.3": 0.8937775891842972,
+        "seg_AUROC": 0.9456748903831032
+      },
+      "median_inference_seconds": 0.07843936849999977
+    },
+    "capsule": {
+      "type": "object",
+      "map_order": [
+        "generic",
+        "defect_1",
+        "defect_2",
+        "defect_3",
+        "specific"
+      ],
+      "metrics": {
+        "generic": {
+          "seg_AUPRO@0.05": 0.18269232987230122,
+          "seg_AUPRO@0.3": 0.6042305809105626,
+          "seg_AUPRO": 0.6042305809105626,
+          "seg_AUROC": 0.8575832439760805,
+          "seg_F1": 0.10058740463826589,
+          "n_images": 132,
+          "image_auroc_global": 0.6577582768248903,
+          "image_auroc_peak": 0.6262465097726366
+        },
+        "specific": {
+          "seg_AUPRO@0.05": 0.036545262060865356,
+          "seg_AUPRO@0.3": 0.15389420114892882,
+          "seg_AUPRO": 0.15389420114892882,
+          "seg_AUROC": 0.6407618005352448,
+          "seg_F1": 0.06322001506709767,
+          "n_images": 132,
+          "image_auroc_global": 0.7036298364579179,
+          "image_auroc_peak": 0.7052253689668927
+        }
+      },
+      "anomalydino_1shot_672": {
+        "image_auroc": 0.9017417896556309,
+        "seg_AUPRO@0.3": 0.9713901952827927,
+        "seg_AUROC": 0.9835583590056017
+      },
+      "median_inference_seconds": 0.0789166259999945
+    },
+    "carpet": {
+      "type": "texture",
+      "map_order": [
+        "generic",
+        "defect_1",
+        "defect_2",
+        "defect_3",
+        "specific"
+      ],
+      "metrics": {
+        "generic": {
+          "seg_AUPRO@0.05": 0.37019755946101507,
+          "seg_AUPRO@0.3": 0.7477366831388217,
+          "seg_AUPRO": 0.7477366831388217,
+          "seg_AUROC": 0.9270117075298397,
+          "seg_F1": 0.3300360177512992,
+          "n_images": 117,
+          "image_auroc_global": 0.9823434991974318,
+          "image_auroc_peak": 0.9807383627608346
+        },
+        "specific": {
+          "seg_AUPRO@0.05": 0.24192506607276096,
+          "seg_AUPRO@0.3": 0.5702130148526187,
+          "seg_AUPRO": 0.5702130148526187,
+          "seg_AUROC": 0.8805512441364596,
+          "seg_F1": 0.26919712938379975,
+          "n_images": 117,
+          "image_auroc_global": 0.9995987158908507,
+          "image_auroc_peak": 1.0
+        }
+      },
+      "anomalydino_1shot_672": {
+        "image_auroc": 1.0,
+        "seg_AUPRO@0.3": 0.9784730455092085,
+        "seg_AUROC": 0.9889630371496578
+      },
+      "median_inference_seconds": 0.07948309199997539
+    },
+    "grid": {
+      "type": "texture",
+      "map_order": [
+        "generic",
+        "defect_1",
+        "defect_2",
+        "defect_3",
+        "specific"
+      ],
+      "metrics": {
+        "generic": {
+          "seg_AUPRO@0.05": 0.1894327676333541,
+          "seg_AUPRO@0.3": 0.4990338781548391,
+          "seg_AUPRO": 0.4990338781548391,
+          "seg_AUROC": 0.7938533767625569,
+          "seg_F1": 0.08844350714326996,
+          "n_images": 78,
+          "image_auroc_global": 0.9991645781119465,
+          "image_auroc_peak": 0.9933166248955723
+        },
+        "specific": {
+          "seg_AUPRO@0.05": 0.16132004582147974,
+          "seg_AUPRO@0.3": 0.4733350294399468,
+          "seg_AUPRO": 0.4733350294399468,
+          "seg_AUROC": 0.7875109057322345,
+          "seg_F1": 0.06666629190534279,
+          "n_images": 78,
+          "image_auroc_global": 0.9699248120300752,
+          "image_auroc_peak": 0.9281537176274017
+        }
+      },
+      "anomalydino_1shot_672": {
+        "image_auroc": 0.9905318852687273,
+        "seg_AUPRO@0.3": 0.9719380059666336,
+        "seg_AUROC": 0.9944889156045804
+      },
+      "median_inference_seconds": 0.0815249334999919
+    },
+    "hazelnut": {
+      "type": "object",
+      "map_order": [
+        "generic",
+        "defect_1",
+        "defect_2",
+        "defect_3",
+        "specific"
+      ],
+      "metrics": {
+        "generic": {
+          "seg_AUPRO@0.05": 0.26911957243277246,
+          "seg_AUPRO@0.3": 0.6807993088751346,
+          "seg_AUPRO": 0.6807993088751346,
+          "seg_AUROC": 0.8901191710717382,
+          "seg_F1": 0.25324804997547296,
+          "n_images": 110,
+          "image_auroc_global": 0.8635714285714287,
+          "image_auroc_peak": 0.8667857142857144
+        },
+        "specific": {
+          "seg_AUPRO@0.05": 0.27391186764768216,
+          "seg_AUPRO@0.3": 0.6260808959850181,
+          "seg_AUPRO": 0.6260808959850181,
+          "seg_AUROC": 0.8444204560253019,
+          "seg_F1": 0.19189075612068288,
+          "n_images": 110,
+          "image_auroc_global": 0.7207142857142858,
+          "image_auroc_peak": 0.7757142857142858
+        }
+      },
+      "anomalydino_1shot_672": {
+        "image_auroc": 0.9753571428571428,
+        "seg_AUPRO@0.3": 0.9742955775271745,
+        "seg_AUROC": 0.9939748408047878
+      },
+      "median_inference_seconds": 0.07993110900000033
+    },
+    "leather": {
+      "type": "texture",
+      "map_order": [
+        "generic",
+        "defect_1",
+        "defect_2",
+        "defect_3",
+        "specific"
+      ],
+      "metrics": {
+        "generic": {
+          "seg_AUPRO@0.05": 0.3694348633287563,
+          "seg_AUPRO@0.3": 0.6711141137162773,
+          "seg_AUPRO": 0.6711141137162773,
+          "seg_AUROC": 0.9194666229011004,
+          "seg_F1": 0.29231432672317803,
+          "n_images": 124,
+          "image_auroc_global": 0.9996603260869565,
+          "image_auroc_peak": 0.998641304347826
+        },
+        "specific": {
+          "seg_AUPRO@0.05": 0.32809583087726285,
+          "seg_AUPRO@0.3": 0.6833168047904585,
+          "seg_AUPRO": 0.6833168047904585,
+          "seg_AUROC": 0.9206417699180856,
+          "seg_F1": 0.24866866843922864,
+          "n_images": 124,
+          "image_auroc_global": 0.9996603260869565,
+          "image_auroc_peak": 0.9996603260869565
+        }
+      },
+      "anomalydino_1shot_672": {
+        "image_auroc": 1.0,
+        "seg_AUPRO@0.3": 0.9791741058359441,
+        "seg_AUROC": 0.9908363539734065
+      },
+      "median_inference_seconds": 0.0804733034999856
+    },
+    "metal_nut": {
+      "type": "object",
+      "map_order": [
+        "generic",
+        "defect_1",
+        "defect_2",
+        "defect_3",
+        "specific"
+      ],
+      "metrics": {
+        "generic": {
+          "seg_AUPRO@0.05": 0.10698391261234204,
+          "seg_AUPRO@0.3": 0.46167336715757484,
+          "seg_AUPRO": 0.46167336715757484,
+          "seg_AUROC": 0.8079981942110729,
+          "seg_F1": 0.403500260583354,
+          "n_images": 115,
+          "image_auroc_global": 0.9648093841642228,
+          "image_auroc_peak": 0.8470185728250245
+        },
+        "specific": {
+          "seg_AUPRO@0.05": 0.08578949926623469,
+          "seg_AUPRO@0.3": 0.2313156822867862,
+          "seg_AUPRO": 0.2313156822867862,
+          "seg_AUROC": 0.8160802113898216,
+          "seg_F1": 0.45610063322758193,
+          "n_images": 115,
+          "image_auroc_global": 0.64613880742913,
+          "image_auroc_peak": 0.6319648093841643
+        }
+      },
+      "anomalydino_1shot_672": {
+        "image_auroc": 0.9988595633756924,
+        "seg_AUPRO@0.3": 0.9421275964027234,
+        "seg_AUROC": 0.9666763407666878
+      },
+      "median_inference_seconds": 0.08359170200003518
+    },
+    "pill": {
+      "type": "object",
+      "map_order": [
+        "generic",
+        "defect_1",
+        "defect_2",
+        "defect_3",
+        "specific"
+      ],
+      "metrics": {
+        "generic": {
+          "seg_AUPRO@0.05": 0.32398215969595207,
+          "seg_AUPRO@0.3": 0.6504308577143538,
+          "seg_AUPRO": 0.6504308577143538,
+          "seg_AUROC": 0.4954006390786083,
+          "seg_F1": 0.08250196343010582,
+          "n_images": 167,
+          "image_auroc_global": 0.6865793780687397,
+          "image_auroc_peak": 0.6873977086743044
+        },
+        "specific": {
+          "seg_AUPRO@0.05": 0.05074651691452139,
+          "seg_AUPRO@0.3": 0.21670127789455337,
+          "seg_AUPRO": 0.21670127789455337,
+          "seg_AUROC": 0.22541759620763474,
+          "seg_F1": 0.06498030762612841,
+          "n_images": 167,
+          "image_auroc_global": 0.508456082924168,
+          "image_auroc_peak": 0.5122749590834698
+        }
+      },
+      "anomalydino_1shot_672": {
+        "image_auroc": 0.9372613202400436,
+        "seg_AUPRO@0.3": 0.9726149914702095,
+        "seg_AUROC": 0.9646055474564239
+      },
+      "median_inference_seconds": 0.08241084100001217
+    },
+    "screw": {
+      "type": "object",
+      "map_order": [
+        "generic",
+        "defect_1",
+        "defect_2",
+        "defect_3",
+        "specific"
+      ],
+      "metrics": {
+        "generic": {
+          "seg_AUPRO@0.05": 0.2835733280312365,
+          "seg_AUPRO@0.3": 0.7317872032301136,
+          "seg_AUPRO": 0.7317872032301136,
+          "seg_AUROC": 0.9261637164672942,
+          "seg_F1": 0.06365885211591518,
+          "n_images": 160,
+          "image_auroc_global": 0.6577167452346793,
+          "image_auroc_peak": 0.6314818610370977
+        },
+        "specific": {
+          "seg_AUPRO@0.05": 0.10623905102078744,
+          "seg_AUPRO@0.3": 0.32918364739981354,
+          "seg_AUPRO": 0.32918364739981354,
+          "seg_AUROC": 0.5611166405648522,
+          "seg_F1": 0.0233612787359738,
+          "n_images": 160,
+          "image_auroc_global": 0.6591514654642345,
+          "image_auroc_peak": 0.6433695429391271
+        }
+      },
+      "anomalydino_1shot_672": {
+        "image_auroc": 0.9316799890687982,
+        "seg_AUPRO@0.3": 0.9343837847053054,
+        "seg_AUROC": 0.9844011122057557
+      },
+      "median_inference_seconds": 0.08376634850003484
+    },
+    "tile": {
+      "type": "texture",
+      "map_order": [
+        "generic",
+        "defect_1",
+        "defect_2",
+        "defect_3",
+        "specific"
+      ],
+      "metrics": {
+        "generic": {
+          "seg_AUPRO@0.05": 0.2535295709504768,
+          "seg_AUPRO@0.3": 0.5118740820169216,
+          "seg_AUPRO": 0.5118740820169216,
+          "seg_AUROC": 0.7674748022135449,
+          "seg_F1": 0.3035732294398848,
+          "n_images": 117,
+          "image_auroc_global": 0.9920634920634921,
+          "image_auroc_peak": 0.9866522366522367
+        },
+        "specific": {
+          "seg_AUPRO@0.05": 0.1736052032752675,
+          "seg_AUPRO@0.3": 0.40670268199285203,
+          "seg_AUPRO": 0.40670268199285203,
+          "seg_AUROC": 0.7230324316403132,
+          "seg_F1": 0.2161696360266697,
+          "n_images": 117,
+          "image_auroc_global": 0.9577922077922078,
+          "image_auroc_peak": 0.9660894660894661
+        }
+      },
+      "anomalydino_1shot_672": {
+        "image_auroc": 0.9998797498797499,
+        "seg_AUPRO@0.3": 0.8803828879118174,
+        "seg_AUROC": 0.9533868863826617
+      },
+      "median_inference_seconds": 0.08243924900000366
+    },
+    "toothbrush": {
+      "type": "object",
+      "map_order": [
+        "generic",
+        "defect_1",
+        "defect_2",
+        "defect_3",
+        "specific"
+      ],
+      "metrics": {
+        "generic": {
+          "seg_AUPRO@0.05": 0.1830178309001175,
+          "seg_AUPRO@0.3": 0.6239494390309821,
+          "seg_AUPRO": 0.6239494390309821,
+          "seg_AUROC": 0.8657081427017852,
+          "seg_F1": 0.12851018411456017,
+          "n_images": 42,
+          "image_auroc_global": 0.7916666666666667,
+          "image_auroc_peak": 0.7111111111111111
+        },
+        "specific": {
+          "seg_AUPRO@0.05": 0.18055158485750503,
+          "seg_AUPRO@0.3": 0.6009936945179636,
+          "seg_AUPRO": 0.6009936945179636,
+          "seg_AUROC": 0.9398764931379622,
+          "seg_F1": 0.40580572826419326,
+          "n_images": 42,
+          "image_auroc_global": 0.7055555555555556,
+          "image_auroc_peak": 0.7166666666666667
+        }
+      },
+      "anomalydino_1shot_672": {
+        "image_auroc": 0.974074074074074,
+        "seg_AUPRO@0.3": 0.9399410316164525,
+        "seg_AUROC": 0.9910437459663314
+      },
+      "median_inference_seconds": 0.08152826250002931
+    },
+    "transistor": {
+      "type": "object",
+      "map_order": [
+        "generic",
+        "defect_1",
+        "defect_2",
+        "defect_3",
+        "specific"
+      ],
+      "metrics": {
+        "generic": {
+          "seg_AUPRO@0.05": 0.1874530914072978,
+          "seg_AUPRO@0.3": 0.4589634675434735,
+          "seg_AUPRO": 0.4589634675434735,
+          "seg_AUROC": 0.685632808167199,
+          "seg_F1": 0.2856577337089119,
+          "n_images": 100,
+          "image_auroc_global": 0.74,
+          "image_auroc_peak": 0.8008333333333334
+        },
+        "specific": {
+          "seg_AUPRO@0.05": 0.13924032219147806,
+          "seg_AUPRO@0.3": 0.4656694296431074,
+          "seg_AUPRO": 0.4656694296431074,
+          "seg_AUROC": 0.7409891369466611,
+          "seg_F1": 0.2885726320255755,
+          "n_images": 100,
+          "image_auroc_global": 0.7345833333333334,
+          "image_auroc_peak": 0.7166666666666667
+        }
+      },
+      "anomalydino_1shot_672": {
+        "image_auroc": 0.9093055555555556,
+        "seg_AUPRO@0.3": 0.6727724125939749,
+        "seg_AUROC": 0.8711529575582244
+      },
+      "median_inference_seconds": 0.08166411050001443
+    },
+    "wood": {
+      "type": "texture",
+      "map_order": [
+        "generic",
+        "defect_1",
+        "defect_2",
+        "defect_3",
+        "specific"
+      ],
+      "metrics": {
+        "generic": {
+          "seg_AUPRO@0.05": 0.12383554843725383,
+          "seg_AUPRO@0.3": 0.49934340870509225,
+          "seg_AUPRO": 0.49934340870509225,
+          "seg_AUROC": 0.8028878259777874,
+          "seg_F1": 0.2470892719845562,
+          "n_images": 79,
+          "image_auroc_global": 0.9964912280701755,
+          "image_auroc_peak": 0.9929824561403509
+        },
+        "specific": {
+          "seg_AUPRO@0.05": 0.2285794020562116,
+          "seg_AUPRO@0.3": 0.5713280528313213,
+          "seg_AUPRO": 0.5713280528313213,
+          "seg_AUROC": 0.863404087685265,
+          "seg_F1": 0.39603377165563997,
+          "n_images": 79,
+          "image_auroc_global": 0.9956140350877192,
+          "image_auroc_peak": 0.987719298245614
+        }
+      },
+      "anomalydino_1shot_672": {
+        "image_auroc": 0.9801169590643275,
+        "seg_AUPRO@0.3": 0.9470139910157156,
+        "seg_AUROC": 0.9492500058769744
+      },
+      "median_inference_seconds": 0.08201622600006431
+    },
+    "zipper": {
+      "type": "object",
+      "map_order": [
+        "generic",
+        "defect_1",
+        "defect_2",
+        "defect_3",
+        "specific"
+      ],
+      "metrics": {
+        "generic": {
+          "seg_AUPRO@0.05": 0.28389571787777573,
+          "seg_AUPRO@0.3": 0.5677082643096829,
+          "seg_AUPRO": 0.5677082643096829,
+          "seg_AUROC": 0.7849137937201344,
+          "seg_F1": 0.21406677917001268,
+          "n_images": 151,
+          "image_auroc_global": 0.646796218487395,
+          "image_auroc_peak": 0.7494747899159664
+        },
+        "specific": {
+          "seg_AUPRO@0.05": 0.12603096727772262,
+          "seg_AUPRO@0.3": 0.3611789008699787,
+          "seg_AUPRO": 0.3611789008699787,
+          "seg_AUROC": 0.7116919500522199,
+          "seg_F1": 0.12904728149541475,
+          "n_images": 151,
+          "image_auroc_global": 0.523109243697479,
+          "image_auroc_peak": 0.563813025210084
+        }
+      },
+      "anomalydino_1shot_672": {
+        "image_auroc": 0.9740021008403361,
+        "seg_AUPRO@0.3": 0.8921589982152338,
+        "seg_AUROC": 0.9602910755044691
+      },
+      "median_inference_seconds": 0.08527008599992314
+    }
+  }
+}
