@@ -1,0 +1,443 @@
+{
+  "macro": {
+    "dinov2_attn": {
+      "seg_AUROC": 0.8394298245842435,
+      "seg_AUPRO@0.3": 0.6670531793685499,
+      "seg_AUPRO@0.05": 0.33596168459816,
+      "peak_in_mask_rate": 0.3556047892932261,
+      "mean_defect_to_bg_ratio": 6.7867686955020945
+    },
+    "clip_attn": {
+      "seg_AUROC": 0.7709813203035875,
+      "seg_AUPRO@0.3": 0.4635086689262718,
+      "seg_AUPRO@0.05": 0.04702134663921874,
+      "peak_in_mask_rate": 0.01858935498565587,
+      "mean_defect_to_bg_ratio": 2.1533504976143094
+    }
+  },
+  "categories": {
+    "bottle": {
+      "dinov2_attn": {
+        "seg_AUPRO@0.05": 0.23953455337013657,
+        "seg_AUPRO@0.3": 0.5666086058731197,
+        "seg_AUPRO": 0.5666086058731197,
+        "seg_AUROC": 0.7759612427286225,
+        "seg_F1": 0.23690338328398367,
+        "n_images": 83,
+        "peak_in_mask_rate": 0.38095238095238093,
+        "mean_defect_to_bg_ratio": 3.4387940849576677
+      },
+      "clip_attn": {
+        "seg_AUPRO@0.05": 0.001577200802443127,
+        "seg_AUPRO@0.3": 0.2821396819272005,
+        "seg_AUPRO": 0.2821396819272005,
+        "seg_AUROC": 0.6238868142643664,
+        "seg_F1": 0.13806256680617884,
+        "n_images": 83,
+        "peak_in_mask_rate": 0.0,
+        "mean_defect_to_bg_ratio": 0.8654980517569042
+      }
+    },
+    "cable": {
+      "dinov2_attn": {
+        "seg_AUPRO@0.05": 0.0606649191407784,
+        "seg_AUPRO@0.3": 0.3595860219478938,
+        "seg_AUPRO": 0.3595860219478938,
+        "seg_AUROC": 0.7356150601374761,
+        "seg_F1": 0.12053099592441877,
+        "n_images": 150,
+        "peak_in_mask_rate": 0.09782608695652174,
+        "mean_defect_to_bg_ratio": 2.5086599471776383
+      },
+      "clip_attn": {
+        "seg_AUPRO@0.05": 0.0106088726109539,
+        "seg_AUPRO@0.3": 0.2027946788943008,
+        "seg_AUPRO": 0.2027946788943008,
+        "seg_AUROC": 0.727089047781907,
+        "seg_F1": 0.10589747642146123,
+        "n_images": 150,
+        "peak_in_mask_rate": 0.06521739130434782,
+        "mean_defect_to_bg_ratio": 1.4080101792579112
+      }
+    },
+    "capsule": {
+      "dinov2_attn": {
+        "seg_AUPRO@0.05": 0.13633901990172864,
+        "seg_AUPRO@0.3": 0.672403245694744,
+        "seg_AUPRO": 0.672403245694744,
+        "seg_AUROC": 0.8896517713936571,
+        "seg_F1": 0.08506678348039494,
+        "n_images": 132,
+        "peak_in_mask_rate": 0.10091743119266056,
+        "mean_defect_to_bg_ratio": 4.434861614069807
+      },
+      "clip_attn": {
+        "seg_AUPRO@0.05": 0.07563509661223232,
+        "seg_AUPRO@0.3": 0.5175679508883886,
+        "seg_AUPRO": 0.5175679508883886,
+        "seg_AUROC": 0.8275541645687069,
+        "seg_F1": 0.053581082821669096,
+        "n_images": 132,
+        "peak_in_mask_rate": 0.009174311926605505,
+        "mean_defect_to_bg_ratio": 2.9581006057218673
+      }
+    },
+    "carpet": {
+      "dinov2_attn": {
+        "seg_AUPRO@0.05": 0.5270334555258709,
+        "seg_AUPRO@0.3": 0.7975929285705579,
+        "seg_AUPRO": 0.7975929285705579,
+        "seg_AUROC": 0.875292087537671,
+        "seg_F1": 0.2349581754052153,
+        "n_images": 117,
+        "peak_in_mask_rate": 0.3595505617977528,
+        "mean_defect_to_bg_ratio": 11.74107813969087
+      },
+      "clip_attn": {
+        "seg_AUPRO@0.05": 0.06608125289948266,
+        "seg_AUPRO@0.3": 0.7407814903318244,
+        "seg_AUPRO": 0.7407814903318244,
+        "seg_AUROC": 0.9067465812582588,
+        "seg_F1": 0.19113827653998308,
+        "n_images": 117,
+        "peak_in_mask_rate": 0.0,
+        "mean_defect_to_bg_ratio": 2.9311909300557684
+      }
+    },
+    "grid": {
+      "dinov2_attn": {
+        "seg_AUPRO@0.05": 0.7114942751554432,
+        "seg_AUPRO@0.3": 0.9165273294761955,
+        "seg_AUPRO": 0.9165273294761955,
+        "seg_AUROC": 0.9794092866498598,
+        "seg_F1": 0.4364946581623622,
+        "n_images": 78,
+        "peak_in_mask_rate": 0.7017543859649122,
+        "mean_defect_to_bg_ratio": 15.558640601342184
+      },
+      "clip_attn": {
+        "seg_AUPRO@0.05": 0.04427584899794745,
+        "seg_AUPRO@0.3": 0.7048400063720266,
+        "seg_AUPRO": 0.7048400063720266,
+        "seg_AUROC": 0.9019524590161528,
+        "seg_F1": 0.08649312418624328,
+        "n_images": 78,
+        "peak_in_mask_rate": 0.017543859649122806,
+        "mean_defect_to_bg_ratio": 3.004715014968002
+      }
+    },
+    "hazelnut": {
+      "dinov2_attn": {
+        "seg_AUPRO@0.05": 0.19291604598118492,
+        "seg_AUPRO@0.3": 0.5989208426582013,
+        "seg_AUPRO": 0.5989208426582013,
+        "seg_AUROC": 0.8823335001615339,
+        "seg_F1": 0.17309182222597788,
+        "n_images": 110,
+        "peak_in_mask_rate": 0.3,
+        "mean_defect_to_bg_ratio": 5.168561032840183
+      },
+      "clip_attn": {
+        "seg_AUPRO@0.05": 0.023386732766589875,
+        "seg_AUPRO@0.3": 0.36822793177578755,
+        "seg_AUPRO": 0.36822793177578755,
+        "seg_AUROC": 0.7591094196553257,
+        "seg_F1": 0.0860964190899362,
+        "n_images": 110,
+        "peak_in_mask_rate": 0.0,
+        "mean_defect_to_bg_ratio": 1.999790336404528
+      }
+    },
+    "leather": {
+      "dinov2_attn": {
+        "seg_AUPRO@0.05": 0.8808839417586243,
+        "seg_AUPRO@0.3": 0.9686652198350181,
+        "seg_AUPRO": 0.9686652198350181,
+        "seg_AUROC": 0.9664511517221667,
+        "seg_F1": 0.42089277641690936,
+        "n_images": 124,
+        "peak_in_mask_rate": 0.6521739130434783,
+        "mean_defect_to_bg_ratio": 22.465739187986955
+      },
+      "clip_attn": {
+        "seg_AUPRO@0.05": 0.4127853583911382,
+        "seg_AUPRO@0.3": 0.8882470968229771,
+        "seg_AUPRO": 0.8882470968229771,
+        "seg_AUROC": 0.9461415013138603,
+        "seg_F1": 0.11896105788282711,
+        "n_images": 124,
+        "peak_in_mask_rate": 0.0,
+        "mean_defect_to_bg_ratio": 7.606017526077188
+      }
+    },
+    "metal_nut": {
+      "dinov2_attn": {
+        "seg_AUPRO@0.05": 0.11097626146007795,
+        "seg_AUPRO@0.3": 0.41559910053279503,
+        "seg_AUPRO": 0.41559910053279503,
+        "seg_AUROC": 0.7016958146179768,
+        "seg_F1": 0.2914190804160878,
+        "n_images": 115,
+        "peak_in_mask_rate": 0.21505376344086022,
+        "mean_defect_to_bg_ratio": 2.493303550186978
+      },
+      "clip_attn": {
+        "seg_AUPRO@0.05": 0.0010701427160438504,
+        "seg_AUPRO@0.3": 0.21279698520911092,
+        "seg_AUPRO": 0.21279698520911092,
+        "seg_AUROC": 0.6061892193287483,
+        "seg_F1": 0.2684614336954381,
+        "n_images": 115,
+        "peak_in_mask_rate": 0.0,
+        "mean_defect_to_bg_ratio": 0.9237099760963071
+      }
+    },
+    "pill": {
+      "dinov2_attn": {
+        "seg_AUPRO@0.05": 0.4532697244306526,
+        "seg_AUPRO@0.3": 0.7654855679317434,
+        "seg_AUPRO": 0.7654855679317434,
+        "seg_AUROC": 0.7725682705110686,
+        "seg_F1": 0.14589822020991697,
+        "n_images": 167,
+        "peak_in_mask_rate": 0.41134751773049644,
+        "mean_defect_to_bg_ratio": 4.714819121022597
+      },
+      "clip_attn": {
+        "seg_AUPRO@0.05": 0.022322106487962453,
+        "seg_AUPRO@0.3": 0.4250585977355422,
+        "seg_AUPRO": 0.4250585977355422,
+        "seg_AUROC": 0.6702775328522625,
+        "seg_F1": 0.10564630130217308,
+        "n_images": 167,
+        "peak_in_mask_rate": 0.0,
+        "mean_defect_to_bg_ratio": 1.6358132821025577
+      }
+    },
+    "screw": {
+      "dinov2_attn": {
+        "seg_AUPRO@0.05": 0.20262475119153972,
+        "seg_AUPRO@0.3": 0.7704743910904129,
+        "seg_AUPRO": 0.7704743910904129,
+        "seg_AUROC": 0.9343839135725986,
+        "seg_F1": 0.04101483595256526,
+        "n_images": 160,
+        "peak_in_mask_rate": 0.06722689075630252,
+        "mean_defect_to_bg_ratio": 6.182182014489374
+      },
+      "clip_attn": {
+        "seg_AUPRO@0.05": 0.0012588852240372676,
+        "seg_AUPRO@0.3": 0.4346339464899051,
+        "seg_AUPRO": 0.4346339464899051,
+        "seg_AUROC": 0.8250555512840183,
+        "seg_F1": 0.01730008952345099,
+        "n_images": 160,
+        "peak_in_mask_rate": 0.0,
+        "mean_defect_to_bg_ratio": 1.5575306340425956
+      }
+    },
+    "tile": {
+      "dinov2_attn": {
+        "seg_AUPRO@0.05": 0.36068461075101377,
+        "seg_AUPRO@0.3": 0.6621656676685688,
+        "seg_AUPRO": 0.6621656676685688,
+        "seg_AUROC": 0.8093938136536656,
+        "seg_F1": 0.3711741519508646,
+        "n_images": 117,
+        "peak_in_mask_rate": 0.6190476190476191,
+        "mean_defect_to_bg_ratio": 5.078848565618197
+      },
+      "clip_attn": {
+        "seg_AUPRO@0.05": 0.025557877943820317,
+        "seg_AUPRO@0.3": 0.5852837114665049,
+        "seg_AUPRO": 0.5852837114665049,
+        "seg_AUROC": 0.8049844627925068,
+        "seg_F1": 0.3523229147998707,
+        "n_images": 117,
+        "peak_in_mask_rate": 0.09523809523809523,
+        "mean_defect_to_bg_ratio": 1.9609743768260592
+      }
+    },
+    "toothbrush": {
+      "dinov2_attn": {
+        "seg_AUPRO@0.05": 0.30181489004039974,
+        "seg_AUPRO@0.3": 0.7061340842001376,
+        "seg_AUPRO": 0.7061340842001376,
+        "seg_AUROC": 0.8564928856806007,
+        "seg_F1": 0.12050874388872414,
+        "n_images": 42,
+        "peak_in_mask_rate": 0.2,
+        "mean_defect_to_bg_ratio": 5.141964610417684
+      },
+      "clip_attn": {
+        "seg_AUPRO@0.05": 8.866397965642627e-05,
+        "seg_AUPRO@0.3": 0.3749747854208185,
+        "seg_AUPRO": 0.3749747854208185,
+        "seg_AUROC": 0.8028331025528241,
+        "seg_F1": 0.08122488901282805,
+        "n_images": 42,
+        "peak_in_mask_rate": 0.0,
+        "mean_defect_to_bg_ratio": 1.4702498118082683
+      }
+    },
+    "transistor": {
+      "dinov2_attn": {
+        "seg_AUPRO@0.05": 0.04180460215982608,
+        "seg_AUPRO@0.3": 0.32042378002961497,
+        "seg_AUPRO": 0.32042378002961497,
+        "seg_AUROC": 0.6687822936687453,
+        "seg_F1": 0.1468012262267171,
+        "n_images": 100,
+        "peak_in_mask_rate": 0.175,
+        "mean_defect_to_bg_ratio": 2.3058062151074408
+      },
+      "clip_attn": {
+        "seg_AUPRO@0.05": 0.006180141226365492,
+        "seg_AUPRO@0.3": 0.18737880379565489,
+        "seg_AUPRO": 0.18737880379565489,
+        "seg_AUROC": 0.594102272073616,
+        "seg_F1": 0.12004214089062751,
+        "n_images": 100,
+        "peak_in_mask_rate": 0.075,
+        "mean_defect_to_bg_ratio": 0.9072477281093597
+      }
+    },
+    "wood": {
+      "dinov2_attn": {
+        "seg_AUPRO@0.05": 0.5774020368426284,
+        "seg_AUPRO@0.3": 0.8342495971029024,
+        "seg_AUPRO": 0.8342495971029024,
+        "seg_AUROC": 0.8606228477958983,
+        "seg_F1": 0.352922017083496,
+        "n_images": 79,
+        "peak_in_mask_rate": 0.6666666666666666,
+        "mean_defect_to_bg_ratio": 6.510657850901286
+      },
+      "clip_attn": {
+        "seg_AUPRO@0.05": 0.00803092072384698,
+        "seg_AUPRO@0.3": 0.6128047939737787,
+        "seg_AUPRO": 0.6128047939737787,
+        "seg_AUROC": 0.7902889665445622,
+        "seg_F1": 0.23085340337606233,
+        "n_images": 79,
+        "peak_in_mask_rate": 0.016666666666666666,
+        "mean_defect_to_bg_ratio": 1.754010272026062
+      }
+    },
+    "zipper": {
+      "dinov2_attn": {
+        "seg_AUPRO@0.05": 0.24198218126249457,
+        "seg_AUPRO@0.3": 0.6509613079163435,
+        "seg_AUPRO": 0.6509613079163435,
+        "seg_AUROC": 0.8827934289321117,
+        "seg_F1": 0.19272579463192216,
+        "n_images": 151,
+        "peak_in_mask_rate": 0.3865546218487395,
+        "mean_defect_to_bg_ratio": 4.057613896722553
+      },
+      "clip_attn": {
+        "seg_AUPRO@0.05": 0.0064610982057607845,
+        "seg_AUPRO@0.3": 0.41509957279025567,
+        "seg_AUPRO": 0.41509957279025567,
+        "seg_AUROC": 0.7785087092666952,
+        "seg_F1": 0.0982691019037282,
+        "n_images": 151,
+        "peak_in_mask_rate": 0.0,
+        "mean_defect_to_bg_ratio": 1.3173987389612598
+      }
+    }
+  },
+  "panels": [
+    {
+      "category": "bottle",
+      "defect": "broken_small",
+      "file": "001.png",
+      "panel": "bottle_broken_small_001.png"
+    },
+    {
+      "category": "cable",
+      "defect": "combined",
+      "file": "005.png",
+      "panel": "cable_combined_005.png"
+    },
+    {
+      "category": "capsule",
+      "defect": "faulty_imprint",
+      "file": "013.png",
+      "panel": "capsule_faulty_imprint_013.png"
+    },
+    {
+      "category": "carpet",
+      "defect": "cut",
+      "file": "010.png",
+      "panel": "carpet_cut_010.png"
+    },
+    {
+      "category": "grid",
+      "defect": "broken",
+      "file": "007.png",
+      "panel": "grid_broken_007.png"
+    },
+    {
+      "category": "hazelnut",
+      "defect": "cut",
+      "file": "005.png",
+      "panel": "hazelnut_cut_005.png"
+    },
+    {
+      "category": "leather",
+      "defect": "cut",
+      "file": "011.png",
+      "panel": "leather_cut_011.png"
+    },
+    {
+      "category": "metal_nut",
+      "defect": "color",
+      "file": "006.png",
+      "panel": "metal_nut_color_006.png"
+    },
+    {
+      "category": "pill",
+      "defect": "contamination",
+      "file": "005.png",
+      "panel": "pill_contamination_005.png"
+    },
+    {
+      "category": "screw",
+      "defect": "scratch_head",
+      "file": "015.png",
+      "panel": "screw_scratch_head_015.png"
+    },
+    {
+      "category": "tile",
+      "defect": "glue_strip",
+      "file": "011.png",
+      "panel": "tile_glue_strip_011.png"
+    },
+    {
+      "category": "toothbrush",
+      "defect": "defective",
+      "file": "010.png",
+      "panel": "toothbrush_defective_010.png"
+    },
+    {
+      "category": "transistor",
+      "defect": "cut_lead",
+      "file": "003.png",
+      "panel": "transistor_cut_lead_003.png"
+    },
+    {
+      "category": "wood",
+      "defect": "hole",
+      "file": "001.png",
+      "panel": "wood_hole_001.png"
+    },
+    {
+      "category": "zipper",
+      "defect": "fabric_border",
+      "file": "004.png",
+      "panel": "zipper_fabric_border_004.png"
+    }
+  ],
+  "total_seconds": 406.8364119939506
+}
