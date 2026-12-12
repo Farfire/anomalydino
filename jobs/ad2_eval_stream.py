@@ -43,13 +43,17 @@ def maps(gt_files, pred_files, data_root, obj):
 
 
 def curves(gt_files, pred_files, data_root, obj):
+    return curves_from_maps(lambda: maps(gt_files, pred_files, data_root, obj))
+
+
+def curves_from_maps(read_maps):
     lo, hi = np.inf, -np.inf
-    for a, _ in maps(gt_files, pred_files, data_root, obj):
+    for a, _ in read_maps():
         lo, hi = min(lo, float(a.min())), max(hi, float(a.max()))
     scale = (NBINS - 1) / max(hi - lo, 1e-12)
     fp, pos, pro = (np.zeros(NBINS, np.float64) for _ in range(3))
     n_ok = n_pos = n_regions = 0
-    for a, g in maps(gt_files, pred_files, data_root, obj):
+    for a, g in read_maps():
         b = ((a - lo) * scale).astype(np.int64)
         fp += np.bincount(b[~g], minlength=NBINS)
         n_ok += int((~g).sum())
@@ -71,7 +75,11 @@ def curves(gt_files, pred_files, data_root, obj):
 
 def evaluate(data_root, maps_dir, obj):
     gt_files, pred_files = parse_dataset_files(obj, data_root, maps_dir, dataset="MVTecAD2")
-    fpr, tpr, pros, tp, fpc, n_pos = curves(gt_files, pred_files, data_root, obj)
+    return summarize_curves(curves(gt_files, pred_files, data_root, obj), len(gt_files))
+
+
+def summarize_curves(counts, n_images):
+    fpr, tpr, pros, tp, fpc, n_pos = counts
     x = np.concatenate(([0.0], fpr, [1.0]))
     out = {f"seg_AUPRO@{l}": float(trapezoid(x, np.clip(np.concatenate(([0.0], pros, [1.0])), 0, 1), x_max=l) / l)
            for l in LIMITS}
@@ -80,7 +88,7 @@ def evaluate(data_root, maps_dir, obj):
     prec = tp / np.maximum(tp + fpc, 1)
     rec = tp / max(n_pos, 1)
     out["seg_F1"] = float(np.max(2 * prec * rec / np.maximum(prec + rec, 1e-12)))
-    out["n_images"] = len(gt_files)
+    out["n_images"] = n_images
     return out
 
 
