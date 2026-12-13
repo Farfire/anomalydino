@@ -1,6 +1,8 @@
 # EXP-007: Segment Anything (SAM ViT-B) defect localization refinement on MVTec AD
 
-**Date** 2026-12-12. **Status** completed. **Backend** HubIA DGX A100 (`prod10`, MIG `1g.10gb`, Slurm job `13611`).
+**Date** 2026-12-12. **Status** completed (visuals and parameter tuning extended per Fabian's 2026-12-13 review). **Backend** HubIA DGX A100 (`prod10`, MIG `1g.10gb`, Slurm job `13611`).
+
+> **Review note (Fabian, 2026-12-13):** Original figures kept for record, but flagged as unsatisfactory because: (1) the raw unannotated photo was not shown first; (2) the soft-modulated heatmaps looked visually almost identical to the raw map and did not display SAM's actual colorful multi-mask segmentation output or binary predicted defect mask; and (3) SAM parameters and per-category settings were not tuned to visually verify clean defect segmentation across multiple images. Addressed in the follow-up SAM tuning study.
 
 ## 1. Objective
 

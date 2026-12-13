@@ -1,6 +1,8 @@
 # EXP-006: DINOv2 vs OpenCLIP self-attention and defect localization on MVTec AD
 
-**Date** 2026-12-12. **Status** completed. **Backend** HubIA DGX A100 (`prod10`, MIG `1g.10gb`, Slurm job `13611`).
+**Date** 2026-12-12. **Status** completed (visuals superseded by follow-up revision per Fabian's 2026-12-13 review). **Backend** HubIA DGX A100 (`prod10`, MIG `1g.10gb`, Slurm job `13611`).
+
+> **Review note (Fabian, 2026-12-13):** Original figures kept for record, but flagged as unsatisfactory for four reasons: (1) the first column drew a green contour over the defect instead of showing the raw unannotated photo first; (2) anomaly maps (`inferno`) and self-attention maps (`viridis`) used different colormaps without a colorbar legend; (3) the showcase showed only 1-shot AnomalyDINO and 4-shot WinCLIP+ instead of 0/1/4/16-shot progression per defect; and (4) the OpenCLIP self-attention border dots looked suspicious and required algorithmic verification. Addressed in the follow-up visual study.
 
 ## 1. Objective
 
