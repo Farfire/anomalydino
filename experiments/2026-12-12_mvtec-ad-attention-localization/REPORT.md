@@ -63,6 +63,19 @@ Real measured data across all 1,725 MVTec AD images. Look at the right panel: DI
 
 Real MVTec AD test images (top to bottom: `leather/cut`, `grid/broken`, `screw/scratch_head`, `transistor/cut_lead`). Green outlines mark ground-truth defects. Look at column 4 (`DINOv2 self-attention`): on uniform textures (`leather`, `grid`), raw DINOv2 attention locks directly onto the defect with zero references, whereas on objects (`screw`, `transistor`), it tracks normal foreground geometry (screw threads, transistor body). Look at column 6 (`OpenCLIP self-attention`): bright yellow sink patches sit along the image borders instead of on the defect.
 
+### 5.3 Revised visuals: PRO explainer, 4 separate 0/1/4/16-shot comparisons, and OpenCLIP sink diagnosis (2026-12-13, job `13634`)
+
+- **How AU-PRO 30% is computed (real data on `tile/glue_strip/011`, raw photo first):**
+  ![Visual explanation of PRO threshold sweep and binary overlap](how_pro_is_computed.png)
+- **OpenCLIP border-dot diagnosis (algorithm verified, no bug):** Inspecting all 12 transformer blocks of OpenCLIP `ViT-B-16-plus-240` (`batch_first=True`, [openclip_attention_diagnosis.json](openclip_attention_diagnosis.json)) shows that layers 0 to 3 distribute CLS attention normally across the grid (border mass 14% to 28%, close to the 24.9% geometric border area). Starting at layer 4, OpenCLIP concentrates **50% to 76%** of CLS attention onto fixed border patches (for example row 8 col 14 on both `leather` and `screw`, row 10 col 0 on `grid`, row 4 col 14 on `transistor`). This is the known ViT register/attention-sink artifact (Darcet et al., ICLR 2024, "Vision Transformers Need Registers"), not an indexing error. Attention Rollout across all 12 layers recovers the centered object (`screw`) alongside the border sinks, while raw un-windowed patch-to-text dot products invert on textures because CLIP aligns only pooled CLS tokens with text (the reason WinCLIP uses masked sliding-window CLS pooling).
+  ![OpenCLIP attention layer diagnosis on leather](openclip_attn_diagnosis_leather_cut_011.png)
+  ![OpenCLIP attention layer diagnosis on screw](openclip_attn_diagnosis_screw_scratch_head_015.png)
+- **Four separate 0/1/4/16-shot comparison figures (raw unannotated photo first, unified `inferno` colormap):**
+  - [Leather cut (011)](compare_leather_cut_011.png)
+  - [Grid broken (007)](compare_grid_broken_007.png)
+  - [Screw scratch_head (015)](compare_screw_scratch_head_015.png)
+  - [Transistor cut_lead (003)](compare_transistor_cut_lead_003.png)
+
 ## 6. Observations
 
 - **Why DINOv2 self-attention works on textures but not objects.** Self-supervised DINOv2 naturally attends to visually distinct foreground regions. On uniform textures (`leather` 96.9% PRO, 22.5x ratio; `grid` 91.7% PRO, 15.6x ratio; `wood` 83.4% PRO), the defect is the only visual discontinuity in the frame, so raw CLS attention acts like an accidental zero-shot defect detector. On structured objects (`screw` 6.7% peak hit, `cable` 9.8%, `transistor` 32.0% PRO), the entire object is salient, so attention lights up normal threads, wires, and edges rather than the small defect.
@@ -80,8 +93,10 @@ Self-attention maps are **not** reliable anomaly maps: on objects they highlight
 
 ## 9. Files
 
-- [Machine-readable per-category attention metrics](metrics.json)
-- [Quantitative alignment chart](attention_vs_anomaly_bars.png) and [4-category visual showcase](attention_showcase.jpg)
+- [Machine-readable per-category attention metrics](metrics.json) and [OpenCLIP layer diagnosis JSON](openclip_attention_diagnosis.json)
+- [Quantitative alignment chart](attention_vs_anomaly_bars.png), [PRO explainer](how_pro_is_computed.png), and [4-category initial showcase](attention_showcase.jpg)
+- Separate 0/1/4/16-shot figures: [leather](compare_leather_cut_011.png), [grid](compare_grid_broken_007.png), [screw](compare_screw_scratch_head_015.png), [transistor](compare_transistor_cut_lead_003.png)
+- OpenCLIP layer diagnosis figures: [leather](openclip_attn_diagnosis_leather_cut_011.png), [screw](openclip_attn_diagnosis_screw_scratch_head_015.png)
 - All 15 individual 6-panel figures (git-ignored): `results/mvtec-study-13611/panels_attention/`
-- [Runner script](../../jobs/mvtec_study.py) (Part 3)
+- [Runner script](../../jobs/mvtec_study.py) (Part 3) and [revised visuals script](../../jobs/mvtec_visuals_and_sam_tune.py) (Part A)
 - [Chronological index](../../EXPERIMENTS.md)

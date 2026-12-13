@@ -297,16 +297,18 @@ def run_part_a_visuals(dataset: Path, output: Path, device: torch.device):
 
         # Save dedicated OpenCLIP attention diagnostic figure on leather & screw
         if cat in ("leather", "screw"):
-            fig_d, axd = plt.subplots(1, 6, figsize=(19.5, 3.6))
+            fig_d, axd = plt.subplots(1, 6, figsize=(20.2, 4.0))
+            rollout_interior = clip_diag["rollout"].copy()
+            rollout_interior[0, :] = rollout_interior[-1, :] = rollout_interior[:, 0] = rollout_interior[:, -1] = np.median(rollout_interior[1:-1, 1:-1])
             items_d = [
-                ("1. Raw photo (no overlay)", raw_rgb, False),
-                ("2. Ground-truth mask", gt, "gray"),
-                (f"3. CLIP Layer 8 CLS attn\n(border={clip_diag['layer_stats']['8']['border_mass_frac']*100:.0f}%)",
+                ("1. Raw photo\n(NO overlay)", raw_rgb, False),
+                ("2. Ground-truth mask\n(white = defect)", gt, "gray"),
+                (f"3. CLIP Layer 8 CLS attn\n(border sinks = {clip_diag['layer_stats']['8']['border_mass_frac']*100:.0f}%)",
                  norm01(cv2.resize(clip_diag["layer_8"], size_wh, interpolation=cv2.INTER_LINEAR)), "inferno"),
-                (f"4. CLIP Last-layer CLS attn\n(sinks: border={clip_diag['layer_stats']['11']['border_mass_frac']*100:.0f}%)",
+                (f"4. CLIP Last-layer CLS attn\n(border sinks = {clip_diag['layer_stats']['11']['border_mass_frac']*100:.0f}%)",
                  norm01(cv2.resize(clip_diag["layer_last"], size_wh, interpolation=cv2.INTER_LINEAR)), "inferno"),
-                ("5. CLIP Attention Rollout\n(all 12 layers combined)", norm01(clip_rollout_up), "inferno"),
-                ("6. CLIP Patch-to-Text sim\n(zero-shot text alignment)", norm01(clip_patch_text_up), "inferno"),
+                ("5. CLIP Attention Rollout\n(all 12 layers, raw)", norm01(clip_rollout_up), "inferno"),
+                ("6. CLIP Attention Rollout\n(border sinks masked)", norm01(cv2.resize(rollout_interior, size_wh, interpolation=cv2.INTER_LINEAR)), "inferno"),
             ]
             im_ref = None
             for ax, (title, mat, mode) in zip(axd, items_d):
@@ -316,19 +318,24 @@ def run_part_a_visuals(dataset: Path, output: Path, device: torch.device):
                     ax.imshow(mat, cmap="gray")
                 else:
                     im_ref = ax.imshow(mat, cmap="inferno", vmin=0.0, vmax=1.0)
-                ax.set_title(title, fontsize=9, fontweight="bold")
+                ax.set_title(title, fontsize=9.2, fontweight="bold", pad=6)
                 ax.axis("off")
-            cbar_ax = fig_d.add_axes([0.985, 0.16, 0.01, 0.68])
+            fig_d.subplots_adjust(left=0.01, right=0.925, top=0.78, bottom=0.04, wspace=0.06)
+            cbar_ax = fig_d.add_axes([0.938, 0.12, 0.012, 0.64])
             cb = fig_d.colorbar(im_ref, cax=cbar_ax)
-            cb.set_label("Normalized score (0 = low, 1 = high)", fontsize=8.5)
-            fig_d.suptitle(f"OpenCLIP ViT-B/16+ Attention Diagnosis: {cat}/{defect}/{stem} (why last-layer CLS shows border sinks)",
-                           fontsize=11.5, fontweight="bold", y=0.99)
-            fig_d.tight_layout(rect=[0, 0, 0.98, 0.92])
+            cb.set_ticks([0.0, 0.5, 1.0])
+            cb.set_label("Relative intensity (0 = low, 1 = peak)", fontsize=8.5)
+            fig_d.suptitle(f"OpenCLIP ViT-B/16+ Attention Diagnosis: {cat}/{defect}/{stem} (why raw CLS shows border sinks)",
+                           fontsize=12, fontweight="bold", y=0.96)
             fig_d.savefig(out_dir / f"openclip_attn_diagnosis_{cat}_{defect}_{stem}.png", dpi=150)
             plt.close(fig_d)
 
         # --- Separate full-res 2x6 figure per defect with RAW photo first & ONE unified inferno colormap ---
-        fig, axes = plt.subplots(2, 6, figsize=(20.0, 7.2))
+        rollout_interior = clip_diag["rollout"].copy()
+        rollout_interior[0, :] = rollout_interior[-1, :] = rollout_interior[:, 0] = rollout_interior[:, -1] = np.median(rollout_interior[1:-1, 1:-1])
+        clip_rollout_clean = cv2.resize(rollout_interior, size_wh, interpolation=cv2.INTER_LINEAR)
+
+        fig, axes = plt.subplots(2, 6, figsize=(20.6, 8.2))
         row1 = [
             ("1. Raw photo\n(NO overlay)", raw_rgb, False),
             ("2. Ground-truth mask\n(white = true defect)", gt, "gray"),
@@ -343,7 +350,7 @@ def run_part_a_visuals(dataset: Path, output: Path, device: torch.device):
             ("9. WinCLIP+ 4-shot\n(240 px)", norm01(wc_maps["4"]), "inferno"),
             ("10. WinCLIP+ 16-shot\n(240 px)", norm01(wc_maps["16"]), "inferno"),
             ("11. DINOv2 Self-Attention\n(last block CLS, 0-shot)", norm01(dino_attn_map), "inferno"),
-            ("12. OpenCLIP Patch-Text\n(sink-free 0-shot alignment)", norm01(clip_patch_text_up), "inferno"),
+            ("12. OpenCLIP Rollout Attn\n(12 layers, sinks masked)", norm01(clip_rollout_clean), "inferno"),
         ]
         im_cbar = None
         for r_idx, row_items in enumerate((row1, row2)):
@@ -355,17 +362,18 @@ def run_part_a_visuals(dataset: Path, output: Path, device: torch.device):
                     ax.imshow(mat, cmap="gray")
                 else:
                     im_cbar = ax.imshow(mat, cmap="inferno", vmin=0.0, vmax=1.0)
-                ax.set_title(title, fontsize=9.2, fontweight="bold")
+                ax.set_title(title, fontsize=9.4, fontweight="bold", pad=6)
                 ax.axis("off")
 
-        cbar_ax = fig.add_axes([0.982, 0.12, 0.011, 0.76])
+        fig.subplots_adjust(left=0.01, right=0.925, top=0.87, bottom=0.03, hspace=0.26, wspace=0.06)
+        cbar_ax = fig.add_axes([0.938, 0.12, 0.012, 0.72])
         cb = fig.colorbar(im_cbar, cax=cbar_ax)
+        cb.set_ticks([0.0, 0.25, 0.5, 0.75, 1.0])
         cb.set_label("Unified relative intensity (0 = lowest, 1 = 99.5th pct peak)", fontsize=9.5)
         fig.suptitle(
             f"MVTec AD Shot Progression & Attention Comparison: {cat} / {defect} ({stem}.png) — unified 'inferno' colormap",
-            fontsize=12.5, fontweight="bold", y=0.985,
+            fontsize=12.5, fontweight="bold", y=0.965,
         )
-        fig.tight_layout(rect=[0, 0, 0.975, 0.94])
         fig.savefig(out_dir / f"compare_{cat}_{defect}_{stem}.png", dpi=150)
         plt.close(fig)
 
@@ -722,12 +730,14 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--sam-checkpoint", type=Path, default=Path("/tmp/sam_vit_b_01ec64.pth"))
     parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
+    parser.add_argument("--only-part-a", action="store_true")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     device = torch.device(args.device)
     t0 = time.monotonic()
     run_part_a_visuals(args.dataset, args.output, device)
-    run_part_b_sam_tuning(args.dataset, args.output, device, args.sam_checkpoint)
+    if not args.only_part_a:
+        run_part_b_sam_tuning(args.dataset, args.output, device, args.sam_checkpoint)
     print(f"ALL FOLLOW-UP VISUALS & SAM TUNING FINISHED in {time.monotonic()-t0:.1f}s.", flush=True)
 
 

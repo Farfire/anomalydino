@@ -31,4 +31,5 @@ cd "$project/AnomalyDINO"
 "$project/venv/bin/python" -u "$1/mvtec_visuals_and_sam_tune.py" \
     "$dataset" \
     "$work" \
-    --sam-checkpoint "$project/model-cache/sam_vit_b_01ec64.pth"
+    --sam-checkpoint "$project/model-cache/sam_vit_b_01ec64.pth" \
+    "${@:2}"
