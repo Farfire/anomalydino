@@ -20,11 +20,12 @@ import cv2
 import numpy as np
 import torch
 from PIL import Image
+from scipy.ndimage import label as cc_label
 from sklearn.metrics import roc_auc_score
 from torch.nn import functional as F
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from ad2_eval_stream import curves_from_maps, summarize_curves
+from ad2_eval_stream import NBINS, summarize_curves
 from mvtec_study import (
     DINOV2_MASKING_DEFAULT,
     MVTEC_CATEGORIES,
@@ -124,6 +125,45 @@ def pick_stratified_defects(defective_samples, k_def: int, seed: int):
     return setup, heldout
 
 
+def fast_curves_from_maps(amaps, gt_info):
+    """Exact same histogram curves as ad2_eval_stream.curves_from_maps, using precomputed GT components."""
+    lo = min(float(a.min()) for a in amaps)
+    hi = max(float(a.max()) for a in amaps)
+    scale = (NBINS - 1) / max(hi - lo, 1e-12)
+    fp = np.zeros(NBINS, np.float64)
+    pos = np.zeros(NBINS, np.float64)
+    pro = np.zeros(NBINS, np.float64)
+    n_ok = n_pos = n_regions = 0
+    for a, gi in zip(amaps, gt_info):
+        b = ((a - lo) * scale).astype(np.int64)
+        g = gi["gt"]
+        fp += np.bincount(b[~g], minlength=NBINS)
+        n_ok += gi["n_ok"]
+        if gi["has_pos"]:
+            bl = b[g]
+            pos += np.bincount(bl, minlength=NBINS)
+            pro += np.bincount(bl, weights=gi["weights"], minlength=NBINS)
+            n_pos += gi["n_pos"]
+            n_regions += gi["n_reg"]
+    fpr = np.cumsum(fp[::-1]) / n_ok
+    tpr = np.cumsum(pos[::-1]) / max(n_pos, 1)
+    pros = np.cumsum(pro[::-1]) / max(n_regions, 1)
+    tp, fpc = np.cumsum(pos[::-1]), np.cumsum(fp[::-1])
+    return fpr, tpr, pros, tp, fpc, n_pos
+
+
+def precompute_gt_info(gt: np.ndarray) -> dict:
+    has_pos = bool(gt.any())
+    info = {"gt": gt, "n_ok": int((~gt).sum()), "has_pos": has_pos, "n_pos": 0, "n_reg": 0, "weights": None}
+    if has_pos:
+        lab, n = cc_label(gt, np.ones((3, 3), int))
+        sizes = np.bincount(lab.ravel())
+        info["weights"] = 1.0 / sizes[lab[gt]]
+        info["n_pos"] = int(gt.sum())
+        info["n_reg"] = int(n)
+    return info
+
+
 @torch.inference_mode()
 def eval_dual_memory_split(test_cache, normal_bank, defect_bank, alphas):
     """Evaluate alphas=(0.0, 0.25, 0.5, 1.0) on cached test features (same exact held-out split!)."""
@@ -138,10 +178,11 @@ def eval_dual_memory_split(test_cache, normal_bank, defect_bank, alphas):
         d_anoms.append(da)
 
     y_true = [0 if item["is_good"] else 1 for item in test_cache]
+    gt_info = [item["gt_info"] for item in test_cache]
     out = {}
     for alpha in alphas:
         img_scores = []
-        maps_grid = []
+        amaps = []
         for dn, da, item in zip(d_norms, d_anoms, test_cache):
             comb = np.zeros_like(dn)
             if alpha == 0.0:
@@ -150,13 +191,9 @@ def eval_dual_memory_split(test_cache, normal_bank, defect_bank, alphas):
                 # Shift by +alpha so scores remain non-negative inside foreground while background stays 0
                 comb[item["mask"]] = np.maximum(0.0, dn[item["mask"]] - alpha * da[item["mask"]] + alpha)
             img_scores.append(mean_top1p(comb))
-            maps_grid.append(comb.reshape(item["grid"]))
+            amaps.append(dists2map(comb.reshape(item["grid"]), item["size_wh"], sigma=4.0))
 
-        def iter_maps(mg=maps_grid):
-            for i, item in enumerate(test_cache):
-                yield dists2map(mg[i], item["size_wh"], sigma=4.0), item["gt"]
-
-        m = summarize_curves(curves_from_maps(iter_maps), len(test_cache))
+        m = summarize_curves(fast_curves_from_maps(amaps, gt_info), len(test_cache))
         m["image_auroc"] = float(roc_auc_score(y_true, img_scores))
         out[str(alpha)] = m
     return out
@@ -183,9 +220,10 @@ def run_mvtec_ad(dino, tfm, dataset: Path, device: torch.device, seeds=(0, 1, 2)
             f, _ = dino_features_and_attn(dino, t, device, need_attn=False)
             m = compute_dino_pca_mask(f, g, use_mask)
             qf = F.normalize(torch.tensor(f[m], device=device, dtype=torch.float32), dim=1)
+            gt = load_mask_bool(mask_path, size_wh)
             feat_map[str(photo)] = {
                 "qf": qf, "mask": m, "grid": g, "size_wh": size_wh,
-                "is_good": (defect == "good"), "gt": load_mask_bool(mask_path, size_wh),
+                "is_good": (defect == "good"), "gt_info": precompute_gt_info(gt),
             }
 
         for seed in seeds:
@@ -257,7 +295,8 @@ def list_ad2_lighting(ad2_root: Path, cat: str, lighting: str):
 
 
 @torch.inference_mode()
-def run_mvtec_ad2(dino, tfm, ad2_root: Path, device: torch.device, seeds=(0, 1, 2), k_defs=(1, 4)):
+def run_mvtec_ad2(dino, tfm, ad2_root: Path, device: torch.device,
+                  seeds=(0, 1, 2), k_defs=(1, 4), checkpoint_path: Path | None = None):
     print("=== EXP-010 Part 2: Dual-Memory AnomalyDINO on MVTec AD 2 (8 categories x lightings, 448 px) ===", flush=True)
     out = {str(k): {lt: {"seeds": {str(s): {"categories": {}, "macro": {}} for s in seeds}, "summary": {}}
                     for lt in AD2_LIGHTINGS} for k in k_defs}
@@ -280,9 +319,10 @@ def run_mvtec_ad2(dino, tfm, ad2_root: Path, device: torch.device, seeds=(0, 1, 
                 f, _ = dino_features_and_attn(dino, t, device, need_attn=False)
                 m = np.ones(f.shape[0], dtype=bool)  # AD2 uses no PCA masking (per EXP-002)
                 qf = F.normalize(torch.tensor(f, device=device, dtype=torch.float32), dim=1)
+                gt = load_mask_bool(mp, size_wh)
                 items.append({
                     "path": str(p), "qf": qf, "mask": m, "grid": g, "size_wh": size_wh,
-                    "is_good": (lbl == "good"), "gt": load_mask_bool(mp, size_wh),
+                    "is_good": (lbl == "good"), "gt_info": precompute_gt_info(gt),
                 })
             light_cache[lt] = items
 
@@ -318,6 +358,8 @@ def run_mvtec_ad2(dino, tfm, ad2_root: Path, device: torch.device, seeds=(0, 1, 
         p0 = mean(out["4"]["regular"]["seeds"][str(s)]["categories"][cat]["0.0"]["seg_AUPRO@0.05"] * 100 for s in seeds)
         p5 = mean(out["4"]["regular"]["seeds"][str(s)]["categories"][cat]["0.5"]["seg_AUPRO@0.05"] * 100 for s in seeds)
         print(f"  [AD2 {cat:11s}] regular 4-def: AUROC {a0:5.1f}->{a5:5.1f} ({a5-a0:+4.1f}) | PRO5 {p0:5.1f}->{p5:5.1f} ({p5-p0:+4.1f})", flush=True)
+        if checkpoint_path is not None:
+            save_json(checkpoint_path, out)
         del light_cache
         if device.type == "cuda":
             torch.cuda.empty_cache()
@@ -354,6 +396,7 @@ def main():
     parser.add_argument("mvtec_ad", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--mvtec-ad2", type=Path, default=None)
+    parser.add_argument("--skip-ad1", action="store_true")
     parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     args = parser.parse_args()
 
@@ -370,17 +413,21 @@ def main():
         "normal_shots": 16,
         "defect_shots": [1, 4],
         "alphas": list(ALPHAS),
-        "mvtec_ad": run_mvtec_ad(dino, tfm, args.mvtec_ad, device),
     }
-    save_json(args.output / "exp010_dual_memory.json", res)
+    if not args.skip_ad1:
+        res["mvtec_ad"] = run_mvtec_ad(dino, tfm, args.mvtec_ad, device)
+        save_json(args.output / "exp010_dual_memory.json", res)
 
     if args.mvtec_ad2 is not None and (args.mvtec_ad2 / "can" / "test_public").is_dir():
-        res["mvtec_ad2"] = run_mvtec_ad2(dino, tfm, args.mvtec_ad2, device)
+        res["mvtec_ad2"] = run_mvtec_ad2(
+            dino, tfm, args.mvtec_ad2, device,
+            checkpoint_path=args.output / "exp010_ad2_partial.json",
+        )
     else:
         print("MVTec AD 2 directory not found; skipping Part 2.", flush=True)
 
     res["total_seconds"] = time.monotonic() - t0
-    save_json(args.output / "exp010_dual_memory.json", res)
+    save_json(args.output / ("exp010_ad2_dual_memory.json" if args.skip_ad1 else "exp010_dual_memory.json"), res)
     print(f"EXP-010 FINISHED in {res['total_seconds']:.1f}s.", flush=True)
 
 

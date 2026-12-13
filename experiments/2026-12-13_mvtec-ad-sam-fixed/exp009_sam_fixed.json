@@ -1,0 +1,1345 @@
+{
+  "categories": {
+    "bottle": {
+      "best_sam_config": {
+        "strategy": "multiblob_sam",
+        "q_thresh": 0.6,
+        "prompt_mode": "multi_point",
+        "max_fg_frac": 0.2
+      },
+      "best_raw_q": 0.35,
+      "heldout_sam_iou": 0.6548997303053488,
+      "heldout_sam_f1": 0.7619930451353742,
+      "heldout_raw_iou": 0.7212797262704029,
+      "heldout_raw_f1": 0.8360828698014175,
+      "heldout_delta_iou": -0.06637999596505417,
+      "guard_triggers": 1,
+      "heldout_images": [
+        {
+          "file": "broken_large/012.png",
+          "sam_iou": 0.443089487547559,
+          "sam_f1": 0.6140845614509494,
+          "raw_iou": 0.6819996683377343,
+          "raw_f1": 0.8109391234443374,
+          "delta_iou": -0.23891018079017529,
+          "guard_triggered": false
+        },
+        {
+          "file": "broken_large/018.png",
+          "sam_iou": 0.21605655711202187,
+          "sam_f1": 0.35533965233513226,
+          "raw_iou": 0.8340769468373546,
+          "raw_f1": 0.9095332104529421,
+          "delta_iou": -0.6180203897253327,
+          "guard_triggered": true
+        },
+        {
+          "file": "broken_small/004.png",
+          "sam_iou": 0.5008302513397237,
+          "sam_f1": 0.6674042595991853,
+          "raw_iou": 0.6375370553359684,
+          "raw_f1": 0.7786535923062418,
+          "delta_iou": -0.13670680399624469,
+          "guard_triggered": false
+        },
+        {
+          "file": "broken_small/010.png",
+          "sam_iou": 0.7850336449442261,
+          "sam_f1": 0.8795729393310732,
+          "raw_iou": 0.7750122119099427,
+          "raw_f1": 0.8732471886218931,
+          "delta_iou": 0.010021433034283378,
+          "guard_triggered": false
+        },
+        {
+          "file": "broken_small/016.png",
+          "sam_iou": 0.9373191899710704,
+          "sam_f1": 0.9676455948232952,
+          "raw_iou": 0.7817040951122853,
+          "raw_f1": 0.8774791473586654,
+          "delta_iou": 0.1556150948587851,
+          "guard_triggered": false
+        },
+        {
+          "file": "contamination/000.png",
+          "sam_iou": 0.5642820380854349,
+          "sam_f1": 0.7214581825360269,
+          "raw_iou": 0.7063868321525595,
+          "raw_f1": 0.8279328213772866,
+          "delta_iou": -0.14210479406712462,
+          "guard_triggered": false
+        },
+        {
+          "file": "contamination/006.png",
+          "sam_iou": 0.8786538973560427,
+          "sam_f1": 0.9354079520369687,
+          "raw_iou": 0.7415747561379021,
+          "raw_f1": 0.8516140389889556,
+          "delta_iou": 0.13707914121814058,
+          "guard_triggered": false
+        },
+        {
+          "file": "contamination/012.png",
+          "sam_iou": 0.9139327760867114,
+          "sam_f1": 0.955031218970363,
+          "raw_iou": 0.6119462443394769,
+          "raw_f1": 0.7592638358610185,
+          "delta_iou": 0.30198653174723455,
+          "guard_triggered": false
+        }
+      ]
+    },
+    "cable": {
+      "best_sam_config": {
+        "strategy": "multiblob_sam",
+        "q_thresh": 0.6,
+        "prompt_mode": "box_only",
+        "max_fg_frac": 0.2
+      },
+      "best_raw_q": 0.55,
+      "heldout_sam_iou": 0.34006574772440773,
+      "heldout_sam_f1": 0.43587752319928463,
+      "heldout_raw_iou": 0.3829938039054873,
+      "heldout_raw_f1": 0.49584873977082766,
+      "heldout_delta_iou": -0.04292805618107959,
+      "guard_triggers": 0,
+      "heldout_images": [
+        {
+          "file": "cable_swap/005.png",
+          "sam_iou": 0.0,
+          "sam_f1": 0.0,
+          "raw_iou": 0.005175600739371534,
+          "raw_f1": 0.010297903641044501,
+          "delta_iou": -0.005175600739371534,
+          "guard_triggered": false
+        },
+        {
+          "file": "combined/002.png",
+          "sam_iou": 0.23818700068248425,
+          "sam_f1": 0.384735101484988,
+          "raw_iou": 0.4697722845435615,
+          "raw_f1": 0.6392449898311282,
+          "delta_iou": -0.23158528386107727,
+          "guard_triggered": false
+        },
+        {
+          "file": "cut_inner_insulation/000.png",
+          "sam_iou": 0.44608376783361026,
+          "sam_f1": 0.6169542563940013,
+          "raw_iou": 0.44870317002881843,
+          "raw_f1": 0.6194549433061468,
+          "delta_iou": -0.002619402195208176,
+          "guard_triggered": false
+        },
+        {
+          "file": "cut_inner_insulation/009.png",
+          "sam_iou": 0.31710254866031956,
+          "sam_f1": 0.4815153519866132,
+          "raw_iou": 0.4860685941043084,
+          "raw_f1": 0.6541671037698962,
+          "delta_iou": -0.16896604544398885,
+          "guard_triggered": false
+        },
+        {
+          "file": "cut_outer_insulation/004.png",
+          "sam_iou": 0.04433531371269618,
+          "sam_f1": 0.08490628082867478,
+          "raw_iou": 0.054890657309355224,
+          "raw_f1": 0.10406890406890407,
+          "delta_iou": -0.010555343596659043,
+          "guard_triggered": false
+        },
+        {
+          "file": "missing_cable/003.png",
+          "sam_iou": 0.9339162423693119,
+          "sam_f1": 0.9658290487546005,
+          "raw_iou": 0.6667810705563989,
+          "raw_f1": 0.8000823651468714,
+          "delta_iou": 0.267135171812913,
+          "guard_triggered": false
+        },
+        {
+          "file": "missing_wire/000.png",
+          "sam_iou": 0.08937119234116624,
+          "sam_f1": 0.16407849403305538,
+          "raw_iou": 0.15066527206830288,
+          "raw_f1": 0.2618750660606701,
+          "delta_iou": -0.061294079727136644,
+          "guard_triggered": false
+        },
+        {
+          "file": "missing_wire/009.png",
+          "sam_iou": 0.6515299161956734,
+          "sam_f1": 0.7890016521123436,
+          "raw_iou": 0.7818937818937819,
+          "raw_f1": 0.8775986423419602,
+          "delta_iou": -0.13036386569810854,
+          "guard_triggered": false
+        }
+      ]
+    },
+    "capsule": {
+      "best_sam_config": {
+        "strategy": "multiblob_sam",
+        "q_thresh": 0.6,
+        "prompt_mode": "box_only",
+        "max_fg_frac": 0.2
+      },
+      "best_raw_q": 0.65,
+      "heldout_sam_iou": 0.4371230289020482,
+      "heldout_sam_f1": 0.5718257947396773,
+      "heldout_raw_iou": 0.42691930060802763,
+      "heldout_raw_f1": 0.5624713664299044,
+      "heldout_delta_iou": 0.010203728294020553,
+      "guard_triggers": 1,
+      "heldout_images": [
+        {
+          "file": "crack/020.png",
+          "sam_iou": 0.08609053497942387,
+          "sam_f1": 0.15853288875416793,
+          "raw_iou": 0.12134189864382584,
+          "raw_f1": 0.21642266072565244,
+          "delta_iou": -0.03525136366440197,
+          "guard_triggered": false
+        },
+        {
+          "file": "faulty_imprint/007.png",
+          "sam_iou": 0.7180192572214581,
+          "sam_f1": 0.8358686949559647,
+          "raw_iou": 0.6599315068493151,
+          "raw_f1": 0.7951310088714669,
+          "delta_iou": 0.05808775037214298,
+          "guard_triggered": false
+        },
+        {
+          "file": "faulty_imprint/017.png",
+          "sam_iou": 0.6519691780821918,
+          "sam_f1": 0.7893236589790101,
+          "raw_iou": 0.6808172531214529,
+          "raw_f1": 0.8101026472177202,
+          "delta_iou": -0.028848075039261123,
+          "guard_triggered": false
+        },
+        {
+          "file": "poke/005.png",
+          "sam_iou": 0.2744397531666125,
+          "sam_f1": 0.4306829765545362,
+          "raw_iou": 0.16266853440728418,
+          "raw_f1": 0.27981927710843374,
+          "delta_iou": 0.11177121875932833,
+          "guard_triggered": false
+        },
+        {
+          "file": "poke/015.png",
+          "sam_iou": 0.4492955296573317,
+          "sam_f1": 0.6200192030724916,
+          "raw_iou": 0.3904418394950406,
+          "raw_f1": 0.5616083009079118,
+          "delta_iou": 0.05885369016229114,
+          "guard_triggered": false
+        },
+        {
+          "file": "scratch/004.png",
+          "sam_iou": 0.36402202364834374,
+          "sam_f1": 0.5337480148226575,
+          "raw_iou": 0.4263241887681435,
+          "raw_f1": 0.5977942351750226,
+          "delta_iou": -0.062302165119799746,
+          "guard_triggered": false
+        },
+        {
+          "file": "scratch/014.png",
+          "sam_iou": 0.7335241688894671,
+          "sam_f1": 0.8462808676724461,
+          "raw_iou": 0.7253059710718259,
+          "raw_f1": 0.8407853253081112,
+          "delta_iou": 0.008218197817641215,
+          "guard_triggered": false
+        },
+        {
+          "file": "squeeze/001.png",
+          "sam_iou": 0.21962378557155654,
+          "sam_f1": 0.3601500531061445,
+          "raw_iou": 0.24852321250733278,
+          "raw_f1": 0.3981074761249153,
+          "delta_iou": -0.02889942693577624,
+          "guard_triggered": true
+        }
+      ]
+    },
+    "carpet": {
+      "best_sam_config": {
+        "strategy": "multiblob_sam",
+        "q_thresh": 0.45,
+        "prompt_mode": "box_only",
+        "max_fg_frac": 0.2
+      },
+      "best_raw_q": 0.35,
+      "heldout_sam_iou": 0.5792807380384,
+      "heldout_sam_f1": 0.715828530354005,
+      "heldout_raw_iou": 0.48412741006191323,
+      "heldout_raw_f1": 0.6206882168875177,
+      "heldout_delta_iou": 0.09515332797648673,
+      "guard_triggers": 0,
+      "heldout_images": [
+        {
+          "file": "color/016.png",
+          "sam_iou": 0.5832765796443435,
+          "sam_f1": 0.7367968264589208,
+          "raw_iou": 0.6450363196125908,
+          "raw_f1": 0.7842213717986458,
+          "delta_iou": -0.06175973996824724,
+          "guard_triggered": false
+        },
+        {
+          "file": "cut/005.png",
+          "sam_iou": 0.4397107017742118,
+          "sam_f1": 0.6108320251177394,
+          "raw_iou": 0.7364790983261839,
+          "raw_f1": 0.8482441269072415,
+          "delta_iou": -0.29676839655197207,
+          "guard_triggered": false
+        },
+        {
+          "file": "cut/013.png",
+          "sam_iou": 0.6093925621854078,
+          "sam_f1": 0.7572951143230194,
+          "raw_iou": 0.6528756867130148,
+          "raw_f1": 0.7899876463321371,
+          "delta_iou": -0.04348312452760694,
+          "guard_triggered": false
+        },
+        {
+          "file": "hole/004.png",
+          "sam_iou": 0.38191141039105453,
+          "sam_f1": 0.5527292234789217,
+          "raw_iou": 0.591975581053251,
+          "raw_f1": 0.743699323153688,
+          "delta_iou": -0.21006417066219646,
+          "guard_triggered": false
+        },
+        {
+          "file": "hole/012.png",
+          "sam_iou": 0.28544335805799054,
+          "sam_f1": 0.4441165863414314,
+          "raw_iou": 0.6221357544314743,
+          "raw_f1": 0.7670575692963753,
+          "delta_iou": -0.33669239637348375,
+          "guard_triggered": false
+        },
+        {
+          "file": "metal_contamination/003.png",
+          "sam_iou": 0.7418455533872317,
+          "sam_f1": 0.8517925736235595,
+          "raw_iou": 0.21125562173331713,
+          "raw_f1": 0.3488208730556949,
+          "delta_iou": 0.5305899316539145,
+          "guard_triggered": false
+        },
+        {
+          "file": "metal_contamination/011.png",
+          "sam_iou": 0.78039430449069,
+          "sam_f1": 0.8766533374346355,
+          "raw_iou": 0.18089254766031196,
+          "raw_f1": 0.30636580443955236,
+          "delta_iou": 0.5995017568303781,
+          "guard_triggered": false
+        },
+        {
+          "file": "thread/002.png",
+          "sam_iou": 0.8122714343762698,
+          "sam_f1": 0.8964125560538116,
+          "raw_iou": 0.2323686709651622,
+          "raw_f1": 0.37710902011680725,
+          "delta_iou": 0.5799027634111076,
+          "guard_triggered": false
+        }
+      ]
+    },
+    "grid": {
+      "best_sam_config": {
+        "strategy": "multiblob_sam",
+        "q_thresh": 0.6,
+        "prompt_mode": "box_only",
+        "max_fg_frac": 0.2
+      },
+      "best_raw_q": 0.75,
+      "heldout_sam_iou": 0.3952838097336657,
+      "heldout_sam_f1": 0.5302413298759068,
+      "heldout_raw_iou": 0.46430384096222765,
+      "heldout_raw_f1": 0.6262906906178544,
+      "heldout_delta_iou": -0.06902003122856193,
+      "guard_triggers": 0,
+      "heldout_images": [
+        {
+          "file": "bent/010.png",
+          "sam_iou": 0.17633238234518472,
+          "sam_f1": 0.29980026902539436,
+          "raw_iou": 0.5082611866933054,
+          "raw_f1": 0.6739697224558453,
+          "delta_iou": -0.3319288043481207,
+          "guard_triggered": false
+        },
+        {
+          "file": "broken/003.png",
+          "sam_iou": 0.0752410416604091,
+          "sam_f1": 0.13995195262305157,
+          "raw_iou": 0.5458770072804254,
+          "raw_f1": 0.7062360132268947,
+          "delta_iou": -0.4706359656200163,
+          "guard_triggered": false
+        },
+        {
+          "file": "broken/008.png",
+          "sam_iou": 0.48274355613805153,
+          "sam_f1": 0.6511490866234532,
+          "raw_iou": 0.39648744113029827,
+          "raw_f1": 0.5678353123023958,
+          "delta_iou": 0.08625611500775326,
+          "guard_triggered": false
+        },
+        {
+          "file": "glue/001.png",
+          "sam_iou": 0.34015256588072124,
+          "sam_f1": 0.5076326002587322,
+          "raw_iou": 0.6627924996125832,
+          "raw_f1": 0.7972041006523766,
+          "delta_iou": -0.322639933731862,
+          "guard_triggered": false
+        },
+        {
+          "file": "glue/006.png",
+          "sam_iou": 0.7745476722911161,
+          "sam_f1": 0.8729522282048344,
+          "raw_iou": 0.5350783746766093,
+          "raw_f1": 0.6971349261425598,
+          "delta_iou": 0.23946929761450675,
+          "guard_triggered": false
+        },
+        {
+          "file": "metal_contamination/000.png",
+          "sam_iou": 0.4089138226585632,
+          "sam_f1": 0.5804667625262692,
+          "raw_iou": 0.316678735216027,
+          "raw_f1": 0.48102658111824015,
+          "delta_iou": 0.09223508744253617,
+          "guard_triggered": false
+        },
+        {
+          "file": "metal_contamination/005.png",
+          "sam_iou": 0.6562965414529207,
+          "sam_f1": 0.7924867619142771,
+          "raw_iou": 0.32905050505050504,
+          "raw_f1": 0.49516629172493465,
+          "delta_iou": 0.3272460364024157,
+          "guard_triggered": false
+        },
+        {
+          "file": "metal_contamination/010.png",
+          "sam_iou": 0.24804289544235925,
+          "sam_f1": 0.3974909778312425,
+          "raw_iou": 0.42020497803806733,
+          "raw_f1": 0.5917525773195876,
+          "delta_iou": -0.1721620825957081,
+          "guard_triggered": false
+        }
+      ]
+    },
+    "hazelnut": {
+      "best_sam_config": {
+        "strategy": "multiblob_sam",
+        "q_thresh": 0.6,
+        "prompt_mode": "box_only",
+        "max_fg_frac": 0.2
+      },
+      "best_raw_q": 0.55,
+      "heldout_sam_iou": 0.7956144631851996,
+      "heldout_sam_f1": 0.88432679423998,
+      "heldout_raw_iou": 0.4871648990340242,
+      "heldout_raw_f1": 0.6373079566736644,
+      "heldout_delta_iou": 0.30844956415117536,
+      "guard_triggers": 0,
+      "heldout_images": [
+        {
+          "file": "crack/014.png",
+          "sam_iou": 0.8602374144354908,
+          "sam_f1": 0.9248684149238436,
+          "raw_iou": 0.48686659335081633,
+          "raw_f1": 0.654889410426001,
+          "delta_iou": 0.3733708210846745,
+          "guard_triggered": false
+        },
+        {
+          "file": "cut/003.png",
+          "sam_iou": 0.7876797443635718,
+          "sam_f1": 0.8812313803376366,
+          "raw_iou": 0.3426027564337114,
+          "raw_f1": 0.5103561046511628,
+          "delta_iou": 0.4450769879298604,
+          "guard_triggered": false
+        },
+        {
+          "file": "cut/010.png",
+          "sam_iou": 0.7695479777954005,
+          "sam_f1": 0.8697678587433898,
+          "raw_iou": 0.27377443199854884,
+          "raw_f1": 0.42986328681287383,
+          "delta_iou": 0.4957735457968517,
+          "guard_triggered": false
+        },
+        {
+          "file": "hole/000.png",
+          "sam_iou": 0.9036387671328184,
+          "sam_f1": 0.9493805050984978,
+          "raw_iou": 0.6843831388058261,
+          "raw_f1": 0.812621692818692,
+          "delta_iou": 0.2192556283269923,
+          "guard_triggered": false
+        },
+        {
+          "file": "hole/007.png",
+          "sam_iou": 0.8312858312858313,
+          "sam_f1": 0.907871198568873,
+          "raw_iou": 0.24009438599941008,
+          "raw_f1": 0.38721953539998416,
+          "delta_iou": 0.5911914452864213,
+          "guard_triggered": false
+        },
+        {
+          "file": "hole/014.png",
+          "sam_iou": 0.6477264564327275,
+          "sam_f1": 0.7862062952306217,
+          "raw_iou": 0.6173479618436506,
+          "raw_f1": 0.7634077222812611,
+          "delta_iou": 0.030378494589076932,
+          "guard_triggered": false
+        },
+        {
+          "file": "print/003.png",
+          "sam_iou": 0.7546057870984869,
+          "sam_f1": 0.8601428225611232,
+          "raw_iou": 0.6181920466931542,
+          "raw_f1": 0.7640527562305803,
+          "delta_iou": 0.13641374040533272,
+          "guard_triggered": false
+        },
+        {
+          "file": "print/010.png",
+          "sam_iou": 0.8101937269372693,
+          "sam_f1": 0.8951458784558542,
+          "raw_iou": 0.6340578771470764,
+          "raw_f1": 0.77605314476876,
+          "delta_iou": 0.17613584979019292,
+          "guard_triggered": false
+        }
+      ]
+    },
+    "leather": {
+      "best_sam_config": {
+        "strategy": "multiblob_sam",
+        "q_thresh": 0.45,
+        "prompt_mode": "box_only",
+        "max_fg_frac": 0.2
+      },
+      "best_raw_q": 0.75,
+      "heldout_sam_iou": 0.48345952664433517,
+      "heldout_sam_f1": 0.5856991084532326,
+      "heldout_raw_iou": 0.33392306210141376,
+      "heldout_raw_f1": 0.48154448067752786,
+      "heldout_delta_iou": 0.1495364645429214,
+      "guard_triggers": 0,
+      "heldout_images": [
+        {
+          "file": "color/018.png",
+          "sam_iou": 0.8574074074074074,
+          "sam_f1": 0.9232303090727817,
+          "raw_iou": 0.20978293190603628,
+          "raw_f1": 0.3468108639547745,
+          "delta_iou": 0.6476244755013711,
+          "guard_triggered": false
+        },
+        {
+          "file": "cut/008.png",
+          "sam_iou": 0.11799337667116398,
+          "sam_f1": 0.21108063631376853,
+          "raw_iou": 0.24749784582753365,
+          "raw_f1": 0.3967908187662717,
+          "delta_iou": -0.12950446915636965,
+          "guard_triggered": false
+        },
+        {
+          "file": "cut/017.png",
+          "sam_iou": 0.362372906151708,
+          "sam_f1": 0.5319731543624161,
+          "raw_iou": 0.4301404853128991,
+          "raw_f1": 0.6015359885693874,
+          "delta_iou": -0.06776757916119114,
+          "guard_triggered": false
+        },
+        {
+          "file": "fold/007.png",
+          "sam_iou": 0.39363637686855013,
+          "sam_f1": 0.5649054278463033,
+          "raw_iou": 0.6129018024576963,
+          "raw_f1": 0.7599989057285113,
+          "delta_iou": -0.2192654255891462,
+          "guard_triggered": false
+        },
+        {
+          "file": "fold/016.png",
+          "sam_iou": 0.3225579761068166,
+          "sam_f1": 0.487778958554729,
+          "raw_iou": 0.46939873077336774,
+          "raw_f1": 0.6388990557060245,
+          "delta_iou": -0.14684075466655117,
+          "guard_triggered": false
+        },
+        {
+          "file": "glue/008.png",
+          "sam_iou": 0.8291788856304986,
+          "sam_f1": 0.9066132264529058,
+          "raw_iou": 0.25723276824687846,
+          "raw_f1": 0.40920468308437624,
+          "delta_iou": 0.5719461173836201,
+          "guard_triggered": false
+        },
+        {
+          "file": "glue/017.png",
+          "sam_iou": 0.9356087846434696,
+          "sam_f1": 0.9667333523863961,
+          "raw_iou": 0.3350586505773177,
+          "raw_f1": 0.5019384735381157,
+          "delta_iou": 0.6005501340661519,
+          "guard_triggered": false
+        },
+        {
+          "file": "poke/007.png",
+          "sam_iou": 0.04892049967506679,
+          "sam_f1": 0.09327780263656077,
+          "raw_iou": 0.1093712817095807,
+          "raw_f1": 0.1971770560727616,
+          "delta_iou": -0.06045078203451391,
+          "guard_triggered": false
+        }
+      ]
+    },
+    "metal_nut": {
+      "best_sam_config": {
+        "strategy": "auto_sam_guarded",
+        "rel_thresh": 0.4,
+        "max_fg_frac": 0.15
+      },
+      "best_raw_q": 0.55,
+      "heldout_sam_iou": 0.4801223683627927,
+      "heldout_sam_f1": 0.5323977186494271,
+      "heldout_raw_iou": 0.4034225014513015,
+      "heldout_raw_f1": 0.49177933656240924,
+      "heldout_delta_iou": 0.07669986691149122,
+      "guard_triggers": 0,
+      "heldout_images": [
+        {
+          "file": "bent/018.png",
+          "sam_iou": 0.9083291436232612,
+          "sam_f1": 0.9519627645560728,
+          "raw_iou": 0.44500693481276005,
+          "raw_f1": 0.6159235974468493,
+          "delta_iou": 0.4633222088105012,
+          "guard_triggered": false
+        },
+        {
+          "file": "color/002.png",
+          "sam_iou": 0.9120458891013384,
+          "sam_f1": 0.954,
+          "raw_iou": 0.7961504811898513,
+          "raw_f1": 0.8865075499269361,
+          "delta_iou": 0.11589540791148711,
+          "guard_triggered": false
+        },
+        {
+          "file": "color/011.png",
+          "sam_iou": 0.8248549754573851,
+          "sam_f1": 0.9040224966377308,
+          "raw_iou": 0.7336340504279436,
+          "raw_f1": 0.8463539929281473,
+          "delta_iou": 0.09122092502944146,
+          "guard_triggered": false
+        },
+        {
+          "file": "color/020.png",
+          "sam_iou": 0.0,
+          "sam_f1": 0.0,
+          "raw_iou": 0.020346754549362373,
+          "raw_f1": 0.03988203903946075,
+          "delta_iou": -0.020346754549362373,
+          "guard_triggered": false
+        },
+        {
+          "file": "flip/007.png",
+          "sam_iou": 0.012278314000191458,
+          "sam_f1": 0.024258771190447802,
+          "raw_iou": 0.013796346445320537,
+          "raw_f1": 0.027217195038618434,
+          "delta_iou": -0.0015180324451290785,
+          "guard_triggered": false
+        },
+        {
+          "file": "flip/016.png",
+          "sam_iou": 0.011670210055427233,
+          "sam_f1": 0.023071174656388957,
+          "raw_iou": 0.019249145618346987,
+          "raw_f1": 0.03777122738065995,
+          "delta_iou": -0.007578935562919754,
+          "guard_triggered": false
+        },
+        {
+          "file": "scratch/002.png",
+          "sam_iou": 0.31482795010639586,
+          "sam_f1": 0.47888843567847794,
+          "raw_iou": 0.46144621657273055,
+          "raw_f1": 0.6314925740543201,
+          "delta_iou": -0.1466182664663347,
+          "guard_triggered": false
+        },
+        {
+          "file": "scratch/011.png",
+          "sam_iou": 0.8569724645583424,
+          "sam_f1": 0.9229781064762989,
+          "raw_iou": 0.7377500819940964,
+          "raw_f1": 0.849086516684282,
+          "delta_iou": 0.119222382564246,
+          "guard_triggered": false
+        }
+      ]
+    },
+    "pill": {
+      "best_sam_config": {
+        "strategy": "multiblob_sam",
+        "q_thresh": 0.45,
+        "prompt_mode": "box_only",
+        "max_fg_frac": 0.2
+      },
+      "best_raw_q": 0.65,
+      "heldout_sam_iou": 0.5741493918042515,
+      "heldout_sam_f1": 0.6862427870661775,
+      "heldout_raw_iou": 0.3898882830100578,
+      "heldout_raw_f1": 0.54023156611314,
+      "heldout_delta_iou": 0.18426110879419372,
+      "guard_triggers": 1,
+      "heldout_images": [
+        {
+          "file": "combined/003.png",
+          "sam_iou": 0.7653061224489796,
+          "sam_f1": 0.8670520231213873,
+          "raw_iou": 0.6889908256880733,
+          "raw_f1": 0.8158609451385117,
+          "delta_iou": 0.0763152967609062,
+          "guard_triggered": false
+        },
+        {
+          "file": "contamination/000.png",
+          "sam_iou": 0.7734307824591573,
+          "sam_f1": 0.8722424242424243,
+          "raw_iou": 0.34625943719972546,
+          "raw_f1": 0.5144022431812388,
+          "delta_iou": 0.42717134525943184,
+          "guard_triggered": false
+        },
+        {
+          "file": "contamination/014.png",
+          "sam_iou": 0.4474022183304145,
+          "sam_f1": 0.6182140840525934,
+          "raw_iou": 0.29639968506191394,
+          "raw_f1": 0.45726590106007065,
+          "delta_iou": 0.15100253326850055,
+          "guard_triggered": false
+        },
+        {
+          "file": "crack/007.png",
+          "sam_iou": 0.5024003339595075,
+          "sam_f1": 0.6687968880244513,
+          "raw_iou": 0.3262304096783063,
+          "raw_f1": 0.4919664144293563,
+          "delta_iou": 0.17616992428120115,
+          "guard_triggered": false
+        },
+        {
+          "file": "crack/021.png",
+          "sam_iou": 0.8994633273703041,
+          "sam_f1": 0.9470710114899228,
+          "raw_iou": 0.40568689039510664,
+          "raw_f1": 0.5772080442196872,
+          "delta_iou": 0.49377643697519746,
+          "guard_triggered": false
+        },
+        {
+          "file": "faulty_imprint/009.png",
+          "sam_iou": 0.3080817621944308,
+          "sam_f1": 0.47104358626267295,
+          "raw_iou": 0.533515731874145,
+          "raw_f1": 0.695807314897413,
+          "delta_iou": -0.22543396967971424,
+          "guard_triggered": false
+        },
+        {
+          "file": "pill_type/004.png",
+          "sam_iou": 0.07822238176707809,
+          "sam_f1": 0.14509508073627803,
+          "raw_iou": 0.09117566205443049,
+          "raw_f1": 0.16711454484380248,
+          "delta_iou": -0.012953280287352403,
+          "guard_triggered": true
+        },
+        {
+          "file": "scratch/009.png",
+          "sam_iou": 0.8188882059041405,
+          "sam_f1": 0.9004271985996898,
+          "raw_iou": 0.43084762212876093,
+          "raw_f1": 0.6022271211350404,
+          "delta_iou": 0.38804058377537953,
+          "guard_triggered": false
+        }
+      ]
+    },
+    "screw": {
+      "best_sam_config": {
+        "strategy": "auto_sam_guarded",
+        "rel_thresh": 0.55,
+        "max_fg_frac": 0.15
+      },
+      "best_raw_q": 0.55,
+      "heldout_sam_iou": 0.4130983117482866,
+      "heldout_sam_f1": 0.48454196713446707,
+      "heldout_raw_iou": 0.2502801733537271,
+      "heldout_raw_f1": 0.3676660046623573,
+      "heldout_delta_iou": 0.1628181383945595,
+      "guard_triggers": 0,
+      "heldout_images": [
+        {
+          "file": "manipulated_front/022.png",
+          "sam_iou": 0.15483646485734168,
+          "sam_f1": 0.2681530581500452,
+          "raw_iou": 0.09690478198532512,
+          "raw_f1": 0.17668768260802706,
+          "delta_iou": 0.057931682872016554,
+          "guard_triggered": false
+        },
+        {
+          "file": "scratch_head/009.png",
+          "sam_iou": 0.8837009452878831,
+          "sam_f1": 0.9382603406326034,
+          "raw_iou": 0.41501858736059477,
+          "raw_f1": 0.5865910046237915,
+          "delta_iou": 0.46868235792728835,
+          "guard_triggered": false
+        },
+        {
+          "file": "scratch_head/020.png",
+          "sam_iou": 0.09448064392487543,
+          "sam_f1": 0.172649273332166,
+          "raw_iou": 0.11430028748956692,
+          "raw_f1": 0.2051516790811868,
+          "delta_iou": -0.019819643564691486,
+          "guard_triggered": false
+        },
+        {
+          "file": "scratch_neck/007.png",
+          "sam_iou": 0.8678489702517163,
+          "sam_f1": 0.9292496171516079,
+          "raw_iou": 0.5073736536868269,
+          "raw_f1": 0.6731889633945257,
+          "delta_iou": 0.3604753165648894,
+          "guard_triggered": false
+        },
+        {
+          "file": "scratch_neck/018.png",
+          "sam_iou": 0.9317507418397626,
+          "sam_f1": 0.9646697388632872,
+          "raw_iou": 0.5136551286122578,
+          "raw_f1": 0.6786950592678066,
+          "delta_iou": 0.41809561322750477,
+          "guard_triggered": false
+        },
+        {
+          "file": "thread_side/004.png",
+          "sam_iou": 0.08247099404201944,
+          "sam_f1": 0.15237543453070684,
+          "raw_iou": 0.04,
+          "raw_f1": 0.07692307692307693,
+          "delta_iou": 0.042470994042019435,
+          "guard_triggered": false
+        },
+        {
+          "file": "thread_side/015.png",
+          "sam_iou": 0.28751210067763794,
+          "sam_f1": 0.44661654135338347,
+          "raw_iou": 0.16559809488917385,
+          "raw_f1": 0.28414269998428415,
+          "delta_iou": 0.12191400578846409,
+          "guard_triggered": false
+        },
+        {
+          "file": "thread_top/003.png",
+          "sam_iou": 0.002185633105056098,
+          "sam_f1": 0.004361733061936609,
+          "raw_iou": 0.1493908528060715,
+          "raw_f1": 0.2599478714161599,
+          "delta_iou": -0.1472052197010154,
+          "guard_triggered": false
+        }
+      ]
+    },
+    "tile": {
+      "best_sam_config": {
+        "strategy": "multiblob_sam",
+        "q_thresh": 0.45,
+        "prompt_mode": "multi_point",
+        "max_fg_frac": 0.2
+      },
+      "best_raw_q": 0.75,
+      "heldout_sam_iou": 0.6682481518792844,
+      "heldout_sam_f1": 0.7451678048427246,
+      "heldout_raw_iou": 0.22898301290289758,
+      "heldout_raw_f1": 0.35879156746742197,
+      "heldout_delta_iou": 0.43926513897638686,
+      "guard_triggers": 3,
+      "heldout_images": [
+        {
+          "file": "crack/016.png",
+          "sam_iou": 0.6272946749874733,
+          "sam_f1": 0.7709662971671706,
+          "raw_iou": 0.2968646800575003,
+          "raw_f1": 0.4578190533253445,
+          "delta_iou": 0.330429994929973,
+          "guard_triggered": true
+        },
+        {
+          "file": "glue_strip/007.png",
+          "sam_iou": 0.9506901026306477,
+          "sam_f1": 0.9747218190614417,
+          "raw_iou": 0.21542019750290303,
+          "raw_f1": 0.3544785547343819,
+          "delta_iou": 0.7352699051277447,
+          "guard_triggered": true
+        },
+        {
+          "file": "glue_strip/015.png",
+          "sam_iou": 0.9747635916503206,
+          "sam_f1": 0.9872205420150626,
+          "raw_iou": 0.36090898386906867,
+          "raw_f1": 0.5303940059870914,
+          "delta_iou": 0.6138546077812519,
+          "guard_triggered": false
+        },
+        {
+          "file": "gray_stroke/005.png",
+          "sam_iou": 0.388325379205828,
+          "sam_f1": 0.5594155160196871,
+          "raw_iou": 0.27118547929665343,
+          "raw_f1": 0.4266654767747981,
+          "delta_iou": 0.11713989990917456,
+          "guard_triggered": false
+        },
+        {
+          "file": "gray_stroke/013.png",
+          "sam_iou": 0.6050669216061185,
+          "sam_f1": 0.7539460360950623,
+          "raw_iou": 0.001486988847583643,
+          "raw_f1": 0.002969561989606533,
+          "delta_iou": 0.6035799327585348,
+          "guard_triggered": false
+        },
+        {
+          "file": "oil/005.png",
+          "sam_iou": 0.8843321134492224,
+          "sam_f1": 0.9386159765971135,
+          "raw_iou": 0.13010965388705306,
+          "raw_f1": 0.23026022906633212,
+          "delta_iou": 0.7542224595621693,
+          "guard_triggered": false
+        },
+        {
+          "file": "oil/013.png",
+          "sam_iou": 0.9010543657331137,
+          "sam_f1": 0.9479522332183649,
+          "raw_iou": 0.3120187513492953,
+          "raw_f1": 0.4756315426565536,
+          "delta_iou": 0.5890356143838185,
+          "guard_triggered": false
+        },
+        {
+          "file": "rough/003.png",
+          "sam_iou": 0.014458065771550885,
+          "sam_f1": 0.028504018567893658,
+          "raw_iou": 0.24386936841312343,
+          "raw_f1": 0.3921141152052675,
+          "delta_iou": -0.22941130264157256,
+          "guard_triggered": true
+        }
+      ]
+    },
+    "toothbrush": {
+      "best_sam_config": {
+        "strategy": "multiblob_sam",
+        "q_thresh": 0.45,
+        "prompt_mode": "box_only",
+        "max_fg_frac": 0.2
+      },
+      "best_raw_q": 0.55,
+      "heldout_sam_iou": 0.2935496582455272,
+      "heldout_sam_f1": 0.415205121367188,
+      "heldout_raw_iou": 0.22367932954868647,
+      "heldout_raw_f1": 0.3514817435772332,
+      "heldout_delta_iou": 0.06987032869684073,
+      "guard_triggers": 2,
+      "heldout_images": [
+        {
+          "file": "defective/006.png",
+          "sam_iou": 0.14779077890324835,
+          "sam_f1": 0.2575221575563924,
+          "raw_iou": 0.24247842507617362,
+          "raw_f1": 0.3903141015286568,
+          "delta_iou": -0.09468764617292527,
+          "guard_triggered": true
+        },
+        {
+          "file": "defective/009.png",
+          "sam_iou": 0.6057399103139014,
+          "sam_f1": 0.7544682752457551,
+          "raw_iou": 0.23804045052682574,
+          "raw_f1": 0.38454389826363417,
+          "delta_iou": 0.36769945978707563,
+          "guard_triggered": false
+        },
+        {
+          "file": "defective/012.png",
+          "sam_iou": 0.316167981983005,
+          "sam_f1": 0.480437127040046,
+          "raw_iou": 0.25835766002012106,
+          "raw_f1": 0.41062675299483603,
+          "delta_iou": 0.05781032196288394,
+          "guard_triggered": false
+        },
+        {
+          "file": "defective/015.png",
+          "sam_iou": 0.42703032770201504,
+          "sam_f1": 0.5984880901440593,
+          "raw_iou": 0.2744885104904218,
+          "raw_f1": 0.4307430129516019,
+          "delta_iou": 0.15254181721159327,
+          "guard_triggered": false
+        },
+        {
+          "file": "defective/018.png",
+          "sam_iou": 0.014630883705375805,
+          "sam_f1": 0.02883981542518128,
+          "raw_iou": 0.03579360736472784,
+          "raw_f1": 0.06911339693588986,
+          "delta_iou": -0.02116272365935204,
+          "guard_triggered": false
+        },
+        {
+          "file": "defective/021.png",
+          "sam_iou": 0.484602304931041,
+          "sam_f1": 0.6528378722321201,
+          "raw_iou": 0.27966638513513514,
+          "raw_f1": 0.43709264912135964,
+          "delta_iou": 0.20493591979590586,
+          "guard_triggered": false
+        },
+        {
+          "file": "defective/024.png",
+          "sam_iou": 0.31811035412143446,
+          "sam_f1": 0.4826763603317051,
+          "raw_iou": 0.39503834864122717,
+          "raw_f1": 0.5663476549243196,
+          "delta_iou": -0.07692799451979271,
+          "guard_triggered": false
+        },
+        {
+          "file": "defective/027.png",
+          "sam_iou": 0.03432472430419631,
+          "sam_f1": 0.06637127296224499,
+          "raw_iou": 0.0655712491348594,
+          "raw_f1": 0.12307248189756789,
+          "delta_iou": -0.03124652483066309,
+          "guard_triggered": true
+        }
+      ]
+    },
+    "transistor": {
+      "best_sam_config": {
+        "strategy": "auto_sam_guarded",
+        "rel_thresh": 0.55,
+        "max_fg_frac": 0.15
+      },
+      "best_raw_q": 0.65,
+      "heldout_sam_iou": 0.1395657784732671,
+      "heldout_sam_f1": 0.19698226215761724,
+      "heldout_raw_iou": 0.21794032101783134,
+      "heldout_raw_f1": 0.3040807289862169,
+      "heldout_delta_iou": -0.07837454254456425,
+      "guard_triggers": 0,
+      "heldout_images": [
+        {
+          "file": "bent_lead/008.png",
+          "sam_iou": 0.0,
+          "sam_f1": 0.0,
+          "raw_iou": 0.0171990171990172,
+          "raw_f1": 0.033816425120772944,
+          "delta_iou": -0.0171990171990172,
+          "guard_triggered": false
+        },
+        {
+          "file": "cut_lead/002.png",
+          "sam_iou": 0.10419920977671598,
+          "sam_f1": 0.1887326287759008,
+          "raw_iou": 0.18231062209056284,
+          "raw_f1": 0.3083971651514067,
+          "delta_iou": -0.07811141231384686,
+          "guard_triggered": false
+        },
+        {
+          "file": "cut_lead/006.png",
+          "sam_iou": 0.0,
+          "sam_f1": 0.0,
+          "raw_iou": 0.00916317067785383,
+          "raw_f1": 0.018159938737556065,
+          "delta_iou": -0.00916317067785383,
+          "guard_triggered": false
+        },
+        {
+          "file": "damaged_case/000.png",
+          "sam_iou": 0.17457486784281256,
+          "sam_f1": 0.2972562628782128,
+          "raw_iou": 0.3447903739275886,
+          "raw_f1": 0.5127793604301247,
+          "delta_iou": -0.17021550608477604,
+          "guard_triggered": false
+        },
+        {
+          "file": "damaged_case/004.png",
+          "sam_iou": 0.6907024408421837,
+          "sam_f1": 0.8170597310998458,
+          "raw_iou": 0.5005419190309213,
+          "raw_f1": 0.6671481985044188,
+          "delta_iou": 0.19016052181126242,
+          "guard_triggered": false
+        },
+        {
+          "file": "damaged_case/008.png",
+          "sam_iou": 0.09235969484100008,
+          "sam_f1": 0.16910124984873892,
+          "raw_iou": 0.6250480685194896,
+          "raw_f1": 0.7692671750798653,
+          "delta_iou": -0.5326883736784895,
+          "guard_triggered": false
+        },
+        {
+          "file": "misplaced/002.png",
+          "sam_iou": 0.054690014483424525,
+          "sam_f1": 0.10370822465823967,
+          "raw_iou": 0.054690014483424525,
+          "raw_f1": 0.10370822465823967,
+          "delta_iou": 0.0,
+          "guard_triggered": false
+        },
+        {
+          "file": "misplaced/006.png",
+          "sam_iou": 0.0,
+          "sam_f1": 0.0,
+          "raw_iou": 0.009779382213792666,
+          "raw_f1": 0.019369344207351133,
+          "delta_iou": -0.009779382213792666,
+          "guard_triggered": false
+        }
+      ]
+    },
+    "wood": {
+      "best_sam_config": {
+        "strategy": "multiblob_sam",
+        "q_thresh": 0.45,
+        "prompt_mode": "multi_point",
+        "max_fg_frac": 0.2
+      },
+      "best_raw_q": 0.65,
+      "heldout_sam_iou": 0.571586842934291,
+      "heldout_sam_f1": 0.7042821792517673,
+      "heldout_raw_iou": 0.49136418495572887,
+      "heldout_raw_f1": 0.6463557218155975,
+      "heldout_delta_iou": 0.0802226579785621,
+      "guard_triggers": 1,
+      "heldout_images": [
+        {
+          "file": "combined/004.png",
+          "sam_iou": 0.29816500547329605,
+          "sam_f1": 0.4593638007744455,
+          "raw_iou": 0.38903612375410496,
+          "raw_f1": 0.5601526369273523,
+          "delta_iou": -0.0908711182808089,
+          "guard_triggered": false
+        },
+        {
+          "file": "combined/010.png",
+          "sam_iou": 0.6410185655312479,
+          "sam_f1": 0.781244745179017,
+          "raw_iou": 0.2677715855660662,
+          "raw_f1": 0.422428753909175,
+          "delta_iou": 0.37324697996518175,
+          "guard_triggered": false
+        },
+        {
+          "file": "hole/005.png",
+          "sam_iou": 0.4068766960090013,
+          "sam_f1": 0.5784113094818055,
+          "raw_iou": 0.4715692450515567,
+          "raw_f1": 0.6409066330209084,
+          "delta_iou": -0.06469254904255539,
+          "guard_triggered": true
+        },
+        {
+          "file": "liquid/001.png",
+          "sam_iou": 0.87118388892503,
+          "sam_f1": 0.9311579627008368,
+          "raw_iou": 0.6576606541298878,
+          "raw_f1": 0.7934804418400053,
+          "delta_iou": 0.21352323479514213,
+          "guard_triggered": false
+        },
+        {
+          "file": "liquid/007.png",
+          "sam_iou": 0.8071853130092992,
+          "sam_f1": 0.8933066323621076,
+          "raw_iou": 0.7656981365362536,
+          "raw_f1": 0.8673035562446857,
+          "delta_iou": 0.04148717647304556,
+          "guard_triggered": false
+        },
+        {
+          "file": "scratch/003.png",
+          "sam_iou": 0.510980073200488,
+          "sam_f1": 0.6763558067554838,
+          "raw_iou": 0.4795603006251317,
+          "raw_f1": 0.6482470507251537,
+          "delta_iou": 0.031419772575356275,
+          "guard_triggered": false
+        },
+        {
+          "file": "scratch/009.png",
+          "sam_iou": 0.729252433534685,
+          "sam_f1": 0.8434308599399266,
+          "raw_iou": 0.4950454567319255,
+          "raw_f1": 0.6622480333327971,
+          "delta_iou": 0.23420697680275954,
+          "guard_triggered": false
+        },
+        {
+          "file": "scratch/015.png",
+          "sam_iou": 0.30803276779128,
+          "sam_f1": 0.47098631682051584,
+          "raw_iou": 0.40457197725090477,
+          "raw_f1": 0.5760786685247022,
+          "delta_iou": -0.09653920945962474,
+          "guard_triggered": false
+        }
+      ]
+    },
+    "zipper": {
+      "best_sam_config": {
+        "strategy": "multiblob_sam",
+        "q_thresh": 0.45,
+        "prompt_mode": "box_only",
+        "max_fg_frac": 0.2
+      },
+      "best_raw_q": 0.45,
+      "heldout_sam_iou": 0.35341762005940364,
+      "heldout_sam_f1": 0.4885711682329824,
+      "heldout_raw_iou": 0.3821932258570378,
+      "heldout_raw_f1": 0.5313243357679085,
+      "heldout_delta_iou": -0.028775605797634163,
+      "guard_triggers": 0,
+      "heldout_images": [
+        {
+          "file": "combined/003.png",
+          "sam_iou": 0.5546386435432918,
+          "sam_f1": 0.7135274114622211,
+          "raw_iou": 0.45947952989797236,
+          "raw_f1": 0.6296484746587616,
+          "delta_iou": 0.09515911364531948,
+          "guard_triggered": false
+        },
+        {
+          "file": "combined/014.png",
+          "sam_iou": 0.15585941084702212,
+          "sam_f1": 0.26968575829271,
+          "raw_iou": 0.28741733230267114,
+          "raw_f1": 0.446502194884385,
+          "delta_iou": -0.131557921455649,
+          "guard_triggered": false
+        },
+        {
+          "file": "fabric_border/009.png",
+          "sam_iou": 0.3277152824050484,
+          "sam_f1": 0.493652949164551,
+          "raw_iou": 0.5419489203113012,
+          "raw_f1": 0.7029401728844404,
+          "delta_iou": -0.21423363790625277,
+          "guard_triggered": false
+        },
+        {
+          "file": "fabric_interior/003.png",
+          "sam_iou": 0.5824644549763033,
+          "sam_f1": 0.7361485474693021,
+          "raw_iou": 0.5551640759930916,
+          "raw_f1": 0.7139620629914264,
+          "delta_iou": 0.027300378983211693,
+          "guard_triggered": false
+        },
+        {
+          "file": "fabric_interior/014.png",
+          "sam_iou": 0.5552138167622878,
+          "sam_f1": 0.7140031946451662,
+          "raw_iou": 0.513101150026137,
+          "raw_f1": 0.6782113013624684,
+          "delta_iou": 0.04211266673615077,
+          "guard_triggered": false
+        },
+        {
+          "file": "rough/009.png",
+          "sam_iou": 0.2989544374982938,
+          "sam_f1": 0.4603001134882939,
+          "raw_iou": 0.3868303286024805,
+          "raw_f1": 0.557862516595368,
+          "delta_iou": -0.0878758911041867,
+          "guard_triggered": false
+        },
+        {
+          "file": "split_teeth/003.png",
+          "sam_iou": 0.0,
+          "sam_f1": 0.0,
+          "raw_iou": 0.06751312416066414,
+          "raw_f1": 0.12648673376029276,
+          "delta_iou": -0.06751312416066414,
+          "guard_triggered": false
+        },
+        {
+          "file": "split_teeth/014.png",
+          "sam_iou": 0.3524949144429819,
+          "sam_f1": 0.5212513713416145,
+          "raw_iou": 0.24609134556198448,
+          "raw_f1": 0.39498122900612526,
+          "delta_iou": 0.10640356888099745,
+          "guard_triggered": false
+        }
+      ]
+    }
+  },
+  "summary": {
+    "n_categories": 15,
+    "mean_sam_iou": 0.47863101120270063,
+    "mean_raw_iou": 0.39256420500271777,
+    "mean_delta_iou": 0.08606680619998286,
+    "mean_sam_f1": 0.5826122089799873,
+    "mean_raw_f1": 0.5234630217207332,
+    "total_seconds": 1037.3321289679734
+  }
+}

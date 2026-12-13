@@ -1,0 +1,1863 @@
+{
+  "categories": {
+    "bottle": {
+      "n_images": 63,
+      "n_defect_types": 3,
+      "defect_types": [
+        "broken_large",
+        "broken_small",
+        "contamination"
+      ],
+      "anomaly_guided": {
+        "clustering": {
+          "kmeans": {
+            "ari": 0.3350830354314675,
+            "nmi": 0.4110631958514739,
+            "purity": 0.6507936507936508,
+            "n_clusters_found": 3,
+            "noise_fraction": 0.0,
+            "runtime_ms": 129.82850102707744
+          },
+          "hdbscan": {
+            "ari": 0.0,
+            "nmi": 0.0,
+            "purity": 0.3492063492063492,
+            "n_clusters_found": 0,
+            "noise_fraction": 1.0,
+            "runtime_ms": 32.06521202810109
+          },
+          "gmm_em": {
+            "ari": 0.3821169095809884,
+            "nmi": 0.4273858803899331,
+            "purity": 0.6507936507936508,
+            "n_clusters_found": 3,
+            "noise_fraction": 0.0,
+            "runtime_ms": 26.24963701236993
+          },
+          "hierarchical": {
+            "ari": 0.018045059679355886,
+            "nmi": 0.13324667473955318,
+            "purity": 0.42857142857142855,
+            "n_clusters_found": 3,
+            "noise_fraction": 0.0,
+            "runtime_ms": 154.04966298956424
+          }
+        },
+        "classification": {
+          "cosine_1shot": {
+            "accuracy": 0.4388888888888889,
+            "macro_f1": 0.40907495208966727,
+            "cross_entropy": 1.2896734674771626,
+            "ms_per_image": 0.002023683110665944
+          },
+          "cosine_4shot": {
+            "accuracy": 0.6405228758169934,
+            "macro_f1": 0.6405856405856406,
+            "cross_entropy": 0.7762629588445028,
+            "ms_per_image": 0.0021611119687459826
+          },
+          "logreg_cv": {
+            "n_folds": 5,
+            "accuracy": 0.9047619047619048,
+            "macro_f1": 0.9025794460310984,
+            "cross_entropy": 0.5120269855899954,
+            "ms_per_image": 3.6343732527235435
+          }
+        }
+      },
+      "mask_pooled": {
+        "clustering": {
+          "kmeans": {
+            "ari": 0.3233981087788489,
+            "nmi": 0.4949914664344572,
+            "purity": 0.6349206349206349,
+            "n_clusters_found": 3,
+            "noise_fraction": 0.0,
+            "runtime_ms": 90.04986309446394
+          },
+          "hdbscan": {
+            "ari": 0.2915135863393599,
+            "nmi": 0.4385311167332166,
+            "purity": 0.6190476190476191,
+            "n_clusters_found": 2,
+            "noise_fraction": 0.19047619047619047,
+            "runtime_ms": 16.846471931785345
+          },
+          "gmm_em": {
+            "ari": 0.28754399577789647,
+            "nmi": 0.4160517257861048,
+            "purity": 0.6031746031746031,
+            "n_clusters_found": 3,
+            "noise_fraction": 0.0,
+            "runtime_ms": 80.20612294785678
+          },
+          "hierarchical": {
+            "ari": 0.018045059679355886,
+            "nmi": 0.13324667473955318,
+            "purity": 0.42857142857142855,
+            "n_clusters_found": 3,
+            "noise_fraction": 0.0,
+            "runtime_ms": 1.043396070599556
+          }
+        },
+        "classification": {
+          "cosine_1shot": {
+            "accuracy": 0.5888888888888889,
+            "macro_f1": 0.5786637143439387,
+            "cross_entropy": 1.182178219159444,
+            "ms_per_image": 0.0022808827149371305
+          },
+          "cosine_4shot": {
+            "accuracy": 0.7320261437908497,
+            "macro_f1": 0.7342824896052088,
+            "cross_entropy": 0.6905144055684408,
+            "ms_per_image": 0.0025181174339130035
+          },
+          "logreg_cv": {
+            "n_folds": 5,
+            "accuracy": 0.9206349206349206,
+            "macro_f1": 0.9205899035734544,
+            "cross_entropy": 0.3946019489937173,
+            "ms_per_image": 0.6347732703452782
+          }
+        }
+      }
+    },
+    "cable": {
+      "n_images": 92,
+      "n_defect_types": 8,
+      "defect_types": [
+        "bent_wire",
+        "cable_swap",
+        "combined",
+        "cut_inner_insulation",
+        "cut_outer_insulation",
+        "missing_cable",
+        "missing_wire",
+        "poke_insulation"
+      ],
+      "anomaly_guided": {
+        "clustering": {
+          "kmeans": {
+            "ari": 0.7164768011163373,
+            "nmi": 0.7994837573636093,
+            "purity": 0.8478260869565217,
+            "n_clusters_found": 8,
+            "noise_fraction": 0.0,
+            "runtime_ms": 80.1278359722346
+          },
+          "hdbscan": {
+            "ari": 0.5257562574749542,
+            "nmi": 0.6837284510340971,
+            "purity": 0.75,
+            "n_clusters_found": 8,
+            "noise_fraction": 0.18478260869565216,
+            "runtime_ms": 18.04683404043317
+          },
+          "gmm_em": {
+            "ari": 0.7024288228972797,
+            "nmi": 0.7882023606286449,
+            "purity": 0.8478260869565217,
+            "n_clusters_found": 8,
+            "noise_fraction": 0.0,
+            "runtime_ms": 71.34678901638836
+          },
+          "hierarchical": {
+            "ari": 0.5998363934262498,
+            "nmi": 0.7562748836340183,
+            "purity": 0.75,
+            "n_clusters_found": 8,
+            "noise_fraction": 0.0,
+            "runtime_ms": 1.4612709637731314
+          }
+        },
+        "classification": {
+          "cosine_1shot": {
+            "accuracy": 0.6746031746031745,
+            "macro_f1": 0.639602144119688,
+            "cross_entropy": 1.009168267250061,
+            "ms_per_image": 0.0025737182503300054
+          },
+          "cosine_4shot": {
+            "accuracy": 0.8166666666666668,
+            "macro_f1": 0.7587835965061197,
+            "cross_entropy": 0.7777302861213684,
+            "ms_per_image": 0.0033834994408405493
+          },
+          "logreg_cv": {
+            "n_folds": 5,
+            "accuracy": 0.8478260869565217,
+            "macro_f1": 0.7879153413636173,
+            "cross_entropy": 0.6856813838799889,
+            "ms_per_image": 3.56084208697607
+          }
+        }
+      },
+      "mask_pooled": {
+        "clustering": {
+          "kmeans": {
+            "ari": 0.7789597159756172,
+            "nmi": 0.8500101673137613,
+            "purity": 0.8804347826086957,
+            "n_clusters_found": 8,
+            "noise_fraction": 0.0,
+            "runtime_ms": 133.03472299594432
+          },
+          "hdbscan": {
+            "ari": 0.4523941987718868,
+            "nmi": 0.6814422756712015,
+            "purity": 0.717391304347826,
+            "n_clusters_found": 8,
+            "noise_fraction": 0.2826086956521739,
+            "runtime_ms": 9.51064599212259
+          },
+          "gmm_em": {
+            "ari": 0.7388099925071596,
+            "nmi": 0.8362097620255692,
+            "purity": 0.8695652173913043,
+            "n_clusters_found": 8,
+            "noise_fraction": 0.0,
+            "runtime_ms": 29.434980009682477
+          },
+          "hierarchical": {
+            "ari": 0.5920977054523723,
+            "nmi": 0.7684579764825206,
+            "purity": 0.7391304347826086,
+            "n_clusters_found": 8,
+            "noise_fraction": 0.0,
+            "runtime_ms": 1.5394759830087423
+          }
+        },
+        "classification": {
+          "cosine_1shot": {
+            "accuracy": 0.7341269841269842,
+            "macro_f1": 0.7068757566371225,
+            "cross_entropy": 0.8550942341486613,
+            "ms_per_image": 0.002571285539676273
+          },
+          "cosine_4shot": {
+            "accuracy": 0.8833333333333333,
+            "macro_f1": 0.8455608153170072,
+            "cross_entropy": 0.6614441474278768,
+            "ms_per_image": 0.0033699331753369835
+          },
+          "logreg_cv": {
+            "n_folds": 5,
+            "accuracy": 0.8913043478260869,
+            "macro_f1": 0.8474932634415393,
+            "cross_entropy": 0.5887393057334397,
+            "ms_per_image": 1.0226784025966797
+          }
+        }
+      }
+    },
+    "capsule": {
+      "n_images": 109,
+      "n_defect_types": 5,
+      "defect_types": [
+        "crack",
+        "faulty_imprint",
+        "poke",
+        "scratch",
+        "squeeze"
+      ],
+      "anomaly_guided": {
+        "clustering": {
+          "kmeans": {
+            "ari": 0.43460891285326475,
+            "nmi": 0.5732718727491376,
+            "purity": 0.6788990825688074,
+            "n_clusters_found": 5,
+            "noise_fraction": 0.0,
+            "runtime_ms": 141.71852904837579
+          },
+          "hdbscan": {
+            "ari": 0.0552045487580468,
+            "nmi": 0.24508636864260605,
+            "purity": 0.41284403669724773,
+            "n_clusters_found": 4,
+            "noise_fraction": 0.7247706422018348,
+            "runtime_ms": 20.723102963529527
+          },
+          "gmm_em": {
+            "ari": 0.45839902602494204,
+            "nmi": 0.5530223141372581,
+            "purity": 0.6788990825688074,
+            "n_clusters_found": 5,
+            "noise_fraction": 0.0,
+            "runtime_ms": 106.2356869224459
+          },
+          "hierarchical": {
+            "ari": 0.12330922144163783,
+            "nmi": 0.3797404646066103,
+            "purity": 0.4036697247706422,
+            "n_clusters_found": 5,
+            "noise_fraction": 0.0,
+            "runtime_ms": 2.363623003475368
+          }
+        },
+        "classification": {
+          "cosine_1shot": {
+            "accuracy": 0.5352564102564102,
+            "macro_f1": 0.5414485433669486,
+            "cross_entropy": 1.1262363195419312,
+            "ms_per_image": 0.0015268716453694
+          },
+          "cosine_4shot": {
+            "accuracy": 0.7078651685393259,
+            "macro_f1": 0.7116315883093626,
+            "cross_entropy": 0.9017425576845804,
+            "ms_per_image": 0.0016905501666252085
+          },
+          "logreg_cv": {
+            "n_folds": 5,
+            "accuracy": 0.7798165137614679,
+            "macro_f1": 0.7833979270495847,
+            "cross_entropy": 0.6946677912440002,
+            "ms_per_image": 0.6319251650551317
+          }
+        }
+      },
+      "mask_pooled": {
+        "clustering": {
+          "kmeans": {
+            "ari": 0.5858247640023612,
+            "nmi": 0.6704993357339263,
+            "purity": 0.7431192660550459,
+            "n_clusters_found": 5,
+            "noise_fraction": 0.0,
+            "runtime_ms": 125.87259197607636
+          },
+          "hdbscan": {
+            "ari": 0.20615048012641304,
+            "nmi": 0.37350132751422077,
+            "purity": 0.47706422018348627,
+            "n_clusters_found": 2,
+            "noise_fraction": 0.24770642201834864,
+            "runtime_ms": 17.005931003950536
+          },
+          "gmm_em": {
+            "ari": 0.49928899738775134,
+            "nmi": 0.6066940307475284,
+            "purity": 0.6972477064220184,
+            "n_clusters_found": 5,
+            "noise_fraction": 0.0,
+            "runtime_ms": 117.48393101152033
+          },
+          "hierarchical": {
+            "ari": 0.3793905417097986,
+            "nmi": 0.52100302607655,
+            "purity": 0.5871559633027523,
+            "n_clusters_found": 5,
+            "noise_fraction": 0.0,
+            "runtime_ms": 1.885386067442596
+          }
+        },
+        "classification": {
+          "cosine_1shot": {
+            "accuracy": 0.6282051282051282,
+            "macro_f1": 0.6207222316536042,
+            "cross_entropy": 0.9516378045082092,
+            "ms_per_image": 0.0015066698557721116
+          },
+          "cosine_4shot": {
+            "accuracy": 0.8089887640449437,
+            "macro_f1": 0.807892250449099,
+            "cross_entropy": 0.718148390452067,
+            "ms_per_image": 0.0016662695057941285
+          },
+          "logreg_cv": {
+            "n_folds": 5,
+            "accuracy": 0.8623853211009175,
+            "macro_f1": 0.8649632210607819,
+            "cross_entropy": 0.5250065748743891,
+            "ms_per_image": 0.6304187529267521
+          }
+        }
+      }
+    },
+    "carpet": {
+      "n_images": 89,
+      "n_defect_types": 5,
+      "defect_types": [
+        "color",
+        "cut",
+        "hole",
+        "metal_contamination",
+        "thread"
+      ],
+      "anomaly_guided": {
+        "clustering": {
+          "kmeans": {
+            "ari": 0.5759871945168045,
+            "nmi": 0.7162900503980032,
+            "purity": 0.7415730337078652,
+            "n_clusters_found": 5,
+            "noise_fraction": 0.0,
+            "runtime_ms": 121.81141600012779
+          },
+          "hdbscan": {
+            "ari": 0.3661021041337701,
+            "nmi": 0.579939510546243,
+            "purity": 0.5955056179775281,
+            "n_clusters_found": 3,
+            "noise_fraction": 0.4606741573033708,
+            "runtime_ms": 24.890366941690445
+          },
+          "gmm_em": {
+            "ari": 0.6952675205890787,
+            "nmi": 0.8229896281725121,
+            "purity": 0.7865168539325843,
+            "n_clusters_found": 5,
+            "noise_fraction": 0.0,
+            "runtime_ms": 52.038228954188526
+          },
+          "hierarchical": {
+            "ari": 0.39534454175810074,
+            "nmi": 0.64997262577499,
+            "purity": 0.6629213483146067,
+            "n_clusters_found": 5,
+            "noise_fraction": 0.0,
+            "runtime_ms": 4.4724870240315795
+          }
+        },
+        "classification": {
+          "cosine_1shot": {
+            "accuracy": 0.6706349206349206,
+            "macro_f1": 0.6631996375493352,
+            "cross_entropy": 0.8855864008267721,
+            "ms_per_image": 0.002112214191121951
+          },
+          "cosine_4shot": {
+            "accuracy": 0.8647342995169082,
+            "macro_f1": 0.8591325853728522,
+            "cross_entropy": 0.6512876749038696,
+            "ms_per_image": 0.0025316092055200955
+          },
+          "logreg_cv": {
+            "n_folds": 5,
+            "accuracy": 0.9101123595505618,
+            "macro_f1": 0.906140350877193,
+            "cross_entropy": 0.4367769897820209,
+            "ms_per_image": 0.6299271572674259
+          }
+        }
+      },
+      "mask_pooled": {
+        "clustering": {
+          "kmeans": {
+            "ari": 0.6537264654238114,
+            "nmi": 0.7471436673737779,
+            "purity": 0.8202247191011236,
+            "n_clusters_found": 5,
+            "noise_fraction": 0.0,
+            "runtime_ms": 121.87490507494658
+          },
+          "hdbscan": {
+            "ari": 0.379929738037732,
+            "nmi": 0.5590229759049288,
+            "purity": 0.5842696629213483,
+            "n_clusters_found": 3,
+            "noise_fraction": 0.34831460674157305,
+            "runtime_ms": 24.22278595622629
+          },
+          "gmm_em": {
+            "ari": 0.4263273044850969,
+            "nmi": 0.592752761250882,
+            "purity": 0.6292134831460674,
+            "n_clusters_found": 5,
+            "noise_fraction": 0.0,
+            "runtime_ms": 80.05896699614823
+          },
+          "hierarchical": {
+            "ari": 0.33916305219982157,
+            "nmi": 0.6157207577625814,
+            "purity": 0.5842696629213483,
+            "n_clusters_found": 5,
+            "noise_fraction": 0.0,
+            "runtime_ms": 4.595217062160373
+          }
+        },
+        "classification": {
+          "cosine_1shot": {
+            "accuracy": 0.6468253968253969,
+            "macro_f1": 0.657534169989145,
+            "cross_entropy": 0.8692962328592936,
+            "ms_per_image": 0.0019675797028910545
+          },
+          "cosine_4shot": {
+            "accuracy": 0.8550724637681159,
+            "macro_f1": 0.8504671656845569,
+            "cross_entropy": 0.6729552944501241,
+            "ms_per_image": 0.002077478096608954
+          },
+          "logreg_cv": {
+            "n_folds": 5,
+            "accuracy": 0.9213483146067416,
+            "macro_f1": 0.9178543569035928,
+            "cross_entropy": 0.44769376227975866,
+            "ms_per_image": 0.6498367528253225
+          }
+        }
+      }
+    },
+    "grid": {
+      "n_images": 57,
+      "n_defect_types": 5,
+      "defect_types": [
+        "bent",
+        "broken",
+        "glue",
+        "metal_contamination",
+        "thread"
+      ],
+      "anomaly_guided": {
+        "clustering": {
+          "kmeans": {
+            "ari": 0.43349873795318955,
+            "nmi": 0.6434162826621256,
+            "purity": 0.6842105263157895,
+            "n_clusters_found": 5,
+            "noise_fraction": 0.0,
+            "runtime_ms": 58.80902602802962
+          },
+          "hdbscan": {
+            "ari": 0.1409561360275998,
+            "nmi": 0.3704332343673797,
+            "purity": 0.40350877192982454,
+            "n_clusters_found": 2,
+            "noise_fraction": 0.15789473684210525,
+            "runtime_ms": 18.23593897279352
+          },
+          "gmm_em": {
+            "ari": 0.5315587964804946,
+            "nmi": 0.6958919016570199,
+            "purity": 0.7017543859649122,
+            "n_clusters_found": 5,
+            "noise_fraction": 0.0,
+            "runtime_ms": 70.71202795486897
+          },
+          "hierarchical": {
+            "ari": 0.15505709590158018,
+            "nmi": 0.42857051408790636,
+            "purity": 0.42105263157894735,
+            "n_clusters_found": 5,
+            "noise_fraction": 0.0,
+            "runtime_ms": 0.9921499295160174
+          }
+        },
+        "classification": {
+          "cosine_1shot": {
+            "accuracy": 0.673076923076923,
+            "macro_f1": 0.6274765855059973,
+            "cross_entropy": 1.0108832716941833,
+            "ms_per_image": 0.003428544658116805
+          },
+          "cosine_4shot": {
+            "accuracy": 0.8198198198198199,
+            "macro_f1": 0.8197423044791465,
+            "cross_entropy": 0.8108707269032797,
+            "ms_per_image": 0.003678603559262581
+          },
+          "logreg_cv": {
+            "n_folds": 5,
+            "accuracy": 0.9122807017543859,
+            "macro_f1": 0.9118757763975156,
+            "cross_entropy": 0.6479620149109468,
+            "ms_per_image": 0.841127561503335
+          }
+        }
+      },
+      "mask_pooled": {
+        "clustering": {
+          "kmeans": {
+            "ari": 0.5591491882590236,
+            "nmi": 0.7216059287396575,
+            "purity": 0.7368421052631579,
+            "n_clusters_found": 5,
+            "noise_fraction": 0.0,
+            "runtime_ms": 254.56790800672024
+          },
+          "hdbscan": {
+            "ari": 0.3983850266046929,
+            "nmi": 0.6080057339495759,
+            "purity": 0.5614035087719298,
+            "n_clusters_found": 4,
+            "noise_fraction": 0.3508771929824561,
+            "runtime_ms": 5.213957978412509
+          },
+          "gmm_em": {
+            "ari": 0.47931344679932353,
+            "nmi": 0.6330131214827984,
+            "purity": 0.7543859649122807,
+            "n_clusters_found": 5,
+            "noise_fraction": 0.0,
+            "runtime_ms": 24.70503991935402
+          },
+          "hierarchical": {
+            "ari": 0.1349289651809549,
+            "nmi": 0.40549804504737236,
+            "purity": 0.43859649122807015,
+            "n_clusters_found": 5,
+            "noise_fraction": 0.0,
+            "runtime_ms": 0.8752610301598907
+          }
+        },
+        "classification": {
+          "cosine_1shot": {
+            "accuracy": 0.6666666666666666,
+            "macro_f1": 0.6321993467913771,
+            "cross_entropy": 0.9745176037152609,
+            "ms_per_image": 0.002993622239535818
+          },
+          "cosine_4shot": {
+            "accuracy": 0.8378378378378377,
+            "macro_f1": 0.8374215327156503,
+            "cross_entropy": 0.8364478349685669,
+            "ms_per_image": 0.0043138473605116206
+          },
+          "logreg_cv": {
+            "n_folds": 5,
+            "accuracy": 0.8947368421052632,
+            "macro_f1": 0.8947329192546585,
+            "cross_entropy": 0.64950038829426,
+            "ms_per_image": 1.8077242809037368
+          }
+        }
+      }
+    },
+    "hazelnut": {
+      "n_images": 70,
+      "n_defect_types": 4,
+      "defect_types": [
+        "crack",
+        "cut",
+        "hole",
+        "print"
+      ],
+      "anomaly_guided": {
+        "clustering": {
+          "kmeans": {
+            "ari": 0.8159861529850571,
+            "nmi": 0.8306594203445062,
+            "purity": 0.9285714285714286,
+            "n_clusters_found": 4,
+            "noise_fraction": 0.0,
+            "runtime_ms": 257.5774820288643
+          },
+          "hdbscan": {
+            "ari": 0.2855887094419919,
+            "nmi": 0.5176303845678798,
+            "purity": 0.5142857142857142,
+            "n_clusters_found": 2,
+            "noise_fraction": 0.07142857142857142,
+            "runtime_ms": 13.291135081090033
+          },
+          "gmm_em": {
+            "ari": 0.575620443604683,
+            "nmi": 0.7555520967539888,
+            "purity": 0.7285714285714285,
+            "n_clusters_found": 4,
+            "noise_fraction": 0.0,
+            "runtime_ms": 67.26363091729581
+          },
+          "hierarchical": {
+            "ari": 0.3770066195090124,
+            "nmi": 0.616416750705869,
+            "purity": 0.6285714285714286,
+            "n_clusters_found": 4,
+            "noise_fraction": 0.0,
+            "runtime_ms": 1.15784106310457
+          }
+        },
+        "classification": {
+          "cosine_1shot": {
+            "accuracy": 0.8434343434343434,
+            "macro_f1": 0.839771436327684,
+            "cross_entropy": 0.46774288018544513,
+            "ms_per_image": 0.0022048938483225575
+          },
+          "cosine_4shot": {
+            "accuracy": 0.8888888888888888,
+            "macro_f1": 0.8908568399836475,
+            "cross_entropy": 0.3819987674554189,
+            "ms_per_image": 0.0025846673474635607
+          },
+          "logreg_cv": {
+            "n_folds": 5,
+            "accuracy": 0.9714285714285714,
+            "macro_f1": 0.9717785967785968,
+            "cross_entropy": 0.28949888020244036,
+            "ms_per_image": 0.700825999956578
+          }
+        }
+      },
+      "mask_pooled": {
+        "clustering": {
+          "kmeans": {
+            "ari": 0.8500627913211576,
+            "nmi": 0.8555876622106499,
+            "purity": 0.9428571428571428,
+            "n_clusters_found": 4,
+            "noise_fraction": 0.0,
+            "runtime_ms": 121.3719230145216
+          },
+          "hdbscan": {
+            "ari": 0.2853160289759349,
+            "nmi": 0.5466426246397253,
+            "purity": 0.5,
+            "n_clusters_found": 2,
+            "noise_fraction": 0.02857142857142857,
+            "runtime_ms": 8.475504931993783
+          },
+          "gmm_em": {
+            "ari": 0.5230918123539319,
+            "nmi": 0.6578525124822244,
+            "purity": 0.7142857142857143,
+            "n_clusters_found": 4,
+            "noise_fraction": 0.0,
+            "runtime_ms": 85.3406919632107
+          },
+          "hierarchical": {
+            "ari": 0.6267805863457235,
+            "nmi": 0.7840712648949177,
+            "purity": 0.7285714285714285,
+            "n_clusters_found": 4,
+            "noise_fraction": 0.0,
+            "runtime_ms": 1.2060210574418306
+          }
+        },
+        "classification": {
+          "cosine_1shot": {
+            "accuracy": 0.8232323232323232,
+            "macro_f1": 0.8261730345412666,
+            "cross_entropy": 0.5204413930575053,
+            "ms_per_image": 0.0021818641930668042
+          },
+          "cosine_4shot": {
+            "accuracy": 0.9012345679012346,
+            "macro_f1": 0.9024882939538111,
+            "cross_entropy": 0.44231775403022766,
+            "ms_per_image": 0.0024852766885341683
+          },
+          "logreg_cv": {
+            "n_folds": 5,
+            "accuracy": 0.9571428571428572,
+            "macro_f1": 0.9582650832650832,
+            "cross_entropy": 0.3168938569435409,
+            "ms_per_image": 0.6711862698596504
+          }
+        }
+      }
+    },
+    "leather": {
+      "n_images": 92,
+      "n_defect_types": 5,
+      "defect_types": [
+        "color",
+        "cut",
+        "fold",
+        "glue",
+        "poke"
+      ],
+      "anomaly_guided": {
+        "clustering": {
+          "kmeans": {
+            "ari": 0.5967621103869231,
+            "nmi": 0.7059100683633708,
+            "purity": 0.7934782608695652,
+            "n_clusters_found": 5,
+            "noise_fraction": 0.0,
+            "runtime_ms": 113.95748797804117
+          },
+          "hdbscan": {
+            "ari": 0.2037858961490611,
+            "nmi": 0.37217862100804383,
+            "purity": 0.4891304347826087,
+            "n_clusters_found": 3,
+            "noise_fraction": 0.44565217391304346,
+            "runtime_ms": 5.602836958132684
+          },
+          "gmm_em": {
+            "ari": 0.4522849338328935,
+            "nmi": 0.6376894985142088,
+            "purity": 0.7391304347826086,
+            "n_clusters_found": 5,
+            "noise_fraction": 0.0,
+            "runtime_ms": 48.13637107145041
+          },
+          "hierarchical": {
+            "ari": 0.19067388579007613,
+            "nmi": 0.4686881474207762,
+            "purity": 0.43478260869565216,
+            "n_clusters_found": 5,
+            "noise_fraction": 0.0,
+            "runtime_ms": 4.666490945965052
+          }
+        },
+        "classification": {
+          "cosine_1shot": {
+            "accuracy": 0.5977011494252874,
+            "macro_f1": 0.608969402259937,
+            "cross_entropy": 1.006479561328888,
+            "ms_per_image": 0.002137383078563944
+          },
+          "cosine_4shot": {
+            "accuracy": 0.8611111111111112,
+            "macro_f1": 0.8608206406081581,
+            "cross_entropy": 0.8084906339645386,
+            "ms_per_image": 0.0024942128220573068
+          },
+          "logreg_cv": {
+            "n_folds": 5,
+            "accuracy": 0.9347826086956522,
+            "macro_f1": 0.9352907452907454,
+            "cross_entropy": 0.47088145210741983,
+            "ms_per_image": 0.7044485765104385
+          }
+        }
+      },
+      "mask_pooled": {
+        "clustering": {
+          "kmeans": {
+            "ari": 0.59214894413183,
+            "nmi": 0.7269207637520794,
+            "purity": 0.7717391304347826,
+            "n_clusters_found": 5,
+            "noise_fraction": 0.0,
+            "runtime_ms": 133.25234095100313
+          },
+          "hdbscan": {
+            "ari": 0.09338372546509516,
+            "nmi": 0.20146871564234034,
+            "purity": 0.3695652173913043,
+            "n_clusters_found": 2,
+            "noise_fraction": 0.4782608695652174,
+            "runtime_ms": 2.7125070337206125
+          },
+          "gmm_em": {
+            "ari": 0.4561658009665569,
+            "nmi": 0.6240823860352065,
+            "purity": 0.6630434782608695,
+            "n_clusters_found": 5,
+            "noise_fraction": 0.0,
+            "runtime_ms": 59.324712958186865
+          },
+          "hierarchical": {
+            "ari": 0.2617484649025931,
+            "nmi": 0.550821507721031,
+            "purity": 0.5217391304347826,
+            "n_clusters_found": 5,
+            "noise_fraction": 0.0,
+            "runtime_ms": 4.557968000881374
+          }
+        },
+        "classification": {
+          "cosine_1shot": {
+            "accuracy": 0.6513409961685824,
+            "macro_f1": 0.6651068913377016,
+            "cross_entropy": 0.9776951273282369,
+            "ms_per_image": 0.0021353830544142433
+          },
+          "cosine_4shot": {
+            "accuracy": 0.8611111111111112,
+            "macro_f1": 0.8606300948324049,
+            "cross_entropy": 0.8060036897659302,
+            "ms_per_image": 0.0023402735004546464
+          },
+          "logreg_cv": {
+            "n_folds": 5,
+            "accuracy": 0.9565217391304348,
+            "macro_f1": 0.9572514619883041,
+            "cross_entropy": 0.4717542642792726,
+            "ms_per_image": 0.6802060436356164
+          }
+        }
+      }
+    },
+    "metal_nut": {
+      "n_images": 93,
+      "n_defect_types": 4,
+      "defect_types": [
+        "bent",
+        "color",
+        "flip",
+        "scratch"
+      ],
+      "anomaly_guided": {
+        "clustering": {
+          "kmeans": {
+            "ari": 0.8070230525450848,
+            "nmi": 0.8306545868133486,
+            "purity": 0.9139784946236559,
+            "n_clusters_found": 4,
+            "noise_fraction": 0.0,
+            "runtime_ms": 129.54660202376544
+          },
+          "hdbscan": {
+            "ari": 0.4374924724217826,
+            "nmi": 0.6113512510971251,
+            "purity": 0.7204301075268817,
+            "n_clusters_found": 3,
+            "noise_fraction": 0.4731182795698925,
+            "runtime_ms": 20.774820004589856
+          },
+          "gmm_em": {
+            "ari": 0.624120392185265,
+            "nmi": 0.6957052852463291,
+            "purity": 0.7634408602150538,
+            "n_clusters_found": 4,
+            "noise_fraction": 0.0,
+            "runtime_ms": 81.99908502865583
+          },
+          "hierarchical": {
+            "ari": 0.4089811395799473,
+            "nmi": 0.5456225845903444,
+            "purity": 0.5483870967741935,
+            "n_clusters_found": 4,
+            "noise_fraction": 0.0,
+            "runtime_ms": 4.700434976257384
+          }
+        },
+        "classification": {
+          "cosine_1shot": {
+            "accuracy": 0.7265917602996255,
+            "macro_f1": 0.7059193468925455,
+            "cross_entropy": 0.7151152491569519,
+            "ms_per_image": 0.0017636406762099892
+          },
+          "cosine_4shot": {
+            "accuracy": 0.7662337662337663,
+            "macro_f1": 0.7468001790896835,
+            "cross_entropy": 0.5834344426790873,
+            "ms_per_image": 0.0018320914188569243
+          },
+          "logreg_cv": {
+            "n_folds": 5,
+            "accuracy": 0.978494623655914,
+            "macro_f1": 0.9778741283747541,
+            "cross_entropy": 0.27418320453169476,
+            "ms_per_image": 0.5732354299936403
+          }
+        }
+      },
+      "mask_pooled": {
+        "clustering": {
+          "kmeans": {
+            "ari": 0.6938318118759215,
+            "nmi": 0.7361660666754909,
+            "purity": 0.8494623655913979,
+            "n_clusters_found": 4,
+            "noise_fraction": 0.0,
+            "runtime_ms": 129.50205896049738
+          },
+          "hdbscan": {
+            "ari": 0.520374367687001,
+            "nmi": 0.6597840215608478,
+            "purity": 0.7526881720430108,
+            "n_clusters_found": 3,
+            "noise_fraction": 0.41935483870967744,
+            "runtime_ms": 8.192273089662194
+          },
+          "gmm_em": {
+            "ari": 0.6813272437599576,
+            "nmi": 0.7542719759376683,
+            "purity": 0.8279569892473119,
+            "n_clusters_found": 4,
+            "noise_fraction": 0.0,
+            "runtime_ms": 74.41567396745086
+          },
+          "hierarchical": {
+            "ari": 0.3592962231836409,
+            "nmi": 0.5321626358410255,
+            "purity": 0.5913978494623656,
+            "n_clusters_found": 4,
+            "noise_fraction": 0.0,
+            "runtime_ms": 4.754035035148263
+          }
+        },
+        "classification": {
+          "cosine_1shot": {
+            "accuracy": 0.7340823970037453,
+            "macro_f1": 0.6965556421227644,
+            "cross_entropy": 0.7317013541857401,
+            "ms_per_image": 0.0018169288087482756
+          },
+          "cosine_4shot": {
+            "accuracy": 0.8138528138528138,
+            "macro_f1": 0.8037835457164415,
+            "cross_entropy": 0.5830627679824829,
+            "ms_per_image": 0.00189841136304073
+          },
+          "logreg_cv": {
+            "n_folds": 5,
+            "accuracy": 0.967741935483871,
+            "macro_f1": 0.9676785714285715,
+            "cross_entropy": 0.2956614521308019,
+            "ms_per_image": 0.4878333326609385
+          }
+        }
+      }
+    },
+    "pill": {
+      "n_images": 141,
+      "n_defect_types": 7,
+      "defect_types": [
+        "color",
+        "combined",
+        "contamination",
+        "crack",
+        "faulty_imprint",
+        "pill_type",
+        "scratch"
+      ],
+      "anomaly_guided": {
+        "clustering": {
+          "kmeans": {
+            "ari": 0.4966446874034649,
+            "nmi": 0.6401645020213452,
+            "purity": 0.7446808510638298,
+            "n_clusters_found": 7,
+            "noise_fraction": 0.0,
+            "runtime_ms": 134.50358889531344
+          },
+          "hdbscan": {
+            "ari": 0.053971163462804714,
+            "nmi": 0.17124817194144165,
+            "purity": 0.28368794326241137,
+            "n_clusters_found": 2,
+            "noise_fraction": 0.2127659574468085,
+            "runtime_ms": 9.804044966585934
+          },
+          "gmm_em": {
+            "ari": 0.45905554676923693,
+            "nmi": 0.6315032747991177,
+            "purity": 0.7163120567375887,
+            "n_clusters_found": 7,
+            "noise_fraction": 0.0,
+            "runtime_ms": 55.73123402427882
+          },
+          "hierarchical": {
+            "ari": 0.18735672854100346,
+            "nmi": 0.46361798355991685,
+            "purity": 0.475177304964539,
+            "n_clusters_found": 7,
+            "noise_fraction": 0.0,
+            "runtime_ms": 2.8654130874201655
+          }
+        },
+        "classification": {
+          "cosine_1shot": {
+            "accuracy": 0.48507462686567165,
+            "macro_f1": 0.47527393601070583,
+            "cross_entropy": 1.37632417678833,
+            "ms_per_image": 0.0018463035656222655
+          },
+          "cosine_4shot": {
+            "accuracy": 0.6666666666666666,
+            "macro_f1": 0.6597966335776398,
+            "cross_entropy": 1.065600077311198,
+            "ms_per_image": 0.0020002981972026264
+          },
+          "logreg_cv": {
+            "n_folds": 5,
+            "accuracy": 0.7943262411347518,
+            "macro_f1": 0.7612943303674921,
+            "cross_entropy": 0.8078930869281711,
+            "ms_per_image": 0.7086761629354235
+          }
+        }
+      },
+      "mask_pooled": {
+        "clustering": {
+          "kmeans": {
+            "ari": 0.5040311241632627,
+            "nmi": 0.6326976346441349,
+            "purity": 0.7446808510638298,
+            "n_clusters_found": 7,
+            "noise_fraction": 0.0,
+            "runtime_ms": 136.79292192682624
+          },
+          "hdbscan": {
+            "ari": 0.1974543603574802,
+            "nmi": 0.43726043975286166,
+            "purity": 0.45390070921985815,
+            "n_clusters_found": 3,
+            "noise_fraction": 0.22695035460992907,
+            "runtime_ms": 6.26247504260391
+          },
+          "gmm_em": {
+            "ari": 0.4816644731801971,
+            "nmi": 0.6125426719630738,
+            "purity": 0.6879432624113475,
+            "n_clusters_found": 7,
+            "noise_fraction": 0.0,
+            "runtime_ms": 32.69646700937301
+          },
+          "hierarchical": {
+            "ari": 0.32925236587779333,
+            "nmi": 0.5524260911441883,
+            "purity": 0.5531914893617021,
+            "n_clusters_found": 7,
+            "noise_fraction": 0.0,
+            "runtime_ms": 2.903354004956782
+          }
+        },
+        "classification": {
+          "cosine_1shot": {
+            "accuracy": 0.5895522388059701,
+            "macro_f1": 0.611112317731307,
+            "cross_entropy": 1.1821850140889485,
+            "ms_per_image": 0.0017235074099616625
+          },
+          "cosine_4shot": {
+            "accuracy": 0.7374631268436578,
+            "macro_f1": 0.7414991369740792,
+            "cross_entropy": 0.9367321332295736,
+            "ms_per_image": 0.0019454160996418789
+          },
+          "logreg_cv": {
+            "n_folds": 5,
+            "accuracy": 0.8297872340425532,
+            "macro_f1": 0.8005329940013999,
+            "cross_entropy": 0.6450733369869395,
+            "ms_per_image": 0.9582324609067951
+          }
+        }
+      }
+    },
+    "screw": {
+      "n_images": 119,
+      "n_defect_types": 5,
+      "defect_types": [
+        "manipulated_front",
+        "scratch_head",
+        "scratch_neck",
+        "thread_side",
+        "thread_top"
+      ],
+      "anomaly_guided": {
+        "clustering": {
+          "kmeans": {
+            "ari": 0.5591216187876541,
+            "nmi": 0.6314334053824392,
+            "purity": 0.7394957983193278,
+            "n_clusters_found": 5,
+            "noise_fraction": 0.0,
+            "runtime_ms": 128.3568509388715
+          },
+          "hdbscan": {
+            "ari": 0.08325279822881342,
+            "nmi": 0.19140274046145914,
+            "purity": 0.3865546218487395,
+            "n_clusters_found": 2,
+            "noise_fraction": 0.5714285714285714,
+            "runtime_ms": 16.73472300171852
+          },
+          "gmm_em": {
+            "ari": 0.4166652285113712,
+            "nmi": 0.5073224267036629,
+            "purity": 0.6638655462184874,
+            "n_clusters_found": 5,
+            "noise_fraction": 0.0,
+            "runtime_ms": 93.58901006635278
+          },
+          "hierarchical": {
+            "ari": 0.17411503125257655,
+            "nmi": 0.31686055908389826,
+            "purity": 0.40336134453781514,
+            "n_clusters_found": 5,
+            "noise_fraction": 0.0,
+            "runtime_ms": 5.069556995294988
+          }
+        },
+        "classification": {
+          "cosine_1shot": {
+            "accuracy": 0.6081871345029239,
+            "macro_f1": 0.5892443543131903,
+            "cross_entropy": 1.1582053899765015,
+            "ms_per_image": 0.0014424123882985952
+          },
+          "cosine_4shot": {
+            "accuracy": 0.7306397306397306,
+            "macro_f1": 0.7325507206348383,
+            "cross_entropy": 1.0863572359085083,
+            "ms_per_image": 0.0015372925466208746
+          },
+          "logreg_cv": {
+            "n_folds": 5,
+            "accuracy": 0.8571428571428571,
+            "macro_f1": 0.8523333886400088,
+            "cross_entropy": 0.6637403261036221,
+            "ms_per_image": 0.5616204453115704
+          }
+        }
+      },
+      "mask_pooled": {
+        "clustering": {
+          "kmeans": {
+            "ari": 0.7191223507953396,
+            "nmi": 0.8507817480463352,
+            "purity": 0.8067226890756303,
+            "n_clusters_found": 5,
+            "noise_fraction": 0.0,
+            "runtime_ms": 102.1229139296338
+          },
+          "hdbscan": {
+            "ari": 0.5506078089162482,
+            "nmi": 0.6830269076511801,
+            "purity": 0.7563025210084033,
+            "n_clusters_found": 6,
+            "noise_fraction": 0.14285714285714285,
+            "runtime_ms": 18.025803961791098
+          },
+          "gmm_em": {
+            "ari": 0.7290569423274957,
+            "nmi": 0.8548891197542585,
+            "purity": 0.8067226890756303,
+            "n_clusters_found": 5,
+            "noise_fraction": 0.0,
+            "runtime_ms": 87.86276099272072
+          },
+          "hierarchical": {
+            "ari": 0.7221725753743574,
+            "nmi": 0.8519784703732493,
+            "purity": 0.8067226890756303,
+            "n_clusters_found": 5,
+            "noise_fraction": 0.0,
+            "runtime_ms": 5.377724999561906
+          }
+        },
+        "classification": {
+          "cosine_1shot": {
+            "accuracy": 0.8245614035087719,
+            "macro_f1": 0.8200863776554792,
+            "cross_entropy": 0.6011456449826559,
+            "ms_per_image": 0.001618441205188545
+          },
+          "cosine_4shot": {
+            "accuracy": 0.9057239057239057,
+            "macro_f1": 0.9028658019284045,
+            "cross_entropy": 0.47758681575457257,
+            "ms_per_image": 0.0015518687640376364
+          },
+          "logreg_cv": {
+            "n_folds": 5,
+            "accuracy": 0.9747899159663865,
+            "macro_f1": 0.9736315456415126,
+            "cross_entropy": 0.29812330336447834,
+            "ms_per_image": 1.5556263862600346
+          }
+        }
+      }
+    },
+    "tile": {
+      "n_images": 84,
+      "n_defect_types": 5,
+      "defect_types": [
+        "crack",
+        "glue_strip",
+        "gray_stroke",
+        "oil",
+        "rough"
+      ],
+      "anomaly_guided": {
+        "clustering": {
+          "kmeans": {
+            "ari": 0.7997092013596829,
+            "nmi": 0.8541562127887563,
+            "purity": 0.8928571428571429,
+            "n_clusters_found": 5,
+            "noise_fraction": 0.0,
+            "runtime_ms": 119.35087200254202
+          },
+          "hdbscan": {
+            "ari": 0.8101259999164477,
+            "nmi": 0.8421517452445165,
+            "purity": 0.9047619047619048,
+            "n_clusters_found": 4,
+            "noise_fraction": 0.15476190476190477,
+            "runtime_ms": 12.847263016737998
+          },
+          "gmm_em": {
+            "ari": 0.9425264310023066,
+            "nmi": 0.9441146628493073,
+            "purity": 0.9761904761904762,
+            "n_clusters_found": 5,
+            "noise_fraction": 0.0,
+            "runtime_ms": 76.29132107831538
+          },
+          "hierarchical": {
+            "ari": 0.789653216876279,
+            "nmi": 0.8998265032507301,
+            "purity": 0.8214285714285714,
+            "n_clusters_found": 5,
+            "noise_fraction": 0.0,
+            "runtime_ms": 4.5687679667025805
+          }
+        },
+        "classification": {
+          "cosine_1shot": {
+            "accuracy": 0.8734177215189872,
+            "macro_f1": 0.8564583495461582,
+            "cross_entropy": 0.4210101266702016,
+            "ms_per_image": 0.002385114166366903
+          },
+          "cosine_4shot": {
+            "accuracy": 0.9739583333333334,
+            "macro_f1": 0.9730500020644949,
+            "cross_entropy": 0.23213339348634085,
+            "ms_per_image": 0.002435717760818079
+          },
+          "logreg_cv": {
+            "n_folds": 5,
+            "accuracy": 0.9761904761904762,
+            "macro_f1": 0.9749877810361681,
+            "cross_entropy": 0.2447573238266194,
+            "ms_per_image": 2.0112407856643024
+          }
+        }
+      },
+      "mask_pooled": {
+        "clustering": {
+          "kmeans": {
+            "ari": 0.873219605405041,
+            "nmi": 0.8877346234225895,
+            "purity": 0.9404761904761905,
+            "n_clusters_found": 5,
+            "noise_fraction": 0.0,
+            "runtime_ms": 266.5307519491762
+          },
+          "hdbscan": {
+            "ari": 0.763167425635772,
+            "nmi": 0.8430810810007952,
+            "purity": 0.7976190476190477,
+            "n_clusters_found": 4,
+            "noise_fraction": 0.047619047619047616,
+            "runtime_ms": 19.42580903414637
+          },
+          "gmm_em": {
+            "ari": 0.7146521145975443,
+            "nmi": 0.8462415927674749,
+            "purity": 0.8095238095238095,
+            "n_clusters_found": 5,
+            "noise_fraction": 0.0,
+            "runtime_ms": 68.45602707471699
+          },
+          "hierarchical": {
+            "ari": 0.4803751380588504,
+            "nmi": 0.7328844608967039,
+            "purity": 0.6428571428571429,
+            "n_clusters_found": 5,
+            "noise_fraction": 0.0,
+            "runtime_ms": 4.3626619735732675
+          }
+        },
+        "classification": {
+          "cosine_1shot": {
+            "accuracy": 0.8860759493670886,
+            "macro_f1": 0.8630907079046857,
+            "cross_entropy": 0.48035234212875366,
+            "ms_per_image": 0.002136881333551829
+          },
+          "cosine_4shot": {
+            "accuracy": 0.9791666666666666,
+            "macro_f1": 0.9774852876592006,
+            "cross_entropy": 0.311442752679189,
+            "ms_per_image": 0.0026001877510376894
+          },
+          "logreg_cv": {
+            "n_folds": 5,
+            "accuracy": 0.9880952380952381,
+            "macro_f1": 0.9870967741935484,
+            "cross_entropy": 0.25025678296648135,
+            "ms_per_image": 0.5932130720577247
+          }
+        }
+      }
+    },
+    "transistor": {
+      "n_images": 40,
+      "n_defect_types": 4,
+      "defect_types": [
+        "bent_lead",
+        "cut_lead",
+        "damaged_case",
+        "misplaced"
+      ],
+      "anomaly_guided": {
+        "clustering": {
+          "kmeans": {
+            "ari": 0.6399235912129895,
+            "nmi": 0.8151106242780366,
+            "purity": 0.75,
+            "n_clusters_found": 4,
+            "noise_fraction": 0.0,
+            "runtime_ms": 112.54537897184491
+          },
+          "hdbscan": {
+            "ari": 0.39378238341968913,
+            "nmi": 0.6358654960676693,
+            "purity": 0.625,
+            "n_clusters_found": 2,
+            "noise_fraction": 0.125,
+            "runtime_ms": 6.44954398740083
+          },
+          "gmm_em": {
+            "ari": 0.24899904671115347,
+            "nmi": 0.48758751295784736,
+            "purity": 0.55,
+            "n_clusters_found": 4,
+            "noise_fraction": 0.0,
+            "runtime_ms": 31.579823000356555
+          },
+          "hierarchical": {
+            "ari": 0.2589132507149666,
+            "nmi": 0.49293329996481544,
+            "purity": 0.55,
+            "n_clusters_found": 4,
+            "noise_fraction": 0.0,
+            "runtime_ms": 0.6878699641674757
+          }
+        },
+        "classification": {
+          "cosine_1shot": {
+            "accuracy": 0.6481481481481481,
+            "macro_f1": 0.6355633763476901,
+            "cross_entropy": 0.7353267669677734,
+            "ms_per_image": 0.003693213565620007
+          },
+          "cosine_4shot": {
+            "accuracy": 0.8194444444444445,
+            "macro_f1": 0.8001304251304252,
+            "cross_entropy": 0.5727169712384542,
+            "ms_per_image": 0.005245278266051578
+          },
+          "logreg_cv": {
+            "n_folds": 5,
+            "accuracy": 0.95,
+            "macro_f1": 0.9484126984126984,
+            "cross_entropy": 0.5063254123627728,
+            "ms_per_image": 2.1159836498554796
+          }
+        }
+      },
+      "mask_pooled": {
+        "clustering": {
+          "kmeans": {
+            "ari": 0.8710033076074972,
+            "nmi": 0.9057857037835433,
+            "purity": 0.95,
+            "n_clusters_found": 4,
+            "noise_fraction": 0.0,
+            "runtime_ms": 124.02674008626491
+          },
+          "hdbscan": {
+            "ari": 0.5753176043557169,
+            "nmi": 0.7148643527703961,
+            "purity": 0.9,
+            "n_clusters_found": 5,
+            "noise_fraction": 0.275,
+            "runtime_ms": 3.18786792922765
+          },
+          "gmm_em": {
+            "ari": 0.8710033076074972,
+            "nmi": 0.9057857037835435,
+            "purity": 0.95,
+            "n_clusters_found": 4,
+            "noise_fraction": 0.0,
+            "runtime_ms": 26.673872023820877
+          },
+          "hierarchical": {
+            "ari": 0.36065573770491804,
+            "nmi": 0.6115218497287601,
+            "purity": 0.65,
+            "n_clusters_found": 4,
+            "noise_fraction": 0.0,
+            "runtime_ms": 0.6264649564400315
+          }
+        },
+        "classification": {
+          "cosine_1shot": {
+            "accuracy": 0.9074074074074074,
+            "macro_f1": 0.9077887734040985,
+            "cross_entropy": 0.41592883070309955,
+            "ms_per_image": 0.003634129556033898
+          },
+          "cosine_4shot": {
+            "accuracy": 0.9444444444444443,
+            "macro_f1": 0.942857142857143,
+            "cross_entropy": 0.3225527306397756,
+            "ms_per_image": 0.005940861430846983
+          },
+          "logreg_cv": {
+            "n_folds": 5,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "cross_entropy": 0.33119198980000475,
+            "ms_per_image": 2.3012758989352733
+          }
+        }
+      }
+    },
+    "wood": {
+      "n_images": 60,
+      "n_defect_types": 5,
+      "defect_types": [
+        "color",
+        "combined",
+        "hole",
+        "liquid",
+        "scratch"
+      ],
+      "anomaly_guided": {
+        "clustering": {
+          "kmeans": {
+            "ari": 0.36743943638377274,
+            "nmi": 0.537912687104903,
+            "purity": 0.65,
+            "n_clusters_found": 5,
+            "noise_fraction": 0.0,
+            "runtime_ms": 58.65882395301014
+          },
+          "hdbscan": {
+            "ari": 0.1813547333988665,
+            "nmi": 0.31243233924674346,
+            "purity": 0.5166666666666667,
+            "n_clusters_found": 2,
+            "noise_fraction": 0.65,
+            "runtime_ms": 27.229735045693815
+          },
+          "gmm_em": {
+            "ari": 0.41799333372054465,
+            "nmi": 0.5751029831100278,
+            "purity": 0.6666666666666666,
+            "n_clusters_found": 5,
+            "noise_fraction": 0.0,
+            "runtime_ms": 102.68456803169101
+          },
+          "hierarchical": {
+            "ari": 0.14018077170587834,
+            "nmi": 0.33443052723500516,
+            "purity": 0.38333333333333336,
+            "n_clusters_found": 5,
+            "noise_fraction": 0.0,
+            "runtime_ms": 1.0609700111672282
+          }
+        },
+        "classification": {
+          "cosine_1shot": {
+            "accuracy": 0.47272727272727266,
+            "macro_f1": 0.4708573680147506,
+            "cross_entropy": 1.3550360997517903,
+            "ms_per_image": 0.002583819018168883
+          },
+          "cosine_4shot": {
+            "accuracy": 0.6916666666666668,
+            "macro_f1": 0.6657369700016759,
+            "cross_entropy": 0.9383346438407898,
+            "ms_per_image": 0.0033981166779994965
+          },
+          "logreg_cv": {
+            "n_folds": 5,
+            "accuracy": 0.8,
+            "macro_f1": 0.7838168849505818,
+            "cross_entropy": 0.7855127034607017,
+            "ms_per_image": 4.133709900391598
+          }
+        }
+      },
+      "mask_pooled": {
+        "clustering": {
+          "kmeans": {
+            "ari": 0.3377362130687188,
+            "nmi": 0.515381491606738,
+            "purity": 0.6666666666666666,
+            "n_clusters_found": 5,
+            "noise_fraction": 0.0,
+            "runtime_ms": 131.35388190858066
+          },
+          "hdbscan": {
+            "ari": 0.2946549472772385,
+            "nmi": 0.4832558015276268,
+            "purity": 0.6833333333333333,
+            "n_clusters_found": 4,
+            "noise_fraction": 0.5166666666666667,
+            "runtime_ms": 13.604672974906862
+          },
+          "gmm_em": {
+            "ari": 0.4625408087632045,
+            "nmi": 0.623501728127781,
+            "purity": 0.7666666666666667,
+            "n_clusters_found": 5,
+            "noise_fraction": 0.0,
+            "runtime_ms": 70.35629102028906
+          },
+          "hierarchical": {
+            "ari": -0.0025302309675436304,
+            "nmi": 0.15448534539728925,
+            "purity": 0.4166666666666667,
+            "n_clusters_found": 5,
+            "noise_fraction": 0.0,
+            "runtime_ms": 0.9573149727657437
+          }
+        },
+        "classification": {
+          "cosine_1shot": {
+            "accuracy": 0.48484848484848486,
+            "macro_f1": 0.475341318443351,
+            "cross_entropy": 1.2512500683466594,
+            "ms_per_image": 0.0028650671469442773
+          },
+          "cosine_4shot": {
+            "accuracy": 0.7833333333333333,
+            "macro_f1": 0.7641737062426718,
+            "cross_entropy": 0.966747005780538,
+            "ms_per_image": 0.0037821000053857765
+          },
+          "logreg_cv": {
+            "n_folds": 5,
+            "accuracy": 0.7833333333333333,
+            "macro_f1": 0.7565986394557823,
+            "cross_entropy": 0.7883561056758676,
+            "ms_per_image": 4.7530850841819
+          }
+        }
+      }
+    },
+    "zipper": {
+      "n_images": 119,
+      "n_defect_types": 7,
+      "defect_types": [
+        "broken_teeth",
+        "combined",
+        "fabric_border",
+        "fabric_interior",
+        "rough",
+        "split_teeth",
+        "squeezed_teeth"
+      ],
+      "anomaly_guided": {
+        "clustering": {
+          "kmeans": {
+            "ari": 0.3173074447279245,
+            "nmi": 0.47955229678452826,
+            "purity": 0.5714285714285714,
+            "n_clusters_found": 7,
+            "noise_fraction": 0.0,
+            "runtime_ms": 107.22189594525844
+          },
+          "hdbscan": {
+            "ari": 0.0737360638326027,
+            "nmi": 0.23493603526492723,
+            "purity": 0.31092436974789917,
+            "n_clusters_found": 3,
+            "noise_fraction": 0.5126050420168067,
+            "runtime_ms": 16.000617062672973
+          },
+          "gmm_em": {
+            "ari": 0.3538035671479171,
+            "nmi": 0.49923117559785835,
+            "purity": 0.6134453781512605,
+            "n_clusters_found": 7,
+            "noise_fraction": 0.0,
+            "runtime_ms": 86.52038394939154
+          },
+          "hierarchical": {
+            "ari": 0.20772963491940263,
+            "nmi": 0.4259612921311089,
+            "purity": 0.3697478991596639,
+            "n_clusters_found": 7,
+            "noise_fraction": 0.0,
+            "runtime_ms": 5.359941977076232
+          }
+        },
+        "classification": {
+          "cosine_1shot": {
+            "accuracy": 0.46428571428571425,
+            "macro_f1": 0.4461135536079772,
+            "cross_entropy": 1.6438658237457275,
+            "ms_per_image": 0.001983419809091304
+          },
+          "cosine_4shot": {
+            "accuracy": 0.6043956043956044,
+            "macro_f1": 0.582004066892864,
+            "cross_entropy": 1.1990302006403606,
+            "ms_per_image": 0.0020816300453229265
+          },
+          "logreg_cv": {
+            "n_folds": 5,
+            "accuracy": 0.680672268907563,
+            "macro_f1": 0.6359801912221268,
+            "cross_entropy": 0.9655064126207595,
+            "ms_per_image": 0.7563764376158849
+          }
+        }
+      },
+      "mask_pooled": {
+        "clustering": {
+          "kmeans": {
+            "ari": 0.40755977284392686,
+            "nmi": 0.5600399568885915,
+            "purity": 0.6050420168067226,
+            "n_clusters_found": 7,
+            "noise_fraction": 0.0,
+            "runtime_ms": 127.67855008132756
+          },
+          "hdbscan": {
+            "ari": 0.1341116454714565,
+            "nmi": 0.38134670008740684,
+            "purity": 0.35294117647058826,
+            "n_clusters_found": 3,
+            "noise_fraction": 0.15126050420168066,
+            "runtime_ms": 9.624117985367775
+          },
+          "gmm_em": {
+            "ari": 0.5362753874480511,
+            "nmi": 0.6421783120981521,
+            "purity": 0.7310924369747899,
+            "n_clusters_found": 7,
+            "noise_fraction": 0.0,
+            "runtime_ms": 51.108916057273746
+          },
+          "hierarchical": {
+            "ari": 0.18100960250836484,
+            "nmi": 0.4780618446146113,
+            "purity": 0.42857142857142855,
+            "n_clusters_found": 7,
+            "noise_fraction": 0.0,
+            "runtime_ms": 2.241843962110579
+          }
+        },
+        "classification": {
+          "cosine_1shot": {
+            "accuracy": 0.6071428571428572,
+            "macro_f1": 0.5908220977423064,
+            "cross_entropy": 1.3166485230127971,
+            "ms_per_image": 0.0019293629087596424
+          },
+          "cosine_4shot": {
+            "accuracy": 0.7252747252747253,
+            "macro_f1": 0.7135158922946157,
+            "cross_entropy": 1.1554721593856812,
+            "ms_per_image": 0.002331183984493598
+          },
+          "logreg_cv": {
+            "n_folds": 5,
+            "accuracy": 0.8319327731092437,
+            "macro_f1": 0.8119059745110164,
+            "cross_entropy": 0.8647418379581562,
+            "ms_per_image": 2.262959084590944
+          }
+        }
+      }
+    }
+  },
+  "macro": {
+    "anomaly_guided": {
+      "clustering": {
+        "kmeans": {
+          "ari": 0.5639694269759726,
+          "nmi": 0.6763627830646846,
+          "purity": 0.7562709234340111,
+          "runtime_ms": 121.00102077238262,
+          "noise_fraction": 0.0
+        },
+        "hdbscan": {
+          "ari": 0.25793637619045934,
+          "nmi": 0.4120274535350094,
+          "purity": 0.5187504670495554,
+          "runtime_ms": 17.3354410050836,
+          "noise_fraction": 0.4103487604006116
+        },
+        "gmm_em": {
+          "ari": 0.5186314285041539,
+          "nmi": 0.6443786429655511,
+          "purity": 0.7202437791250034,
+          "runtime_ms": 69.31269978771785,
+          "noise_fraction": 0.0
+        },
+        "hierarchical": {
+          "ari": 0.2875858993640048,
+          "nmi": 0.4937259150561102,
+          "purity": 0.5200717657643444,
+          "runtime_ms": 13.819748635536858,
+          "noise_fraction": 0.0
+        }
+      },
+      "classification": {
+        "cosine_1shot": {
+          "accuracy": 0.6222877277620208,
+          "macro_f1": 0.6077837847108768,
+          "cross_entropy": 1.01433241438298,
+          "ms_per_image": 0.0022646594265620396
+        },
+        "cosine_4shot": {
+          "accuracy": 0.7751867173385661,
+          "macro_f1": 0.7644015852311821,
+          "cross_entropy": 0.7704278979273069,
+          "ms_per_image": 0.002646762815956271
+        },
+        "logreg_cv": {
+          "accuracy": 0.8784168009957591,
+          "macro_f1": 0.8666912561994415,
+          "cross_entropy": 0.5703867119679396,
+          "ms_per_image": 1.540308043697173
+        }
+      }
+    },
+    "mask_pooled": {
+      "clustering": {
+        "kmeans": {
+          "ari": 0.6249838688323113,
+          "nmi": 0.7253818726161237,
+          "purity": 0.7923706114943586,
+          "runtime_ms": 142.71657671114164,
+          "noise_fraction": 0.0
+        },
+        "hdbscan": {
+          "ari": 0.36734006743014486,
+          "nmi": 0.5436595767433089,
+          "purity": 0.608966178025554,
+          "runtime_ms": 11.593630346136965,
+          "noise_fraction": 0.26475171147653803
+        },
+        "gmm_em": {
+          "ari": 0.5633615448544046,
+          "nmi": 0.6861476717315904,
+          "purity": 0.7507730015351723,
+          "runtime_ms": 63.43746099654319,
+          "noise_fraction": 0.0
+        },
+        "hierarchical": {
+          "ari": 0.3415989848007858,
+          "nmi": 0.5494528536228824,
+          "purity": 0.5798172718433825,
+          "runtime_ms": 2.6375803697322096,
+          "noise_fraction": 0.0
+        }
+      },
+      "classification": {
+        "cosine_1shot": {
+          "accuracy": 0.6980683658713068,
+          "macro_f1": 0.6894337414498677,
+          "cross_entropy": 0.8792908851589475,
+          "ms_per_image": 0.0022401146906772546
+        },
+        "cosine_4shot": {
+          "accuracy": 0.8406330884233552,
+          "macro_f1": 0.834637368302164,
+          "cross_entropy": 0.6843877058653605,
+          "ms_per_image": 0.0027729446542598428
+        },
+        "logreg_cv": {
+          "accuracy": 0.9128396266127035,
+          "macro_f1": 0.904185336337089,
+          "cross_entropy": 0.4905424935915077,
+          "ms_per_image": 1.357789220906189
+        }
+      }
+    }
+  },
+  "total_seconds": 368.47145295899827
+}
