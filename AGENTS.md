@@ -19,6 +19,9 @@ Project-only rules and facts go here. Global rules: ~/.agents/AGENTS.md.
 - Whenever showing an image of a defect (in reports, panels, or chat figures), **always show the raw, unannotated photo first** (no contour, mask, heatmap, or label drawn on top) so the defect itself is visible before any overlay.
 - Use one consistent colormap (with a visible colorbar legend) across heatmaps compared in the same figure.
 
+## Modeling and calibration rules
+- Per-category calibration thresholds, SAM parameters, and area caps are explicitly allowed (matching a real production inspection line tuned per product type using a small setup split of normal and defective images). Always evaluate on strictly held-out test images and report the exact setup vs held-out split.
+
 ## Compute: always use the A100 for heavy work
 - **Any heavy work that runs drastically faster on the A100 must run there**, not on Fabian's MacBook Pro M1 Pro (16 GB, no CUDA): full MVTec AD runs, multi-seed reproductions, reference-count and resolution sweeps, GPU timing benchmarks, training, distillation, large downloads. The Mac is for code, reading results and checks that finish in a few minutes.
 - **Follow the `hubia-dgx` skill** for everything DGX: turning on the VPN by command (you always have access; never ask Fabian to click), SSH (`ssh hubia-dgx`), Slurm jobs, storage, backups, and emailing Fabian immediately with ❌ if access fails.
