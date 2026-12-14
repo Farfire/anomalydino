@@ -160,7 +160,8 @@ def benchmark_native_tensorrt(onnx_path: Path, x_np: np.ndarray, ref_out: np.nda
 
     logger = trt.Logger(trt.Logger.WARNING)
     builder = trt.Builder(logger)
-    network = builder.create_network(1 << int(trt.NetworkDefinitionCreationFlag.EXPLICIT_BATCH))
+    flags = (1 << int(trt.NetworkDefinitionCreationFlag.EXPLICIT_BATCH)) if hasattr(trt.NetworkDefinitionCreationFlag, "EXPLICIT_BATCH") else 0
+    network = builder.create_network(flags)
     parser = trt.OnnxParser(network, logger)
     with open(onnx_path, "rb") as f:
         if not parser.parse(f.read()):
