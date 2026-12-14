@@ -170,7 +170,7 @@ def benchmark_native_tensorrt(onnx_path: Path, x_np: np.ndarray, ref_out: np.nda
 
     config = builder.create_builder_config()
     config.set_memory_pool_limit(trt.MemoryPoolType.WORKSPACE, 1 << 30)  # 1 GB
-    if fp16 and builder.platform_has_fast_fp16:
+    if fp16 and hasattr(trt.BuilderFlag, "FP16"):
         config.set_flag(trt.BuilderFlag.FP16)
 
     t_build0 = time.perf_counter()
