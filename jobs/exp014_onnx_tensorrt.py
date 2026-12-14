@@ -98,16 +98,18 @@ def export_onnx_model(module: nn.Module, x_dummy: torch.Tensor, onnx_path: Path)
         torch.onnx.export(module, x_dummy, str(onnx_path), **export_kwargs)
 
 
-def convert_onnx_fp16(onnx_fp32: Path, onnx_fp16: Path) -> bool:
+def export_onnx_fp16_native(module: nn.Module, x_gpu_fp32: torch.Tensor, onnx_fp16: Path) -> bool:
+    """Export clean FP16 ONNX directly from PyTorch half() on GPU (avoids onnxconverter Cast bugs)."""
     try:
-        import onnx
-        from onnxconverter_common import float16
-        m = onnx.load(str(onnx_fp32))
-        m16 = float16.convert_float_to_float16(m, keep_io_types=True)
-        onnx.save(m16, str(onnx_fp16))
+        import copy
+        m16 = copy.deepcopy(module).cuda().half().eval()
+        x16 = x_gpu_fp32.cuda().half()
+        export_onnx_model(m16, x16, onnx_fp16)
+        del m16
+        torch.cuda.empty_cache()
         return True
     except Exception as exc:
-        print(f"  [warn] FP16 ONNX conversion skipped ({exc})", flush=True)
+        print(f"  [warn] Native FP16 ONNX export skipped ({exc})", flush=True)
         return False
 
 
@@ -136,7 +138,7 @@ def benchmark_ort(onnx_path: Path, x_np: np.ndarray, ref_out: np.ndarray, provid
     sess = ort.InferenceSession(str(onnx_path), sess_options=so, providers=prov_list)
     active_providers = sess.get_providers()
     # Warmup & numerical parity check
-    out = sess.run(None, {"image": x_np})[0]
+    out = sess.run(None, {"image": x_np})[0].astype(np.float32)
     max_diff = float(np.max(np.abs(out - ref_out)))
     mean_diff = float(np.mean(np.abs(out - ref_out)))
 
@@ -266,12 +268,12 @@ def main():
                     entry[f"pytorch_cpu_{nth}t"] = time_fn(lambda: pipe_cpu(x_cpu), n_warmup=3, n_runs=n_r)
             torch.set_num_threads(orig_th)
 
-            # 2. Export ONNX (FP32 + optional FP16)
+            # 2. Export ONNX (FP32 + native FP16 on GPU)
             onnx_fp32 = args.output / f"{name}_{res}.onnx"
             onnx_fp16 = args.output / f"{name}_{res}_fp16.onnx"
             export_onnx_model(pipe_cpu, x_cpu, onnx_fp32)
             entry["onnx_fp32_mb"] = round(onnx_fp32.stat().st_size / (1024 ** 2), 2)
-            has_onnx_fp16 = convert_onnx_fp16(onnx_fp32, onnx_fp16)
+            has_onnx_fp16 = export_onnx_fp16_native(pipe_cpu, x_gpu, onnx_fp16) if device.type == "cuda" else False
             if has_onnx_fp16:
                 entry["onnx_fp16_mb"] = round(onnx_fp16.stat().st_size / (1024 ** 2), 2)
 
@@ -297,17 +299,23 @@ def main():
             if "CUDAExecutionProvider" in avail_providers:
                 entry["ort_gpu_fp32"] = benchmark_ort(onnx_fp32, x_np, ref_out, "CUDAExecutionProvider")
                 if has_onnx_fp16:
-                    entry["ort_gpu_fp16"] = benchmark_ort(onnx_fp16, x_np, ref_out, "CUDAExecutionProvider")
+                    try:
+                        entry["ort_gpu_fp16"] = benchmark_ort(onnx_fp16, x_np.astype(np.float16), ref_out, "CUDAExecutionProvider")
+                    except Exception as exc:
+                        entry["ort_gpu_fp16"] = {"error": str(exc)[:200]}
 
             # 6. TensorRT (native Python TensorRT FP16 engine, or ORT TensorRT EP fallback)
             if device.type == "cuda":
-                trt_native = benchmark_native_tensorrt(onnx_fp32, x_np, ref_out, fp16=True)
-                if trt_native is not None:
-                    entry["tensorrt_gpu_fp16"] = trt_native
-                elif "TensorrtExecutionProvider" in avail_providers:
-                    entry["tensorrt_gpu_fp16"] = benchmark_ort(
-                        onnx_fp32, x_np, ref_out, "TensorrtExecutionProvider", trt_fp16=True, cache_dir=trt_cache
-                    )
+                try:
+                    trt_native = benchmark_native_tensorrt(onnx_fp32, x_np, ref_out, fp16=True)
+                    if trt_native is not None:
+                        entry["tensorrt_gpu_fp16"] = trt_native
+                    elif "TensorrtExecutionProvider" in avail_providers:
+                        entry["tensorrt_gpu_fp16"] = benchmark_ort(
+                            onnx_fp32, x_np, ref_out, "TensorrtExecutionProvider", trt_fp16=True, cache_dir=trt_cache
+                        )
+                except Exception as exc:
+                    entry["tensorrt_gpu_fp16"] = {"error": str(exc)[:200]}
 
             # Remove bulky .onnx files after timing so results folder stays compact
             onnx_fp32.unlink(missing_ok=True)
