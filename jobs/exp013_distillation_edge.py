@@ -99,9 +99,18 @@ class DistilledPatchStudent(nn.Module):
         out = self.head(fused)
         if out.shape[-2:] != target_hw:
             out = F.interpolate(out, size=target_hw, mode="bilinear", align_corners=False)
-        # Return L2-normalized [B, H*W, 384]
-        out = out.flatten(2).transpose(1, 2)
-        return F.normalize(out, dim=-1)
+        # Return raw [B, H*W, 384] matching DINOv2 x_norm_patchtokens scale (so PCA masking works!)
+        return out.flatten(2).transpose(1, 2)
+
+
+def safe_pca_mask(raw_feats_np: np.ndarray, grid: tuple[int, int], use_mask: bool) -> np.ndarray:
+    """Compute AnomalyDINO PCA foreground mask on unnormalized patch tokens, with empty-mask guard."""
+    if not use_mask:
+        return np.ones(raw_feats_np.shape[0], dtype=bool)
+    m = compute_dino_pca_mask(raw_feats_np, grid, True)
+    if int(m.sum()) < max(16, int(0.03 * len(m))):
+        return np.ones(raw_feats_np.shape[0], dtype=bool)
+    return m
 
 
 def make_square_tfm(res: int):
@@ -187,20 +196,20 @@ def run_edge_timing_benchmark(dino, device: torch.device) -> dict:
                 smdl = models[sname]
 
                 def run_s_ae_fp32(m=smdl):
-                    f = m(x_gpu, grid)[0]
+                    f = F.normalize(m(x_gpu, grid)[0], dim=-1)
                     xh, _ = ae_gpu(f)
                     _ = 1.0 - (f * xh).sum(dim=-1)
 
                 def run_s_ae_fp16(m=smdl):
                     with torch.amp.autocast("cuda", dtype=torch.float16):
-                        f = m(x_gpu, grid)[0]
+                        f = F.normalize(m(x_gpu, grid)[0], dim=-1)
                         xh, _ = ae_gpu(f)
                         _ = 1.0 - (f * xh).sum(dim=-1)
 
                 def run_s_disc_fp16(m=smdl):
                     with torch.amp.autocast("cuda", dtype=torch.float16):
                         ft = F.normalize(dino.forward_features(x_gpu)["x_norm_patchtokens"][0], dim=-1)
-                        fs = m(x_gpu, grid)[0]
+                        fs = F.normalize(m(x_gpu, grid)[0], dim=-1)
                         _ = 1.0 - (ft * fs).sum(dim=-1)
 
                 res_out["timings"][str(res)][f"{sname}_featae_gpu_fp32"] = benchmark_model_latency(run_s_ae_fp32, sync_cuda=True)
@@ -225,12 +234,12 @@ def run_edge_timing_benchmark(dino, device: torch.device) -> dict:
                 _ = 1.0 - (f * xh).sum(dim=-1)
 
             def run_r18_cpu():
-                f = s_r18_cpu(x_cpu, grid)[0]
+                f = F.normalize(s_r18_cpu(x_cpu, grid)[0], dim=-1)
                 xh, _ = ae_cpu(f)
                 _ = 1.0 - (f * xh).sum(dim=-1)
 
             def run_mb3_cpu():
-                f = s_mb3_cpu(x_cpu, grid)[0]
+                f = F.normalize(s_mb3_cpu(x_cpu, grid)[0], dim=-1)
                 xh, _ = ae_cpu(f)
                 _ = 1.0 - (f * xh).sum(dim=-1)
 
@@ -272,7 +281,8 @@ def extract_teacher_dataset(dino, paths, tfm, device: torch.device, use_fp16: bo
                 tok = dino.forward_features(xg)["x_norm_patchtokens"][0]
         else:
             tok = dino.forward_features(xg)["x_norm_patchtokens"][0]
-        tok = F.normalize(tok.float(), dim=-1)
+        # Keep unnormalized DINOv2 patch tokens (norm ~25-40) so PCA masking works identically!
+        tok = tok.float()
         side = int(round(tok.shape[0] ** 0.5))
         grid = (side, side)
         targets_cpu.append(tok.half().cpu())
@@ -299,7 +309,9 @@ def distill_student(backbone_name: str, train_imgs: torch.Tensor, teacher_target
             tb = teacher_targets[idx].to(device, non_blocking=True).float()
             with torch.amp.autocast("cuda", dtype=torch.float16, enabled=(device.type == "cuda")):
                 sb = student(xb, grid)
-                loss = (1.0 - (sb * tb).sum(dim=-1)).mean() + 0.5 * F.mse_loss(sb, tb)
+                sb_n = F.normalize(sb, dim=-1)
+                tb_n = F.normalize(tb, dim=-1)
+                loss = (1.0 - (sb_n * tb_n).sum(dim=-1)).mean() + 0.05 * F.mse_loss(sb, tb)
             opt.zero_grad(set_to_none=True)
             scaler.scale(loss).backward()
             scaler.step(opt)
@@ -316,13 +328,13 @@ def evaluate_category_all_modes(dino, train_photos, test_splits: dict, cat: str,
     tfm = make_square_tfm(res)
     tr_imgs, tr_targets, grid = extract_teacher_dataset(dino, train_photos, tfm, device, use_fp16=True)
 
-    # Precompute Teacher PCA foreground masks on train_photos (for Teacher baseline)
+    # Precompute Teacher PCA foreground masks on unnormalized train targets
     tr_masks = []
     for i in range(tr_targets.shape[0]):
         f_np = tr_targets[i].float().numpy()
-        tr_masks.append(compute_dino_pca_mask(f_np, grid, use_mask))
+        tr_masks.append(safe_pca_mask(f_np, grid, use_mask))
 
-    # Build Teacher 16-shot normal bank + Teacher Feature-AE (full train/good)
+    # Build Teacher 16-shot normal bank + Teacher Feature-AE (full train/good, L2-normalized)
     t_bank_16 = F.normalize(
         torch.cat([tr_targets[i][tr_masks[i]].float() for i in range(min(16, len(tr_targets)))], dim=0).to(device),
         dim=1,
@@ -343,8 +355,9 @@ def evaluate_category_all_modes(dino, train_photos, test_splits: dict, cat: str,
                 x = tfm(pil)
                 xg = x.unsqueeze(0).to(device)
                 with torch.amp.autocast("cuda", dtype=torch.float16, enabled=(device.type == "cuda")):
-                    tf = F.normalize(dino.forward_features(xg)["x_norm_patchtokens"][0].float(), dim=-1)
-                m = compute_dino_pca_mask(tf.cpu().numpy(), grid, use_mask)
+                    tf_raw = dino.forward_features(xg)["x_norm_patchtokens"][0].float()
+                m = safe_pca_mask(tf_raw.cpu().numpy(), grid, use_mask)
+                tf = F.normalize(tf_raw, dim=-1)
                 gt = load_mask_bool(mask_path, size_wh)
                 cached.append({
                     "rel": f"{lbl}/{photo.name}", "is_good": (lbl == "good"),
@@ -409,8 +422,8 @@ def evaluate_category_all_modes(dino, train_photos, test_splits: dict, cat: str,
                 s_train_parts.append(sf.cpu())
             s_train_all = torch.cat(s_train_parts, dim=0)  # [N, P, 384]
 
-        # Student foreground masks reuse Student PCA (no Teacher needed at test time!)
-        s_tr_masks = [compute_dino_pca_mask(s_train_all[i].numpy(), grid, use_mask) for i in range(len(s_train_all))]
+        # Student foreground masks reuse Student PCA on unnormalized embeddings (no Teacher needed!)
+        s_tr_masks = [safe_pca_mask(s_train_all[i].numpy(), grid, use_mask) for i in range(len(s_train_all))]
         s_bank_16 = F.normalize(
             torch.cat([s_train_all[i][s_tr_masks[i]] for i in range(min(16, len(s_train_all)))], dim=0).to(device),
             dim=1,
@@ -427,8 +440,9 @@ def evaluate_category_all_modes(dino, train_photos, test_splits: dict, cat: str,
                 for it in cached:
                     xg = it["x"].unsqueeze(0).to(device)
                     with torch.amp.autocast("cuda", dtype=torch.float16, enabled=(device.type == "cuda")):
-                        sf = student(xg, grid)[0].float()
-                    sm = compute_dino_pca_mask(sf.cpu().numpy(), grid, use_mask)
+                        sf_raw = student(xg, grid)[0].float()
+                    sm = safe_pca_mask(sf_raw.cpu().numpy(), grid, use_mask)
+                    sf = F.normalize(sf_raw, dim=-1)
 
                     # Student-only 16-shot k-NN (ZERO teacher at test time!)
                     d_sk = np.zeros(sm.shape[0], dtype=np.float32)
@@ -560,10 +574,12 @@ def main():
             for tk, tv in tr_t.items():
                 train_times_acc.setdefault(tk, []).append(tv)
             t_a = cat_res["teacher_dinov2_16sh_knn"]["default"]["image_auroc"] * 100
+            r_k = cat_res["resnet18_student_only_knn"]["default"]["image_auroc"] * 100
             r_a = cat_res["resnet18_student_only_featae"]["default"]["image_auroc"] * 100
+            m_k = cat_res["mobilenetv3_student_only_knn"]["default"]["image_auroc"] * 100
             m_a = cat_res["mobilenetv3_student_only_featae"]["default"]["image_auroc"] * 100
             d_str = f" | R18-Disc={cat_res['resnet18_teacher_student_disc']['default']['image_auroc']*100:5.1f}%" if run_disc else ""
-            print(f"  [AD1 {res}px {cat:11s}] T-kNN={t_a:5.1f}% | R18-Only={r_a:5.1f}% | MB3-Only={m_a:5.1f}%{d_str}", flush=True)
+            print(f"  [AD1 {res}px {cat:11s}] T-kNN={t_a:5.1f}% | R18(kNN/AE)={r_k:5.1f}/{r_a:5.1f}% | MB3(kNN/AE)={m_k:5.1f}/{m_a:5.1f}%{d_str}", flush=True)
 
         for mk, block in per_mode.items():
             block["macro"] = {
