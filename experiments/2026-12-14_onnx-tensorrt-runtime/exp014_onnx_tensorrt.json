@@ -1,0 +1,467 @@
+{
+  "ort_version": "1.32.0",
+  "ort_providers": [
+    "TensorrtExecutionProvider",
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "tensorrt_version": "11.5.0.63",
+  "gpu_name": "NVIDIA A100-SXM4-80GB MIG 1g.10gb",
+  "benchmarks": {
+    "448": {
+      "teacher_dinov2_featae": {
+        "pytorch_cpu_4t": {
+          "p50_ms": 510.58,
+          "p95_ms": 516.76,
+          "fps_p50": 2.0
+        },
+        "pytorch_cpu_1t": {
+          "p50_ms": 960.11,
+          "p95_ms": 967.73,
+          "fps_p50": 1.0
+        },
+        "onnx_fp32_mb": 84.67,
+        "onnx_fp16_mb": 43.39,
+        "pytorch_gpu_fp32": {
+          "p50_ms": 34.3,
+          "p95_ms": 34.57,
+          "fps_p50": 29.2
+        },
+        "pytorch_gpu_fp16": {
+          "p50_ms": 7.71,
+          "p95_ms": 7.76,
+          "fps_p50": 129.7
+        },
+        "ort_cpu_4t": {
+          "p50_ms": 443.47,
+          "p95_ms": 451.49,
+          "fps_p50": 2.3,
+          "max_abs_diff": 1e-06,
+          "mean_abs_diff": 0.0,
+          "active_providers": [
+            "CPUExecutionProvider"
+          ]
+        },
+        "ort_cpu_1t": {
+          "p50_ms": 798.95,
+          "p95_ms": 802.58,
+          "fps_p50": 1.3,
+          "max_abs_diff": 1e-06,
+          "mean_abs_diff": 0.0,
+          "active_providers": [
+            "CPUExecutionProvider"
+          ]
+        },
+        "ort_gpu_fp32": {
+          "p50_ms": 23.59,
+          "p95_ms": 23.72,
+          "fps_p50": 42.4,
+          "max_abs_diff": 0.000285,
+          "mean_abs_diff": 9.1e-05,
+          "active_providers": [
+            "CUDAExecutionProvider",
+            "CPUExecutionProvider"
+          ]
+        },
+        "ort_gpu_fp16": {
+          "p50_ms": 16.62,
+          "p95_ms": 16.8,
+          "fps_p50": 60.2,
+          "max_abs_diff": 0.000923,
+          "mean_abs_diff": 0.000208,
+          "active_providers": [
+            "CUDAExecutionProvider",
+            "CPUExecutionProvider"
+          ]
+        },
+        "tensorrt_gpu_fp16": {
+          "p50_ms": 16.37,
+          "p95_ms": 16.51,
+          "fps_p50": 61.1,
+          "build_seconds": 9.8,
+          "engine_mb": 85.77,
+          "max_abs_diff": 0.000383,
+          "mean_abs_diff": 0.000118
+        }
+      },
+      "student_resnet18_featae": {
+        "pytorch_cpu_4t": {
+          "p50_ms": 87.57,
+          "p95_ms": 88.26,
+          "fps_p50": 11.4
+        },
+        "pytorch_cpu_1t": {
+          "p50_ms": 171.26,
+          "p95_ms": 172.06,
+          "fps_p50": 5.8
+        },
+        "onnx_fp32_mb": 8.86,
+        "onnx_fp16_mb": 4.44,
+        "pytorch_gpu_fp32": {
+          "p50_ms": 3.88,
+          "p95_ms": 3.89,
+          "fps_p50": 257.5
+        },
+        "pytorch_gpu_fp16": {
+          "p50_ms": 2.8,
+          "p95_ms": 2.83,
+          "fps_p50": 356.6
+        },
+        "ort_cpu_4t": {
+          "p50_ms": 62.86,
+          "p95_ms": 63.16,
+          "fps_p50": 15.9,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "active_providers": [
+            "CPUExecutionProvider"
+          ]
+        },
+        "ort_cpu_1t": {
+          "p50_ms": 125.31,
+          "p95_ms": 127.0,
+          "fps_p50": 8.0,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "active_providers": [
+            "CPUExecutionProvider"
+          ]
+        },
+        "ort_gpu_fp32": {
+          "p50_ms": 3.91,
+          "p95_ms": 3.97,
+          "fps_p50": 255.7,
+          "max_abs_diff": 0.000122,
+          "mean_abs_diff": 3.2e-05,
+          "active_providers": [
+            "CUDAExecutionProvider",
+            "CPUExecutionProvider"
+          ]
+        },
+        "ort_gpu_fp16": {
+          "p50_ms": 2.68,
+          "p95_ms": 2.72,
+          "fps_p50": 373.2,
+          "max_abs_diff": 0.000685,
+          "mean_abs_diff": 0.000239,
+          "active_providers": [
+            "CUDAExecutionProvider",
+            "CPUExecutionProvider"
+          ]
+        },
+        "tensorrt_gpu_fp16": {
+          "p50_ms": 2.08,
+          "p95_ms": 2.08,
+          "fps_p50": 481.7,
+          "build_seconds": 13.95,
+          "engine_mb": 14.77,
+          "max_abs_diff": 0.00011,
+          "mean_abs_diff": 2.7e-05
+        }
+      },
+      "student_mobilenetv3_featae": {
+        "pytorch_cpu_4t": {
+          "p50_ms": 22.93,
+          "p95_ms": 23.65,
+          "fps_p50": 43.6
+        },
+        "pytorch_cpu_1t": {
+          "p50_ms": 31.29,
+          "p95_ms": 31.9,
+          "fps_p50": 32.0
+        },
+        "onnx_fp32_mb": 1.63,
+        "onnx_fp16_mb": 0.83,
+        "pytorch_gpu_fp32": {
+          "p50_ms": 4.71,
+          "p95_ms": 4.74,
+          "fps_p50": 212.5
+        },
+        "pytorch_gpu_fp16": {
+          "p50_ms": 6.05,
+          "p95_ms": 6.18,
+          "fps_p50": 165.3
+        },
+        "ort_cpu_4t": {
+          "p50_ms": 7.64,
+          "p95_ms": 7.93,
+          "fps_p50": 130.9,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "active_providers": [
+            "CPUExecutionProvider"
+          ]
+        },
+        "ort_cpu_1t": {
+          "p50_ms": 15.96,
+          "p95_ms": 16.06,
+          "fps_p50": 62.7,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "active_providers": [
+            "CPUExecutionProvider"
+          ]
+        },
+        "ort_gpu_fp32": {
+          "p50_ms": 1.69,
+          "p95_ms": 1.72,
+          "fps_p50": 590.5,
+          "max_abs_diff": 0.000125,
+          "mean_abs_diff": 3.8e-05,
+          "active_providers": [
+            "CUDAExecutionProvider",
+            "CPUExecutionProvider"
+          ]
+        },
+        "ort_gpu_fp16": {
+          "p50_ms": 1.45,
+          "p95_ms": 1.5,
+          "fps_p50": 687.5,
+          "max_abs_diff": 0.00051,
+          "mean_abs_diff": 0.000142,
+          "active_providers": [
+            "CUDAExecutionProvider",
+            "CPUExecutionProvider"
+          ]
+        },
+        "tensorrt_gpu_fp16": {
+          "p50_ms": 0.92,
+          "p95_ms": 0.93,
+          "fps_p50": 1082.6,
+          "build_seconds": 40.52,
+          "engine_mb": 23.14,
+          "max_abs_diff": 0.000121,
+          "mean_abs_diff": 4.1e-05
+        }
+      }
+    },
+    "224": {
+      "teacher_dinov2_featae": {
+        "pytorch_cpu_4t": {
+          "p50_ms": 106.3,
+          "p95_ms": 107.39,
+          "fps_p50": 9.4
+        },
+        "pytorch_cpu_1t": {
+          "p50_ms": 190.62,
+          "p95_ms": 192.91,
+          "fps_p50": 5.2
+        },
+        "onnx_fp32_mb": 84.67,
+        "onnx_fp16_mb": 43.39,
+        "pytorch_gpu_fp32": {
+          "p50_ms": 8.73,
+          "p95_ms": 8.74,
+          "fps_p50": 114.6
+        },
+        "pytorch_gpu_fp16": {
+          "p50_ms": 6.47,
+          "p95_ms": 6.51,
+          "fps_p50": 154.7
+        },
+        "ort_cpu_4t": {
+          "p50_ms": 77.47,
+          "p95_ms": 78.47,
+          "fps_p50": 12.9,
+          "max_abs_diff": 1e-06,
+          "mean_abs_diff": 0.0,
+          "active_providers": [
+            "CPUExecutionProvider"
+          ]
+        },
+        "ort_cpu_1t": {
+          "p50_ms": 146.53,
+          "p95_ms": 147.24,
+          "fps_p50": 6.8,
+          "max_abs_diff": 1e-06,
+          "mean_abs_diff": 0.0,
+          "active_providers": [
+            "CPUExecutionProvider"
+          ]
+        },
+        "ort_gpu_fp32": {
+          "p50_ms": 5.09,
+          "p95_ms": 5.14,
+          "fps_p50": 196.5,
+          "max_abs_diff": 0.000276,
+          "mean_abs_diff": 9.9e-05,
+          "active_providers": [
+            "CUDAExecutionProvider",
+            "CPUExecutionProvider"
+          ]
+        },
+        "ort_gpu_fp16": {
+          "p50_ms": 4.12,
+          "p95_ms": 4.13,
+          "fps_p50": 242.8,
+          "max_abs_diff": 0.001458,
+          "mean_abs_diff": 0.000292,
+          "active_providers": [
+            "CUDAExecutionProvider",
+            "CPUExecutionProvider"
+          ]
+        },
+        "tensorrt_gpu_fp16": {
+          "p50_ms": 3.68,
+          "p95_ms": 3.73,
+          "fps_p50": 271.9,
+          "build_seconds": 5.67,
+          "engine_mb": 85.82,
+          "max_abs_diff": 0.000216,
+          "mean_abs_diff": 5.5e-05
+        }
+      },
+      "student_resnet18_featae": {
+        "pytorch_cpu_4t": {
+          "p50_ms": 24.02,
+          "p95_ms": 24.24,
+          "fps_p50": 41.6
+        },
+        "pytorch_cpu_1t": {
+          "p50_ms": 44.69,
+          "p95_ms": 45.05,
+          "fps_p50": 22.4
+        },
+        "onnx_fp32_mb": 8.86,
+        "onnx_fp16_mb": 4.44,
+        "pytorch_gpu_fp32": {
+          "p50_ms": 2.15,
+          "p95_ms": 2.18,
+          "fps_p50": 464.2
+        },
+        "pytorch_gpu_fp16": {
+          "p50_ms": 2.73,
+          "p95_ms": 2.87,
+          "fps_p50": 366.5
+        },
+        "ort_cpu_4t": {
+          "p50_ms": 15.32,
+          "p95_ms": 15.95,
+          "fps_p50": 65.3,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "active_providers": [
+            "CPUExecutionProvider"
+          ]
+        },
+        "ort_cpu_1t": {
+          "p50_ms": 31.01,
+          "p95_ms": 31.11,
+          "fps_p50": 32.2,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "active_providers": [
+            "CPUExecutionProvider"
+          ]
+        },
+        "ort_gpu_fp32": {
+          "p50_ms": 1.73,
+          "p95_ms": 1.76,
+          "fps_p50": 578.9,
+          "max_abs_diff": 9.2e-05,
+          "mean_abs_diff": 3.2e-05,
+          "active_providers": [
+            "CUDAExecutionProvider",
+            "CPUExecutionProvider"
+          ]
+        },
+        "ort_gpu_fp16": {
+          "p50_ms": 1.36,
+          "p95_ms": 1.39,
+          "fps_p50": 735.0,
+          "max_abs_diff": 0.000605,
+          "mean_abs_diff": 0.000259,
+          "active_providers": [
+            "CUDAExecutionProvider",
+            "CPUExecutionProvider"
+          ]
+        },
+        "tensorrt_gpu_fp16": {
+          "p50_ms": 0.88,
+          "p95_ms": 0.9,
+          "fps_p50": 1140.3,
+          "build_seconds": 11.94,
+          "engine_mb": 12.95,
+          "max_abs_diff": 0.000112,
+          "mean_abs_diff": 2.8e-05
+        }
+      },
+      "student_mobilenetv3_featae": {
+        "pytorch_cpu_4t": {
+          "p50_ms": 10.5,
+          "p95_ms": 10.74,
+          "fps_p50": 95.2
+        },
+        "pytorch_cpu_1t": {
+          "p50_ms": 10.01,
+          "p95_ms": 10.25,
+          "fps_p50": 99.9
+        },
+        "onnx_fp32_mb": 1.63,
+        "onnx_fp16_mb": 0.83,
+        "pytorch_gpu_fp32": {
+          "p50_ms": 4.71,
+          "p95_ms": 4.8,
+          "fps_p50": 212.1
+        },
+        "pytorch_gpu_fp16": {
+          "p50_ms": 6.08,
+          "p95_ms": 6.17,
+          "fps_p50": 164.4
+        },
+        "ort_cpu_4t": {
+          "p50_ms": 1.98,
+          "p95_ms": 2.01,
+          "fps_p50": 504.4,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "active_providers": [
+            "CPUExecutionProvider"
+          ]
+        },
+        "ort_cpu_1t": {
+          "p50_ms": 3.41,
+          "p95_ms": 3.42,
+          "fps_p50": 293.2,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "active_providers": [
+            "CPUExecutionProvider"
+          ]
+        },
+        "ort_gpu_fp32": {
+          "p50_ms": 1.09,
+          "p95_ms": 1.14,
+          "fps_p50": 919.3,
+          "max_abs_diff": 0.000106,
+          "mean_abs_diff": 3.1e-05,
+          "active_providers": [
+            "CUDAExecutionProvider",
+            "CPUExecutionProvider"
+          ]
+        },
+        "ort_gpu_fp16": {
+          "p50_ms": 1.19,
+          "p95_ms": 1.21,
+          "fps_p50": 837.8,
+          "max_abs_diff": 0.000435,
+          "mean_abs_diff": 0.000143,
+          "active_providers": [
+            "CUDAExecutionProvider",
+            "CPUExecutionProvider"
+          ]
+        },
+        "tensorrt_gpu_fp16": {
+          "p50_ms": 0.56,
+          "p95_ms": 0.56,
+          "fps_p50": 1790.6,
+          "build_seconds": 39.46,
+          "engine_mb": 7.81,
+          "max_abs_diff": 0.000106,
+          "mean_abs_diff": 4e-05
+        }
+      }
+    }
+  },
+  "total_seconds": 244.3
+}
