@@ -58,6 +58,7 @@ case $EXP in
   exp019)  # MVTec AD 2 leaderboard: select config on test_public, export baseline + best for test_private(_mixed)
     get_ad2; python exp019_ad2_leaderboard.py select $D/mvtec_ad_2 "$OUT"
     BEST=$(cat "$OUT/DONE_select")
+    [[ -n ${SELECT_ONLY:-} ]] && { echo "SELECT_ONLY set: skipping export (best=$BEST)"; touch "$OUT/ALL_DONE"; exit 0; }
     for CFG in baseline4_448 $BEST; do
       [[ -f "$OUT/DONE_export_$CFG" ]] && continue
       python exp019_ad2_leaderboard.py export $D/mvtec_ad_2 /content/sub --config $CFG
