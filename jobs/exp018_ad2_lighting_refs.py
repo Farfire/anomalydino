@@ -81,7 +81,7 @@ def main():
                     bank = build_normal_bank(dino, tfm, train[seed * 4:(seed + 1) * 4] + lit, False, dev, rotate=True)
                     vs = [s for s, _ in score_set(val, bank)]
                     thr = float(np.mean(vs) + 3 * np.std(vs))
-                    ev = [(i, y) for i, y in its if scene_id(i["path"]) not in excl]
+                    ev = [(i, y) for i, y in its if not (y == 0 and scene_id(i["path"]) in excl)]  # drop only the lit goods' scenes
                     sc = score_set([i for i, _ in ev], bank)
                     labels = [y for _, y in ev]
                     m = evaluate([dists2map(d.reshape(i["grid"]), i["size_wh"]) for (_, d), (i, _) in zip(sc, ev)],

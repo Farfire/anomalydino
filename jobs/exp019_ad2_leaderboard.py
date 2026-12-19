@@ -85,7 +85,7 @@ def select(a, dino, dev):
                 maps, scores, labels, gts = [], [], [], []
                 for lt in AD2_LIGHTINGS:
                     for p, lab, mp in list_split(a.root, "ad2", cat, lt)["test"]:
-                        if scene_id(p) in excl:
+                        if lab == "bad" and scene_id(p) in excl:  # good/bad folders reuse numbers: only drop setup defect scenes
                             continue
                         s, m, g = sc(p, mp, keep_gt=True)
                         maps.append(m); scores.append(s); labels.append(int(lab == "bad")); gts.append(g)
