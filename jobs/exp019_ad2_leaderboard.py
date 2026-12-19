@@ -69,12 +69,16 @@ def seg_f1(maps, gts, thr):
     return 2 * tp / max(2 * tp + fp + fn, 1)
 
 
+def cfg_seeds(a, cfg):  # 896 px costs ~5x per seed: run it on the first seed only (time budget, 2026-12-19)
+    return a.seeds[:1] if CONFIGS[cfg][0] >= 896 else a.seeds
+
+
 def select(a, dino, dev):
     ck = a.out / "exp019_select.json"
     res = load_ckpt(ck) or {"configs": {k: list(v) for k, v in CONFIGS.items()}, "categories": {}}
     for cat in categories("ad2"):
         for cfg in CONFIGS:
-            for seed in a.seeds:
+            for seed in cfg_seeds(a, cfg):
                 key = f"{cfg}/{seed}"
                 if key in res["categories"].get(cat, {}):
                     continue
@@ -101,7 +105,7 @@ def select(a, dino, dev):
     res["summary"] = {}
     for cfg in CONFIGS:
         per = [macro({c: res["categories"][c][f"{cfg}/{s}"] for c in categories("ad2")},
-                     keys=("image_auroc", "seg_AUPRO@0.05", "seg_AUPRO@0.3", "seg_F1", "seg_F1_valthr")) for s in a.seeds]
+                     keys=("image_auroc", "seg_AUPRO@0.05", "seg_AUPRO@0.3", "seg_F1", "seg_F1_valthr")) for s in cfg_seeds(a, cfg)]
         res["summary"][cfg] = {m: {"mean": float(np.mean([p[m] for p in per])), "std": float(np.std([p[m] for p in per]))}
                                for m in per[0]}
     best = max(CONFIGS, key=lambda c: res["summary"][c]["seg_AUPRO@0.05"]["mean"])
