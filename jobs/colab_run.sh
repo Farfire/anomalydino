@@ -9,9 +9,16 @@ echo "$EXP commit $(cat "$REPO/COMMIT" 2>/dev/null || git -C "$REPO" rev-parse -
 
 get_mvtec() {
   [[ -d $D/mvtec_ad/zipper/ground_truth ]] && return
-  wget -c -q -O $D/mvtec.tar.xz "https://www.mydrive.ch/shares/38536/3830184030e49fe74747669442f0f282/download/420938113-1629952094/mvtec_anomaly_detection.tar.xz"
-  echo "cf4313b13603bec67abb49ca959488f7eedce2a9f7795ec54446c649ac98cd3d  $D/mvtec.tar.xz" | sha256sum -c -
-  mkdir -p $D/mvtec_ad && tar -xJf $D/mvtec.tar.xz -C $D/mvtec_ad && rm $D/mvtec.tar.xz
+  # Official mydrive.ch link returns 404 since Dec 2026: use a public HF mirror, then verify every PNG
+  # against the md5 manifest of Fabian's official local copy (6,612 PNGs, aggregate hash below).
+  wget -c -q -O $D/mvtec.zip https://huggingface.co/datasets/hdtech/mvtech_anomaly_detection/resolve/main/mvtech_anomaly_detection.zip
+  echo "87408b1aa72cc1c99d490315a7629fe9634ffca8524207f866bed07a7fa1d42f  $D/mvtec.zip" | sha256sum -c -
+  mkdir -p $D/mvx && unzip -q $D/mvtec.zip -d $D/mvx && rm $D/mvtec.zip
+  local GT; GT=$(find $D/mvx -type d -path "*/zipper/ground_truth" -not -path "*__MACOSX*" | head -1)
+  mv "$(dirname "$(dirname "$GT")")" $D/mvtec_ad
+  local H; H=$(cd $D/mvtec_ad && find . -name "*.png" | sed 's|^\./||' | LC_ALL=C sort | while read -r f; do echo "$f $(md5sum "$f" | cut -d' ' -f1)"; done | sha256sum | cut -d' ' -f1)
+  [[ $H == 315558702695164287f824ffa9d135dcadb1ca832a26a8bf4690eecbf098412f ]] || { echo "MVTec PNG manifest mismatch: $H"; exit 3; }
+  echo "MVTec AD mirror verified (PNG manifest matches official copy)" | tee -a "$OUT/run_info.txt"
 }
 get_visa() {
   [[ -d $D/VisA_pytorch/1cls/pipe_fryum/ground_truth ]] && return
