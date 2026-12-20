@@ -9,7 +9,7 @@
 
 | Hypothesis | Verdict |
 |---|---|
-| Official AnomalyDINO detection improves steadily with shots on VisA | ✅ Supported: image AUROC 85.6 (1 shot) → 93.8 (16 shots) |
+| Official AnomalyDINO detection reproduces the paper on VisA | ✅ Exact match at every shot count: 85.6 / 88.3 / 91.2 / 92.5 / 93.8 image AUROC (paper target from `PROJECT_ROADMAP.md`) |
 | Our own 16-shot implementation matches the official code | ✅ Supported: 93.4 vs 93.8 image AUROC (our split removes 4 setup defects per category) |
 | Dual memory (α = 0.25, 4 defect shots, from EXP-010) transfers to VisA without re-tuning | ✅ Supported: +2.2 pp image AUROC (95.6 vs 93.4), +1.8 pp AU-PRO 5% |
 | Feature-AE (no memory bank, EXP-012 recipe) matches k-NN on VisA | ✅ Supported: 94.1 vs 93.4 image AUROC, identical AU-PRO 30% (93.6) |
@@ -47,7 +47,7 @@
 | 8 | 92.5 ± 0.1 | 92.9 | 88.6 | 207.1 |
 | 16 | 93.8 ± 0.0 | 94.3 | 89.9 | 317.4 |
 
-Inference times include the k-NN search on CPU (`--faiss_on_cpu`), so they grow with the bank size; they are not comparable to GPU timings. I have not yet checked these numbers against the paper's VisA table.
+Inference times include the k-NN search on CPU (`--faiss_on_cpu`), so they grow with the bank size; they are not comparable to GPU timings. The image AUROC values match the paper targets listed in `PROJECT_ROADMAP.md` (85.6 / 88.3 / 91.2 / 92.5 / 93.8) to one decimal.
 
 ### Part B: frozen extensions on VisA (16 normal shots, mean over 12 categories, 3 seeds, %)
 
@@ -83,12 +83,11 @@ Per category at 1 shot (fused tuned minus DINO only, image AUROC): `candle` +7.4
 
 ## Conclusion
 
-The official AnomalyDINO VisA results reproduce cleanly on an A100. Both of our MVTec extensions generalize to a new dataset with no re-tuning: dual memory is the best detector (+2.2 pp image AUROC, +1.8 pp AU-PRO 5%), and the Feature-AE matches k-NN without a memory bank. WinCLIP fusion is only worth it at 1 shot.
+The official AnomalyDINO VisA results reproduce exactly (to one decimal, all 5 shot counts). Both of our MVTec extensions generalize to a new dataset with no re-tuning: dual memory is the best detector (+2.2 pp image AUROC, +1.8 pp AU-PRO 5%), and the Feature-AE matches k-NN without a memory bank. WinCLIP fusion is only worth it at 1 shot.
 
 ## Next steps
 
-1. Compare Part A against the AnomalyDINO paper's VisA table and note any gap.
-2. Combine dual memory and Feature-AE (AE score as the normal-side distance) on VisA and MVTec AD 2.
+1. Combine dual memory and Feature-AE (AE score as the normal-side distance) on VisA and MVTec AD 2.
 
 ## Files
 

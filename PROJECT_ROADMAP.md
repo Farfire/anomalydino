@@ -9,8 +9,8 @@ Goal: get an official score on the hidden `test_private` / `test_private_mixed` 
 
 | Step | Status | Evidence |
 |---|---|---|
-| Pick the best frozen configuration on `test_public` (4 refs 448 px vs dual memory 16 refs at 448 and 896 px), threshold = mean + 3 std of validation normal pixel scores | 🔄 | EXP-019 script `jobs/exp019_ad2_leaderboard.py` |
-| Export float16 TIFF anomaly maps + binarized maps for baseline and best configuration | 🔄 | EXP-019 |
+| Pick the best frozen configuration on `test_public` (4 refs 448 px vs dual memory 16 refs at 448 and 896 px), threshold = mean + 3 std of validation normal pixel scores | ✅ | [EXP-019](experiments/2026-12-19_ad2-leaderboard-config-select/REPORT.md): `dual16_448` selected (AU-PRO 5% 45.4 vs 39.9 baseline) |
+| Export float16 TIFF anomaly maps + binarized maps for baseline and best configuration | ⏳ | EXP-019 export (needs Drive in Colab or the DGX) |
 | Validate the format with the official MVTec AD 2 utilities, then upload (2 uploads per 7 days) | ⏳ | benchmark.mvtec.com |
 | Study the top leaderboard entries and their methods; list what transfers to a frozen few-shot pipeline | ⏳ | to be written in the EXP-019 report |
 
@@ -32,7 +32,7 @@ Goal: get an official score on the hidden `test_private` / `test_private_mixed` 
 | 0 references, batched zero-shot | ✅ | 94.2% AUROC / 91.6% PRO | [EXP-005](experiments/2026-12-12_mvtec-ad-dinov2-vs-winclip-shots/REPORT.md) |
 | Text prompts only (WinCLIP generic vs specific) | ✅ | generic better; specific −7.2 AUROC / −13.1 PRO | [EXP-004](experiments/2026-12-12_mvtec-ad-winclip-prompts/REPORT.md) |
 | 16 normal + 1 or 4 defect references (dual memory) | ✅ | 98.17 → 99.14% AUROC, PRO 92.96 → 94.82% | [EXP-010](experiments/2026-12-13_dual-memory-normal-defect/REPORT.md) |
-| References taken under the new lighting (1/2/4) | 🔄 | EXP-018 | |
+| References taken under the new lighting (1/2/4) | ✅ | [EXP-018](experiments/2026-12-19_ad2-lighting-threshold-refs/REPORT.md): +4 lit refs, AUROC 60.2 → 67.1, false alarms 18.5% → 7.0% | |
 
 ## 3. Scoring (how distances become a score)
 
@@ -40,9 +40,9 @@ Goal: get an official score on the hidden `test_private` / `test_private_mixed` 
 |---|---|---|---|
 | Top 1% patch distance (reference) | ✅ | | [EXP-001](experiments/2026-12-07_mvtec-1shot-reproduction/REPORT.md) |
 | Dual-memory score (formula below) | ✅ | α = 0.25 chosen post hoc (leakage caveat) | [EXP-010](experiments/2026-12-13_dual-memory-normal-defect/REPORT.md) |
-| WinCLIP + AnomalyDINO score fusion (z-normalized on normal images) | 🔄 | EXP-015 | |
-| Memory-bank compression: e-means vs k-means vs random vs greedy coreset | 🔄 | EXP-017 part B | |
-| Fixed threshold: false-alarm and miss counts per lighting | 🔄 | EXP-018 part A | |
+| WinCLIP + AnomalyDINO score fusion (z-normalized on normal images) | ✅ | [EXP-015](experiments/2026-12-19_winclip-anomalydino-fusion/REPORT.md): +0.3 pp MVTec AD, +1.9 pp MVTec AD 2 image AUROC; no AU-PRO gain | |
+| Memory-bank compression: e-means vs k-means vs random vs greedy coreset | ✅ | [EXP-017](experiments/2026-12-19_emeans-vs-kmeans/REPORT.md): e-means 1% bank 97.37 AUROC / 75.01 AU-PRO 5% (full 98.17 / 76.07) | |
+| Fixed threshold: false-alarm and miss counts per lighting | ✅ | [EXP-018](experiments/2026-12-19_ad2-lighting-threshold-refs/REPORT.md): 19–24% false alarms under `shift_*` | |
 
 Dual-memory score used in EXP-010:
 
@@ -74,7 +74,7 @@ A patch scores high when it is far from normal patches and close to known defect
 |---|---|---|---|
 | MVTec AD (15 categories) | ✅ | reproduction matches the paper | [EXP-001](experiments/2026-12-07_mvtec-1shot-reproduction/REPORT.md) |
 | MVTec AD 2, 6 lighting conditions (`test_public`) | ✅ | lighting costs 0–4 points | [EXP-002](experiments/2026-12-09_mvtec-ad2-shots-lighting/REPORT.md) |
-| VisA (12 categories), 1–16 shots × 3 seeds + frozen extensions | 🔄 | EXP-016; paper target at 448 px: 85.6 / 88.3 / 91.2 / 92.5 / 93.8 | |
+| VisA (12 categories), 1–16 shots × 3 seeds + frozen extensions | ✅ | [EXP-016](experiments/2026-12-20_visa-reproduction-extensions/REPORT.md): exact match 85.6 / 88.3 / 91.2 / 92.5 / 93.8; dual memory 95.6, Feature-AE 94.1 | |
 | MVTec AD 2 hidden test set (leaderboard) | 🔄 | see URGENT section | |
 
 ## 6. Defect understanding (beyond normal vs defective)
@@ -82,7 +82,7 @@ A patch scores high when it is far from normal patches and close to known defect
 | Variant | Status | Result | Report |
 |---|---|---|---|
 | Defect-type clustering (k-means, GMM, hierarchical, HDBSCAN) | ✅ | k-means 0.68 NMI / 0.56 ARI | [EXP-011](experiments/2026-12-13_defect-clustering-classification-2d/REPORT.md) |
-| e-means (Meta FAIR, Faiss ≥ 1.16) vs k-means, 5 seeds | 🔄 | EXP-017 part A | |
+| e-means (Meta FAIR, Faiss ≥ 1.16) vs k-means, 5 seeds | ✅ | [EXP-017](experiments/2026-12-19_emeans-vs-kmeans/REPORT.md): sklearn k-means ARI 0.570 > e-means 0.535 > faiss k-means 0.459 | |
 | Defect-type classification (4-shot cosine, logistic regression) | ✅ | 76.4% / 86.7% macro-F1 | [EXP-011](experiments/2026-12-13_defect-clustering-classification-2d/REPORT.md) |
 | Classifier under unseen lighting | ⏳ | | |
 
