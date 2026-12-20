@@ -1,0 +1,65 @@
+{
+    "candle": {
+        "classification_AUROC": 0.9122999999999999,
+        "classification_AP": 0.918088365292475,
+        "classification_F1": 0.8401826484018265
+    },
+    "capsules": {
+        "classification_AUROC": 0.9928333333333333,
+        "classification_AP": 0.9960575176055626,
+        "classification_F1": 0.9743589743589743
+    },
+    "cashew": {
+        "classification_AUROC": 0.9490000000000001,
+        "classification_AP": 0.9744226232430622,
+        "classification_F1": 0.9175257731958764
+    },
+    "chewinggum": {
+        "classification_AUROC": 0.992,
+        "classification_AP": 0.9962836696045653,
+        "classification_F1": 0.9751243781094527
+    },
+    "fryum": {
+        "classification_AUROC": 0.9836,
+        "classification_AP": 0.9928469999072833,
+        "classification_F1": 0.97
+    },
+    "macaroni1": {
+        "classification_AUROC": 0.8855000000000002,
+        "classification_AP": 0.8999812519597057,
+        "classification_F1": 0.8181818181818182
+    },
+    "macaroni2": {
+        "classification_AUROC": 0.7150000000000001,
+        "classification_AP": 0.659649742011602,
+        "classification_F1": 0.7413127413127413
+    },
+    "pcb1": {
+        "classification_AUROC": 0.9209,
+        "classification_AP": 0.9236005398425117,
+        "classification_F1": 0.8529411764705882
+    },
+    "pcb2": {
+        "classification_AUROC": 0.8923000000000001,
+        "classification_AP": 0.9121682184592985,
+        "classification_F1": 0.8121827411167513
+    },
+    "pcb3": {
+        "classification_AUROC": 0.9333663366336633,
+        "classification_AP": 0.9340146890940969,
+        "classification_F1": 0.8611111111111112
+    },
+    "pcb4": {
+        "classification_AUROC": 0.964950495049505,
+        "classification_AP": 0.944908706685703,
+        "classification_F1": 0.9326923076923077
+    },
+    "pipe_fryum": {
+        "classification_AUROC": 0.9812,
+        "classification_AP": 0.9903914879551412,
+        "classification_F1": 0.9519230769230769
+    },
+    "mean_classification_au_roc": 0.9269125137513751,
+    "mean_classification_ap": 0.928534484305084,
+    "mean_classification_f1": 0.8872947289062104
+}
