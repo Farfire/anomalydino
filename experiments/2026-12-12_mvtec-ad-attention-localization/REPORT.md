@@ -99,4 +99,4 @@ Self-attention maps are **not** reliable anomaly maps: on objects they highlight
 - OpenCLIP layer diagnosis figures: [leather](openclip_attn_diagnosis_leather_cut_011.png), [screw](openclip_attn_diagnosis_screw_scratch_head_015.png)
 - All 15 individual 6-panel figures (git-ignored): `results/mvtec-study-13611/panels_attention/`
 - [Runner script](../../jobs/mvtec_study.py) (Part 3) and [revised visuals script](../../jobs/mvtec_visuals_and_sam_tune.py) (Part A)
-- [Chronological index](../../EXPERIMENTS.md)
+- [Chronological index](../../HISTORY.md)

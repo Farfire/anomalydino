@@ -75,4 +75,4 @@ Per-category SAM ViT-B tuning substantially improves binary defect segmentation 
 - Held-out visual sheets: [tile](sam_tuned_tile.jpg), [screw](sam_tuned_screw.jpg), [leather](sam_tuned_leather.jpg), [bottle](sam_tuned_bottle.jpg), [grid](sam_tuned_grid.jpg)
 - [Runner script](../../jobs/mvtec_visuals_and_sam_tune.py) (Part B)
 - [Previous full-dataset soft-modulation study (EXP-007)](../2026-12-12_mvtec-ad-sam-refinement/REPORT.md)
-- [Chronological index](../../EXPERIMENTS.md)
+- [Chronological index](../../HISTORY.md)

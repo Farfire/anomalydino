@@ -97,4 +97,4 @@ On all 15 original MVTec AD categories, our compact zero-shot WinCLIP pilot scor
 - [Comparison figure](mvtec-winclip-comparison.png)
 - [Local raw outputs and 1,725 score maps](../../results/mvtec-winclip-colab/output/) (git-ignored)
 - [Driver](../../jobs/ad2_winclip.py), [DGX fallback script](../../jobs/mvtec_winclip.sbatch), and [streaming evaluator](../../jobs/ad2_eval_stream.py)
-- [Chronological index](../../EXPERIMENTS.md)
+- [Chronological index](../../HISTORY.md)

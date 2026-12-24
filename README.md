@@ -6,7 +6,7 @@ The project compares frozen **DINOv2** patch embeddings against a small normal r
 
 ## Key results
 
-All experiments are logged with full hardware, runtime, and per-category tables in [`EXPERIMENTS.md`](EXPERIMENTS.md).
+All experiments are logged with full hardware, runtime, and per-category tables in [`HISTORY.md`](HISTORY.md).
 
 | ID | Experiment | Headline result | Report |
 |---|---|---|---|
@@ -27,7 +27,7 @@ All experiments are logged with full hardware, runtime, and per-category tables 
 
 ## Repository layout
 
-- [`EXPERIMENTS.md`](EXPERIMENTS.md): full chronological experiment index and summary table.
+- [`HISTORY.md`](HISTORY.md): full chronological experiment index and summary table.
 - [`PROJECT_ROADMAP.md`](PROJECT_ROADMAP.md): question-led research roadmap and planned extensions.
 - [`MVTEC_AD_OVERVIEW.md`](MVTEC_AD_OVERVIEW.md): dataset statistics, defect-size distribution in DINOv2 patches, and audit findings.
 - `experiments/`: dated experiment folders, each containing a `REPORT.md`, compact tables, and figures.

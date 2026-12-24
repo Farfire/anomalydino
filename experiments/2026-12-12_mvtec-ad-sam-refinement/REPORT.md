@@ -121,4 +121,4 @@ Hotspot-prompted SAM ViT-B soft modulation (`amap * (0.5 + 0.5 * P_sam)`) is a v
 - [Per-category gains chart](sam_refinement_gains.png) and [4-category visual showcase](sam_showcase.jpg)
 - All 30 individual 5-panel figures (git-ignored): `results/mvtec-study-13611/panels_sam/`
 - [Runner script](../../jobs/mvtec_study.py) (Part 4)
-- [Chronological index](../../EXPERIMENTS.md)
+- [Chronological index](../../HISTORY.md)

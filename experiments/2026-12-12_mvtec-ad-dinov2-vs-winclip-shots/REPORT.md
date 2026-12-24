@@ -114,4 +114,4 @@ On MVTec AD, AnomalyDINO (DINOv2-S/14) beats WinCLIP / WinCLIP+ at every shot co
 - [Shot scaling figure](shots_auroc_pro_curves.png) and [speed vs accuracy figure](speed_vs_accuracy.png)
 - [Runner script](../../jobs/mvtec_study.py), [Slurm job](../../jobs/mvtec_study.sbatch), and [Colab launcher](../../jobs/run_mvtec_study_colab.sh)
 - Raw job outputs (git-ignored): `results/mvtec-study-13611/` (Mac) and `~/anomalydino/results/mvtec-study-13611/` (DGX HOME)
-- [Chronological index](../../EXPERIMENTS.md)
+- [Chronological index](../../HISTORY.md)

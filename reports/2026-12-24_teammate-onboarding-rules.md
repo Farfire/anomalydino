@@ -16,3 +16,8 @@
 **Limits:** the test ran on Fabian's Mac with their global rules blocked in the second run, not on Timothée's computer. It checked the agent's stated plan, not a real push.
 
 **Still needed:** Timothée must be added as a GitHub collaborator before they can push.
+
+## Follow-up, same day
+
+- **One log:** `EXPERIMENTS.md` was renamed to `HISTORY.md`, and the short `HISTORY.md` created earlier was merged into it.
+- **Pull requests:** `main` is protected on GitHub. Teammates push branches and open pull requests; Fabian must approve before a merge. Repository admins (only Fabian) can still push directly. This replaces the "`main`, pull with rebase first" row above for teammates.

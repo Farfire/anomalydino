@@ -162,4 +162,4 @@ In plain words: a patch is normal if it has many close look-alikes in the other 
 | This report, tables, figure | `experiments/2026-12-07_mvtec-1shot-reproduction/` (in git) |
 | Raw outputs (metrics JSON, per-image CSV, anomaly maps), git-ignored | Mac `results/mvtec-1shot-12971/` (437 MB, 11,017 files) and `results/mvtec-1shot-12972/`; DGX `~/anomalydino/results/<run>/` |
 | Scripts | [`scripts/summarize_mvtec_pro.py`](../../scripts/summarize_mvtec_pro.py), [`scripts/summarize_mvtec_auroc.py`](../../scripts/summarize_mvtec_auroc.py), [`scripts/plot_resolution_gain.py`](../../scripts/plot_resolution_gain.py) |
-| Chronological log | [`EXPERIMENTS.md`](../../EXPERIMENTS.md), entries from 2026-12-06 11:07 to 2026-12-07 13:20 |
+| Chronological log | [`HISTORY.md`](../../HISTORY.md), entries from 2026-12-06 11:07 to 2026-12-07 13:20 |

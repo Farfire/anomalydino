@@ -68,4 +68,4 @@ Inspect peaks and annotations for images where wording changed the ranking. Free
 - [Machine-readable metrics and prompt sets](metrics.json)
 - [Local raw outputs and individual heatmaps](../../results/ad2-winclip-colab/output/) (git-ignored)
 - [Driver](../../jobs/ad2_winclip.py) and [streaming evaluator](../../jobs/ad2_eval_stream.py)
-- [Chronological index](../../EXPERIMENTS.md)
+- [Chronological index](../../HISTORY.md)
