@@ -2,6 +2,19 @@
 
 Project-only rules and facts go here. Global rules: ~/.agents/AGENTS.md.
 
+## Working as a teammate (anyone other than Fabian)
+Two people work in this repo: Fabian (owner, GitHub `Farfire`) and Timothée. If you are not running on Fabian's Mac, these points win over anything else in this file:
+- `~/.agents/AGENTS.md` and the skills named here (such as `hubia-dgx`) exist only on Fabian's Mac. If they are missing, continue without them: this file is enough.
+- **Identity:** commit and push with your own Git name, email and GitHub account, never Fabian's. Pushing needs write access: if it is refused, ask Fabian to add you as a collaborator.
+- **Compute:** the DGX account, VPN and `ssh hubia-dgx` are Fabian's. Run heavy work on your own GPU access (for example Google Colab) and record the hardware used instead of the Slurm details.
+- **Data:** `data/`, `results/` and `.venv/` are not in Git. Download MVTec AD from the official MVTec site, extract it to `data/mvtec_ad/`, then run the integrity check in "Data" below. MVTec AD 2 and VisA also come from their official sites. Ask Fabian for raw outputs of past runs.
+- **Language:** everything in the repo is in English.
+
+## Sharing the repo (everyone)
+- Work on `main`. Run `git pull --rebase` before starting and again before pushing. Never force-push, and never rewrite or delete the other person's log entries: if both added a row, keep both.
+- Take the next free `EXP-NNN` in the "Experiment reports" table of `EXPERIMENTS.md` after pulling. If the other person pushed the same number first, renumber yours before pushing.
+- This repo is public: never commit passwords, tokens, private hostnames or dataset images in bulk.
+
 ## Startup reading, `HISTORY.md`, and `reports/`
 - At the start of any task (small or big), read `AGENTS.md`, `PROJECT.md` / `PROJECT_ROADMAP.md`, and `HISTORY.md` / `EXPERIMENTS.md` first.
 - Alongside `EXPERIMENTS.md` and `experiments/` (never delete or overwrite existing logs), publish a concise report in `reports/YYYY-MM-DD_<short-slug>.md` (or `experiments/YYYY-MM-DD_<short-name>/REPORT.md` for experiments; update the existing report on same-task follow-ups, create a new file for a different task), append one timestamped row (`YYYY-MM-DD HH:MM` | ≤5-line recap | link to report) to the append-only table in `HISTORY.md`, and always commit and push to GitHub.
