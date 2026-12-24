@@ -2,6 +2,10 @@
 
 Project-only rules and facts go here. Global rules: ~/.agents/AGENTS.md.
 
+## Startup reading, `HISTORY.md`, and `reports/`
+- At the start of any task (small or big), read `AGENTS.md`, `PROJECT.md` / `PROJECT_ROADMAP.md`, and `HISTORY.md` / `EXPERIMENTS.md` first.
+- Alongside `EXPERIMENTS.md` and `experiments/` (never delete or overwrite existing logs), publish a concise report in `reports/YYYY-MM-DD_<short-slug>.md` (or `experiments/YYYY-MM-DD_<short-name>/REPORT.md` for experiments; update the existing report on same-task follow-ups, create a new file for a different task), append one timestamped row (`YYYY-MM-DD HH:MM` | ≤5-line recap | link to report) to the append-only table in `HISTORY.md`, and always commit and push to GitHub.
+
 ## Reference material
 - `AnomalyDINO-visual-project-brief-EN.pdf` is the visual project brief supplied by Fabian; consult it for project framing and distinguish planned extensions from completed results.
 
