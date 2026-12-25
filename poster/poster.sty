@@ -5,7 +5,7 @@
 \RequirePackage[paperwidth=594mm,paperheight=841mm,margin=0mm]{geometry}
 \RequirePackage{lmodern}                             % scalable math fonts
 \RequirePackage[sfdefault,lining]{FiraSans}
-\RequirePackage{amsmath,graphicx,tikz,qrcode,microtype}
+\RequirePackage{amsmath,graphicx,tikz,qrcode,microtype,fontawesome5}
 \usetikzlibrary{arrows.meta}
 \graphicspath{{figures/}{../figures/}}
 \pagestyle{empty}
@@ -65,3 +65,18 @@
   \at[right]{440}{805}{102}{\fs{23}\color{#1}Code and\\all results}
   \fill[white] (546,796) rectangle (574,824);
   \node[anchor=north west,inner sep=0] at (547,797) {\qrcode[height=26mm]{\repourl}};}
+
+% ------------------------------------------------------------ used from version 2 on
+\definecolor{cgood}{HTML}{868E96}\definecolor{ccrack}{HTML}{E8590C}\definecolor{ccut}{HTML}{1C7ED6}\definecolor{chole}{HTML}{2B8A3E}\definecolor{cprint}{HTML}{C2255C}
+% \bigq, \smallq {x}{y}{w}{text colour}{accent colour}{question}{technologies}; \lab{x}{y}{w}{centred bold label}
+\newcommand{\bigq}[7]{\at{#1}{#2}{#3}{{\fs{48}\bfseries\color{#4}#6\par}\vspace{-1mm}{\fs{25}\bfseries\color{#5}#7\par}}}
+\newcommand{\smallq}[7]{\at{#1}{#2}{#3}{{\fs{33}\bfseries\color{#4}#6\par}\vspace{-.5mm}{\fs{22}\bfseries\color{#5}#7\par}}}
+\newcommand{\smallqq}[7]{\at{#1}{#2}{#3}{{\fs{29}\bfseries\color{#4}#6\par}\vspace{-.5mm}{\fs{22}\bfseries\color{#5}#7\par}}}
+\newcommand{\lab}[4]{\at[center]{#1}{#2}{#3}{\fs{22}\bfseries#4}}
+\newcommand{\txt}[5][ink]{\at{#2}{#3}{#4}{\fs{24}\color{#1}#5}}
+\newenvironment{block}[2]{\begin{scope}[shift={(#1,#2)}]}{\end{scope}}
+\newcommand{\footgit}{%
+  \img{22}{800}{26}{logo_centralesupelec.png}
+  \at{58}{799}{410}{\fs{22}\color{ink}\textbf{Models:} DINOv2, Segment Anything (SAM), WinCLIP+.\\\textbf{Datasets:} MVTec AD, MVTec AD 2, VisA.\\Photos: MVTec AD and MVTec AD 2.}
+  \at[right]{420}{803}{120}{{\fs{44}\color{ink}\faGithub\par}\vspace{-3mm}{\fs{24}\bfseries\color{ink}GitHub project\par}}
+  \node[anchor=north west,inner sep=0] at (546,798) {\qrcode[height=26mm]{\repourl}};}

@@ -133,15 +133,44 @@ def tiny():
         print(cat, num, f"{100 * len(xs) / im[..., 0].size:.3f}% of the photo")
 
 
-def poster_dots(meta, X):
+def extras():
+    """Open zipper close-up, photos with the patch grid, WinCLIP map from text only."""
+    key, box = "zipper/split_teeth/004", (slice(0, 424), slice(300, 724))
+    for name, im in [("photo", mf.photo(key)), ("map", mf.heat(key, 1024))]:
+        mf.save(f"zip_{name}.jpg", cv2.resize(im[box].copy(), (700, 700), interpolation=cv2.INTER_CUBIC))
+    for name in ["1", "2"]:
+        im = np.asarray(Image.open(mf.OUT / f"step_bottle_{name}.jpg")).copy()
+        for i in range(0, 701, 50):     # coarser than the real 48 x 48 patches, so that it reads from afar
+            im[:, max(i - 1, 0):i + 1] = im[max(i - 1, 0):i + 1] = 255
+        mf.save(f"grid_{name}.jpg", im)
+    mf.save("cmp_leather_text.jpg", tile(mf.EXP / "2026-12-12_mvtec-ad-attention-localization/compare_leather_cut_011.png", 252, 955))
+
+
+def shots():
+    """Image AUROC against the number of good photos (comparison and MVTec AD 2 reports)."""
+    fig, (a, b) = plt.subplots(1, 2, figsize=(112 / 25.4, 40 / 25.4), gridspec_kw={"width_ratios": [4, 5], "wspace": .28})
+    for y, c, n, ty in [([94.2, 96.6, 97.7, 98.4], "#D9480F", "DINOv2", 99.6), ([90.4, 94.2, 95.4, 96.1], "#1C7ED6", "WinCLIP+", 89.2)]:
+        a.plot(range(4), y, "-o", color=c, lw=3, ms=8)
+        a.text(3.15, ty, n, color=c, fontsize=13, fontweight="bold", ha="right", va="bottom")
+    b.plot(range(6), [67.7, 70.0, 72.6, 71.3, 72.1, 70.9], "-o", color="#D9480F", lw=3, ms=8)
+    a.set_xticks(range(4), ["0*", "1", "4", "16"]), b.set_xticks(range(6), ["1", "2", "4", "8", "16", "32"])
+    a.set_ylim(88.5, 103), a.set_yticks([90, 95, 100]), b.set_ylim(60, 80), b.set_yticks([60, 70, 80])
+    for x, t in [(a, "MVTec AD"), (b, "MVTec AD 2")]:
+        x.set_title(t, fontsize=15, fontweight="bold", color=INK, pad=3), x.tick_params(labelsize=13, length=0, colors=INK), x.grid(axis="y", color="#CCC")
+        for sp in x.spines.values():
+            sp.set_visible(False)
+    fig.savefig(mf.OUT / "shots.pdf", bbox_inches="tight", pad_inches=.01, transparent=True), plt.close(fig)
+
+
+def poster_dots(meta, X, h=128, name="poster_dots"):
     """Hazelnut graph for the poster; colours match the photo frames in the LaTeX file."""
     sel = np.flatnonzero(meta[:, 0] == "hazelnut")
     p, y = TSNE(2, perplexity=15, init="pca", random_state=0).fit_transform(X[sel]), meta[sel, 1]
-    fig, ax = plt.subplots(figsize=(265 / 25.4, 128 / 25.4))
+    fig, ax = plt.subplots(figsize=(265 / 25.4, h / 25.4))
     for k, c in [("good", "#868E96"), ("crack", COL[0]), ("cut", COL[1]), ("hole", COL[2]), ("print", COL[3])]:
         ax.scatter(*p[y == k].T, s=330, color=c, edgecolor="white", lw=1.5)
-    ax.axis("off"), ax.margins(.03)
-    fig.savefig(mf.OUT / "poster_dots.pdf", bbox_inches="tight", pad_inches=0), plt.close(fig)
+    ax.axis("off"), ax.margins(.03, .03 if h > 100 else .08)
+    fig.savefig(mf.OUT / f"{name}.pdf", bbox_inches="tight", pad_inches=0), plt.close(fig)
 
 
 if __name__ == "__main__":
@@ -149,7 +178,7 @@ if __name__ == "__main__":
     for f in font_manager.findSystemFonts([os.environ.get("FIRA_DIR", "/usr/share/texmf/fonts/opentype")]):
         if "FiraSans-" in f:
             font_manager.fontManager.addfont(f)
-    plt.rcParams["font.family"] = ["Fira Sans", "DejaVu Sans"]
+    plt.rcParams.update({"font.family": ["Fira Sans", "DejaVu Sans"], "pdf.fonttype": 3})
     OUT.mkdir(exist_ok=True)
     z = np.load(mf.REPO / "poster/embeddings.npz")
     for s in STEPS:
@@ -161,4 +190,7 @@ if __name__ == "__main__":
     scores(z["meta"])
     comparisons()
     poster_dots(z["meta"], z["X"])
+    poster_dots(z["meta"], z["X"], 98, "dots_wide")
     tiny()
+    extras()
+    shots()

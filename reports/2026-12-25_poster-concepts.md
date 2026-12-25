@@ -1,12 +1,28 @@
-# Five posters for the deep learning session
+# Posters for the deep learning session
 
-**Recommendation: version 1.** It has the strongest picture and still shows every result, the graph of all products and the defect clustering. Files and number sources: [`poster/README.md`](../poster/README.md).
+## Current versions: v1 to v4
+
+**Recommendation: v3.** It explains the paper inside the main example and shows at once what is ours.
+
+| v1 | v2 | v3 | v4 |
+|---|---|---|---|
+| [![v1](../poster/preview/v1.jpg)](../poster/pdf/v1.pdf) | [![v2](../poster/preview/v2.jpg)](../poster/pdf/v2.pdf) | [![v3](../poster/preview/v3.jpg)](../poster/pdf/v3.pdf) | [![v4](../poster/preview/v4.jpg)](../poster/pdf/v4.pdf) |
+| Previous draft, unchanged | All fixes, paper in a corner box | All fixes, paper explained step by step in the main example | All fixes, paper in a left column, our work on the right |
+| Weak: paper only in the footer | Weak: the box comes after the method | Weak: more small text at the top | Weak: crowded, no hazelnut or metal nut pair |
+
+Changes from v1 to v2, v3 and v4: "Where" and "What shape" merged; open zipper instead of the burnt one; section on what is still difficult, with the lighting problem; WinCLIP from words; zero-shot against few-shot chart; Distillation with ONNX Runtime and TensorRT; e-means and autoencoder embeddings; dots explained; GitHub logo and small QR code.
+
+One Claude Sonnet reader played a classmate, the teacher and Fabian: v3 preferred by the first two, v2 by the third. Its main points were fixed (cut dots, small chart text, "exact outline", conditions missing beside scores); those fixes were checked by the lead agent only. Not tested on Overleaf.
+
+# Earlier versions (history, last present in commit `b30ba45`)
+
+## First five posters
+
+**Recommendation at that time: version 1.** It has the strongest picture and still shows every result, the graph of all products and the defect clustering. Files and number sources: [`poster/README.md`](../poster/README.md).
 
 | 1. Half hazelnut | 2. Spot the defect | 3. Defect map | 4. Fifteen products | 5. Four questions |
 |---|---|---|---|---|
-| [![1](../poster/preview/1_half_hazelnut.jpg)](../poster/pdf/1_half_hazelnut.pdf) | [![2](../poster/preview/2_spot_the_defect.jpg)](../poster/pdf/2_spot_the_defect.pdf) | [![3](../poster/preview/3_defect_map.jpg)](../poster/pdf/3_defect_map.pdf) | [![4](../poster/preview/4_fifteen_products.jpg)](../poster/pdf/4_fifteen_products.pdf) | [![5](../poster/preview/5_four_questions.jpg)](../poster/pdf/5_four_questions.pdf) |
-
-Click a picture for the full PDF.
+| [Poster 1](https://github.com/Farfire/anomalydino/blob/b30ba45/poster/pdf/1_half_hazelnut.pdf) | [Poster 2](https://github.com/Farfire/anomalydino/blob/b30ba45/poster/pdf/2_spot_the_defect.pdf) | [Poster 3](https://github.com/Farfire/anomalydino/blob/b30ba45/poster/pdf/3_defect_map.pdf) | [Poster 4](https://github.com/Farfire/anomalydino/blob/b30ba45/poster/pdf/4_fifteen_products.pdf) | [Poster 5](https://github.com/Farfire/anomalydino/blob/b30ba45/poster/pdf/5_four_questions.pdf) |
 
 ## What changes between versions
 
@@ -45,8 +61,8 @@ The last fixes, made after the cold read, were checked by the lead agent and not
 
 Fabian finds the photo circles of the defect maps unreadable and wants one section per question, with the technologies named. Candidates in [`poster/gallery/`](../poster/gallery/): step-by-step rows for [bottle](../poster/gallery/steps_bottle.png), [zipper](../poster/gallery/steps_zipper.png), [tile](../poster/gallery/steps_tile.png) and [hazelnut](../poster/gallery/steps_hazelnut.png), dot-style t-SNE graphs, and a [score graph](../poster/gallery/scores.png). The other candidates are existing experiment figures.
 
-## Version 6: every part of the project
+## Version 6, now v1: every part of the project
 
-[![6](../poster/preview/6_all_questions.jpg)](../poster/pdf/6_all_questions.pdf)
+[Poster 6](https://github.com/Farfire/anomalydino/blob/b30ba45/poster/pdf/6_all_questions.pdf)
 
 One question per section, with its technologies: detection, localization and segmentation (DINOv2, SAM); clustering and classification; easy against hard dataset (many objects, tiny defects, new light); defect memory; WinCLIP; small networks; score of all 15 products. One Claude Sonnet reader reviewed it; its seven main points were fixed, and the fixes were checked by the lead agent only.

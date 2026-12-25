@@ -1,0 +1,156 @@
+\documentclass{article}
+\usepackage{poster}
+\begin{document}
+\begin{poster}
+% Version 3: all requested fixes, the main example explains the paper step by step
+\fill[night] (0,0) rectangle (594,334);
+\titleat{22}{13}{560}{81}{white}{Finding defects from a single good photo}
+\at{22}{47}{440}{\fs{34}\color{white}\project}
+\at[right]{452}{44}{120}{\fs{29}\color{white}\names}
+\begin{block}{0}{69}
+\bigq{22}{0}{550}{white}{glow}{Is it defective, and where?}{Anomaly detection and localization with DINOv2, outline with Segment Anything (SAM)}
+\fill[glow] (22,36) rectangle ++(365.2,11);\at[center]{22}{36}{365}{\fs{25}\bfseries\color{night}The paper we studied: AnomalyDINO, Damm et al., WACV 2025}
+\fill[sam] (391.6,36) rectangle ++(180.4,11);\at[center]{391.6}{36}{180}{\fs{25}\bfseries\color{night}We added: SAM and all studies below}
+\img{22.0}{49.0}{88.0}{grid_1.jpg}
+\at{22.0}{138}{89}{{\fs{24}\bfseries\color{white}1. Memory\par}{\fs{21}\color{white}DINOv2 turns each patch of a good photo into an embedding.\par}}
+\img{114.4}{49.0}{88.0}{step_bottle_2.jpg}
+\at{114.4}{138}{89}{{\fs{24}\bfseries\color{white}2. New photo\par}{\fs{21}\color{white}It is cut into patches in the same way.\par}}
+\img{206.8}{49.0}{88.0}{step_bottle_3.jpg}
+\at{206.8}{138}{89}{{\fs{24}\bfseries\color{white}3. Distance\par}{\fs{21}\color{white}Each patch looks for its closest match in the memory.\par}}
+\img{299.2}{49.0}{88.0}{step_bottle_4.jpg}
+\at{299.2}{138}{89}{{\fs{24}\bfseries\color{white}4. Score\par}{\fs{21}\color{white}The 1\,\% of patches with the worst match give the score.\par}}
+\img{391.6}{49.0}{88.0}{step_bottle_5.jpg}
+\at{391.6}{138}{89}{{\fs{24}\bfseries\color{white}5. Regions\par}{\fs{21}\color{white}SAM cuts the photo into regions, without training.\par}}
+\img{484.0}{49.0}{88.0}{step_bottle_6.jpg}
+\at{484.0}{138}{89}{{\fs{24}\bfseries\color{white}6. Outline\par}{\fs{21}\color{white}We keep the regions that light up on the anomaly map.\par}}
+\crop{22.0}{179.0}{66.0}{50.0}{66.0}{zip_photo.jpg}
+\crop{89.0}{179.0}{66.0}{50.0}{66.0}{zip_map.jpg}
+\at{22.0}{229.5}{130}{\fs{24}\bfseries\color{white}Zipper: open teeth}
+\crop{160.6}{179.0}{66.0}{50.0}{66.0}{step_tile_2.jpg}
+\crop{227.6}{179.0}{66.0}{50.0}{66.0}{step_tile_4.jpg}
+\at{160.6}{229.5}{130}{\fs{24}\bfseries\color{white}Tile: crack}
+\crop{299.2}{179.0}{66.0}{50.0}{66.0}{step_hazelnut_2.jpg}
+\crop{366.2}{179.0}{66.0}{50.0}{66.0}{step_hazelnut_4.jpg}
+\at{299.2}{229.5}{130}{\fs{24}\bfseries\color{white}Hazelnut: crack}
+\crop{437.8}{179.0}{66.0}{50.0}{66.0}{wall_04_photo.jpg}
+\crop{504.8}{179.0}{66.0}{50.0}{66.0}{wall_04_heat.jpg}
+\at{437.8}{229.5}{130}{\fs{24}\bfseries\color{white}Metal nut: scratch}
+\txt[white]{22}{241}{395}{The paper raised the one-photo score from 93.1 to \textbf{96.6\,\%} image AUROC (672 px). Our rerun: the same. With SAM, mean overlap with the true defect: \textbf{39 to 48\,\%}.}
+\cbar{432}{243}{140}{white}
+\end{block}
+\begin{block}{22}{338}
+\bigq{0}{0}{275}{ink}{ours}{What type of defect is it?}{Defect clustering: DINOv2 embeddings, t-SNE, k-means, e-means}
+\node[anchor=north,inner sep=0] at (132.5,34) {\includegraphics[width=262mm,height=92mm,keepaspectratio]{dots_wide.pdf}};
+\at[right]{165}{102}{100}{\fs{26}\bfseries\color{muted}t-SNE map\\of 110 hazelnuts}
+\fill[cgood] (0.0,128.0) rectangle ++(46.0,57.0);\img{1.5}{129.5}{43.0}{good_hazelnut.jpg}
+\lab{0.0}{173.5}{46}{\color{white}Good}
+\fill[ccrack] (54.2,128.0) rectangle ++(46.0,57.0);\img{55.7}{129.5}{43.0}{step_hazelnut_2.jpg}
+\lab{54.2}{173.5}{46}{\color{white}Crack}
+\fill[ccut] (108.4,128.0) rectangle ++(46.0,57.0);\img{109.9}{129.5}{43.0}{cmp_cut.jpg}
+\lab{108.4}{173.5}{46}{\color{white}Cut}
+\fill[chole] (162.6,128.0) rectangle ++(46.0,57.0);\img{164.1}{129.5}{43.0}{cmp_hole.jpg}
+\lab{162.6}{173.5}{46}{\color{white}Hole}
+\fill[cprint] (216.8,128.0) rectangle ++(46.0,57.0);\img{218.3}{129.5}{43.0}{print_photo.jpg}
+\lab{216.8}{173.5}{46}{\color{white}Print}
+\txt[ink]{0}{186}{268}{\textbf{One dot = one photo:} the mean embedding of its most unusual patches. Told the number of types, k-means groups \textbf{76\,\%} of defects correctly, e-means 74\,\%. Trained on labeled examples, logistic regression names the right type for \textbf{88\,\%}.}
+\end{block}
+\begin{block}{307}{338}
+\bigq{0}{0}{275}{ink}{ours}{Where does it still struggle?}{AUROC at 448 px: 96.5\,\% on MVTec AD, 67.7\,\% on MVTec AD 2}
+\at{0}{31}{130}{\fs{24}\bfseries\color{ink}Many objects: good parts glow}
+\at{133.4}{31}{136}{\fs{24}\bfseries\color{ink}Busy pattern: patch found}
+\crop{0.0}{41.5}{65.0}{35.6}{65.0}{light_wallplugs_regular_photo.jpg}
+\crop{66.7}{41.5}{65.0}{35.6}{65.0}{light_wallplugs_regular_map.jpg}
+\crop{133.4}{41.5}{65.0}{35.6}{65.0}{light_fabric_regular_photo.jpg}
+\crop{200.1}{41.5}{65.0}{35.6}{65.0}{light_fabric_regular_map.jpg}
+\at{0}{77.1}{265}{\fs{24}\bfseries\color{ink}Tiny defects: less than 0.03\,\% of the photo (close-ups)}
+\crop{0.0}{87.6}{65.0}{35.6}{65.0}{tiny_can_photo.jpg}
+\crop{66.7}{87.6}{65.0}{35.6}{65.0}{tiny_can_zoom.jpg}
+\crop{133.4}{87.6}{65.0}{35.6}{65.0}{tiny_walnuts_photo.jpg}
+\crop{200.1}{87.6}{65.0}{35.6}{65.0}{tiny_walnuts_zoom.jpg}
+\at{0}{123.2}{265}{\fs{24}\bfseries\color{ink}New light, same walnuts: false alarms (circle)}
+\crop{0.0}{133.8}{65.0}{35.6}{65.0}{light_walnuts_regular_photo.jpg}
+\crop{0.0}{170.4}{65.0}{35.6}{65.0}{light_walnuts_regular_map.jpg}
+\node[anchor=north west,fill=night,inner sep=1mm] at (0.0,133.8) {\fs{19}\bfseries\color{white}Usual light};
+\crop{66.7}{133.8}{65.0}{35.6}{65.0}{light_walnuts_overexposed_photo.jpg}
+\crop{66.7}{170.4}{65.0}{35.6}{65.0}{light_walnuts_overexposed_map.jpg}
+\node[anchor=north west,fill=night,inner sep=1mm] at (66.7,133.8) {\fs{19}\bfseries\color{white}Too bright};
+\crop{133.4}{133.8}{65.0}{35.6}{65.0}{light_walnuts_underexposed_photo.jpg}
+\crop{133.4}{170.4}{65.0}{35.6}{65.0}{light_walnuts_underexposed_map.jpg}
+\node[anchor=north west,fill=night,inner sep=1mm] at (133.4,133.8) {\fs{19}\bfseries\color{white}Too dark};
+\crop{200.1}{133.8}{65.0}{35.6}{65.0}{light_walnuts_shift_1_photo.jpg}
+\crop{200.1}{170.4}{65.0}{35.6}{65.0}{light_walnuts_shift_1_map.jpg}
+\node[anchor=north west,fill=night,inner sep=1mm] at (200.1,133.8) {\fs{19}\bfseries\color{white}From the side};
+\begin{scope}\clip (200.1,170.4) rectangle ++(65,35.6);\draw[white,line width=1mm] (253.6,196.2) ellipse (10.5 and 13.0);\end{scope}
+\txt[ink]{0}{207.0}{265}{\textbf{Still open:} when only the light changes, false alarms rise from \textbf{3 to 24\,\%} in the worst light (4 good photos, fixed threshold).}
+\end{block}
+\fill[black!6] (0,572) rectangle (594,714);
+\begin{block}{22.0}{575}
+\smallq{0}{0}{137}{ink}{ours}{What if it also sees defects?}{Defect memory (e.g. metal nut)}
+\lab{0}{36}{64.5}{\color{ink}Good memory}
+\lab{66.5}{36}{64.5}{\color{ink}Defect memory}
+\crop{0.0}{46.0}{31.8}{30.0}{31.8}{cmp_nut_good_1.jpg}
+\crop{32.8}{46.0}{31.8}{30.0}{31.8}{cmp_nut_good_2.jpg}
+\crop{66.5}{46.0}{31.8}{30.0}{31.8}{cmp_nut_1.jpg}
+\crop{99.2}{46.0}{31.8}{30.0}{31.8}{cmp_nut_2.jpg}
+\txt[ink]{0}{78}{133}{On VisA, 4 defect photos added to 16 good ones: AUROC from \textbf{93.4 to 95.6\,\%}. \textbf{No memory at all?} Autoencoder embeddings: 98.1\,\% on MVTec AD (all good photos).}
+\end{block}
+\begin{block}{161.3}{575}
+\smallq{0}{0}{137}{ink}{ours}{Can WinCLIP find defects from words?}{Zero-shot, from a text prompt}
+\lab{0}{36}{43.0}{\color{ink}Photo}
+\lab{44.0}{36}{43.0}{\color{ink}Text}
+\lab{88.0}{36}{43.0}{\color{ink}WinCLIP map}
+\crop{0.0}{46.0}{43.0}{42.0}{43.0}{cmp_leather_photo.jpg}
+\fill[ccut] (44.0,46) rectangle ++(43.0,42.0);\node[text width=40.0mm,align=center,inner sep=0] at (65.5,67.0) {\fs{23}\bfseries\color{white}“damaged leather”};\crop{88.0}{46.0}{43.0}{42.0}{43.0}{cmp_leather_text.jpg}
+\txt[ink]{0}{90}{133}{\textbf{90.4\,\%} AUROC with words only. Naming the exact defect did worse than just “damaged”.}
+\end{block}
+\begin{block}{300.6}{575}
+\smallq{0}{0}{137}{ink}{ours}{How many good photos are enough?}{AUROC, zero-shot vs few-shot}
+\node[anchor=north,inner sep=0] at (65.5,37) {\includegraphics[width=131mm,height=51mm,keepaspectratio]{shots.pdf}};
+\txt[ink]{0}{90}{133}{On AD 2, \textbf{no gain after 4}. *\,DINOv2 compares test photos, WinCLIP uses text.}
+\end{block}
+\begin{block}{439.90000000000003}{575}
+\smallq{0}{0}{137}{ink}{ours}{Distillation: can it fit a small device?}{ONNX Runtime, TensorRT}
+\lab{0.0}{36}{43.0}{\color{ink}DINOv2}
+\crop{0.0}{46.0}{43.0}{42.0}{43.0}{cmp_small_dinov2.jpg}
+\lab{44.0}{36}{43.0}{\color{ink}ResNet18}
+\crop{44.0}{46.0}{43.0}{42.0}{43.0}{cmp_small_resnet18.jpg}
+\lab{88.0}{36}{43.0}{\color{ink}MobileNetV3}
+\crop{88.0}{46.0}{43.0}{42.0}{43.0}{cmp_small_mobilenet.jpg}
+\txt[ink]{0}{90}{132}{MobileNetV3: over 50 times faster on CPU, AUROC down from \textbf{98 to 81\,\%}. Fastest: ONNX Runtime on CPU, TensorRT on GPU.}
+\end{block}
+\at{22}{717}{550}{{\fs{33}\bfseries\color{ink}Our rerun on every product}\hfill{\fs{23}\bfseries\color{ours}MVTec AD, image AUROC in \%, one good photo each}}
+\begin{block}{22}{733}
+\img{0.0}{0.0}{34.8}{wall_01_photo.jpg}
+\lab{0.0}{34.5}{34.8}{\color{ink}99.7}
+\img{36.8}{0.0}{34.8}{wall_02_photo.jpg}
+\lab{36.8}{34.5}{34.8}{\color{ink}92.7}
+\img{73.6}{0.0}{34.8}{wall_03_photo.jpg}
+\lab{73.6}{34.5}{34.8}{\color{ink}97.5}
+\img{110.4}{0.0}{34.8}{wall_04_photo.jpg}
+\lab{110.4}{34.5}{34.8}{\color{ink}99.9}
+\img{147.2}{0.0}{34.8}{wall_05_photo.jpg}
+\lab{147.2}{34.5}{34.8}{\color{ink}100}
+\img{184.0}{0.0}{34.8}{wall_06_photo.jpg}
+\lab{184.0}{34.5}{34.8}{\color{ink}98.0}
+\img{220.8}{0.0}{34.8}{wall_07_photo.jpg}
+\lab{220.8}{34.5}{34.8}{\color{ink}90.9}
+\img{257.6}{0.0}{34.8}{wall_08_photo.jpg}
+\lab{257.6}{34.5}{34.8}{\color{ink}93.7}
+\img{294.4}{0.0}{34.8}{wall_09_photo.jpg}
+\lab{294.4}{34.5}{34.8}{\color{ink}100}
+\img{331.2}{0.0}{34.8}{wall_10_photo.jpg}
+\lab{331.2}{34.5}{34.8}{\color{ink}97.4}
+\img{368.0}{0.0}{34.8}{wall_11_photo.jpg}
+\lab{368.0}{34.5}{34.8}{\color{ink}97.4}
+\img{404.8}{0.0}{34.8}{wall_12_photo.jpg}
+\lab{404.8}{34.5}{34.8}{\color{ink}100}
+\img{441.6}{0.0}{34.8}{wall_13_photo.jpg}
+\lab{441.6}{34.5}{34.8}{\color{ink}93.2}
+\img{478.4}{0.0}{34.8}{wall_14_photo.jpg}
+\lab{478.4}{34.5}{34.8}{\color{ink}99.1}
+\img{515.2}{0.0}{34.8}{wall_15_photo.jpg}
+\lab{515.2}{34.5}{34.8}{\color{ink}90.2}
+\end{block}
+\footgit
+\end{poster}
+\end{document}

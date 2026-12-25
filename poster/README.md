@@ -1,10 +1,10 @@
 # AnomalyDINO poster (A1 portrait, 594 x 841 mm)
 
-Print deadline: **2026-12-28**. Session: 2027-01-05, 13:45 to 17:00. Compare the five versions in the [report](../reports/2026-12-25_poster-concepts.md).
+Print deadline: **2026-12-28**. Session: 2027-01-05, 13:45 to 17:00. Compare the four versions in the [report](../reports/2026-12-25_poster-concepts.md).
 
 | Path | Use |
 |---|---|
-| [`versions/`](versions/) | The posters, one `.tex` file each. **Current draft: `6_all_questions.tex`** |
+| [`versions/`](versions/) | The posters, one `.tex` file each. `v1` is the previous draft; `v2`, `v3` and `v4` present the paper in three ways |
 | [`pdf/`](pdf/) | Compiled posters, ready to print |
 | [`poster.sty`](poster.sty) | Names, project title, link, fonts, and the sentence for each result (shared by all versions) |
 | [`make_figures.py`](make_figures.py), [`embed.py`](embed.py), [`gallery.py`](gallery.py), [`lighting.py`](lighting.py) | Rebuild the pictures; `embed.py` first, for the clustering maps |
@@ -13,7 +13,7 @@ Print deadline: **2026-12-28**. Session: 2027-01-05, 13:45 to 17:00. Compare the
 
 1. From the repo root: `git archive --format=zip -o anomalydino-poster.zip HEAD:poster`
 2. Overleaf: New Project, Upload Project, choose the zip.
-3. Compiler pdfLaTeX, main document `versions/1_half_hazelnut.tex` (or another version).
+3. Compiler pdfLaTeX, main document `versions/v3.tex` (or another version).
 
 Blocks are placed with `\at{x}{y}{width}{text}` and `\img{x}{y}{width}{file}`, in mm from the top-left corner. Text does not push other blocks down, so look at the PDF after changing a sentence.
 
@@ -27,23 +27,28 @@ Blocks are placed with `\at{x}{y}{width}{text}` and `\img{x}{y}{width}{file}`, i
 | 3 in 4 (75.6 % purity) and 88 % (87.8 % accuracy) | 14 products, 72 defect types, 4 good photos. k-means is given the number of types. Classifier: logistic regression, 5-fold cross-validation | [EXP-011](../experiments/2026-12-13_defect-clustering-classification-2d/REPORT.md) |
 | 3 to 24 % false alarms (2.9 to 23.9) | MVTec AD 2, 8 products, 4 good photos, threshold set under regular light. The other two lightings give 18.8 and 22.1 | [EXP-018](../experiments/2026-12-19_ad2-lighting-threshold-refs/REPORT.md) |
 
-Only in version 6:
+Also used:
 
 | Poster | Setup | Source |
 |---|---|---|
 | 96.5 and 67.7 % image AUROC | MVTec AD and MVTec AD 2 (usual light), 1 good photo, 448 px, 3 seeds | [EXP-001](../experiments/2026-12-07_mvtec-1shot-reproduction/REPORT.md), [EXP-002](../experiments/2026-12-09_mvtec-ad2-shots-lighting/REPORT.md) |
 | WinCLIP 94.2 %, DINOv2 about 3 times faster | 1 good photo; 364 and 127 ms per photo | [EXP-005](../experiments/2026-12-12_mvtec-ad-dinov2-vs-winclip-shots/REPORT.md) |
 | 2, 16 and 131 photos per second; 98, 86 and 81 % | 448 px, 4 CPU cores, ONNX Runtime, autoencoder score trained on all good photos | [EXP-013](../experiments/2026-12-14_knowledge-distillation-edge/REPORT.md) |
+| k-means 76 %, e-means 74 % (76.1 and 74.4 % purity) | Same clustering task, 5 seeds | [EXP-017](../experiments/2026-12-19_emeans-vs-kmeans/REPORT.md) |
+| Zero-shot and few-shot chart, WinCLIP 90.4 % | MVTec AD, 0, 1, 4 and 16 good photos. DINOv2 with 0 compares the test photos with each other. "Exact defect names did worse" comes from a smaller test (76.7 against 83.9 %) | [EXP-005](../experiments/2026-12-12_mvtec-ad-dinov2-vs-winclip-shots/REPORT.md) |
+| MVTec AD 2 chart | 1, 2, 4, 8, 16, 32 good photos: 67.7, 70.0, 72.6, 71.3, 72.1, 70.9 % | [EXP-002](../experiments/2026-12-09_mvtec-ad2-shots-lighting/REPORT.md) |
+| Autoencoder embeddings, 98.1 % | Small autoencoder on DINOv2 embeddings, all good training photos, no memory bank | [EXP-012](../experiments/2026-12-14_autoencoder-embeddings-benchmark/REPORT.md) |
+| ONNX Runtime and TensorRT | ONNX Runtime fastest on CPU; TensorRT fastest on GPU for the small networks, but plain PyTorch is faster for DINOv2 at 448 px. No real embedded device was tested | [Runtime report](../experiments/2026-12-14_onnx-tensorrt-runtime/REPORT.md), [EXP-013](../experiments/2026-12-14_knowledge-distillation-edge/REPORT.md) |
+| PatchCore 83.4, WinCLIP+ 93.1, AnomalyDINO 96.6 % | As published in the paper, 1 good photo. Our own WinCLIP+ run gives 94.2 | [Paper](https://arxiv.org/abs/2405.14529) |
 | Maps of walnuts, wall plugs and fabric | Illustration made by `lighting.py`: 1 good photo in usual light, 700 px copies, one color scale per product | not a benchmark |
 
 ## Be ready to explain
 
 - **Why MVTec AD 2 is harder:** our report points to tiny defects and good parts that vary a lot. New lighting costs only 0 to 4 AUROC points, so it is not the main reason, but it breaks a fixed threshold. The number of objects was not tested on its own.
 
-- **The pictures are good cases, picked by hand.** The chipped pill outline is far better than the 48 % mean.
+- **The pictures are good cases, picked by hand.** The bottle outline (93.7 % overlap) is far better than the 48 % mean.
 - **Each heatmap has its own colour scale**, so brightness does not compare between photos.
-- **The maps are t-SNE.** Distances are approximate, and circles were pushed apart so that none overlap, with a wider gap between products. They use 1 good photo per product; the 3 in 4 score uses 4.
-- **The SAM outline** was recovered from the saved EXP-009 picture, because the raw mask was not kept.
+- **The maps are t-SNE.** Distances are approximate. One dot is one photo: the score-weighted mean embedding of its 1 % most unusual patches.
 - **Purity** counts, in each group, the share of the most common type.
 
 ## Rebuild the pictures

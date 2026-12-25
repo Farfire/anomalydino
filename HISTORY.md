@@ -403,3 +403,9 @@ Each finished experiment has a folder `experiments/YYYY-MM-DD_<short-name>/` wit
 - One question per section with its technologies; simple examples first, then hard MVTec AD 2 scenes (many objects, tiny defects, four lights).
 - Shows the drop from 96.5 to 67.7 image AUROC between MVTec AD and MVTec AD 2 (same setup, usual light). Lighting is not the main cause (0 to 4 points).
 - New illustration maps for walnuts, wall plugs and fabric (`poster/lighting.py`), not a benchmark. Waiting for Fabian's feedback. Report: `reports/2026-12-25_poster-concepts.md`.
+
+## 2026-12-25 11:35 Poster v1 to v4: three ways to present the paper
+
+- v1 is the previous draft, unchanged. v2 puts the paper in a corner box, v3 explains it inside the main example, v4 gives it a left column. Recommended: v3.
+- v2 to v4 add zero-shot against few-shot, Distillation with ONNX Runtime and TensorRT, e-means, autoencoder embeddings, a clear zipper defect and the open lighting problem. No new benchmark.
+- Open: pick a version, printer bleed, print by 2026-12-28. Report: `reports/2026-12-25_poster-concepts.md`.

@@ -2,11 +2,11 @@
 \usepackage{poster}
 \begin{document}
 \begin{poster}
-% Version 6: every part of the project, one question per section
+% Version 1: every part of the project, one question per section
 % \bigq{x}{y}{w}{text colour}{accent colour}{question}{task and technologies}
-\newcommand{\bigq}[7]{\at{#1}{#2}{#3}{{\fs{50}\bfseries\color{#4}#6\par}\vspace{-1mm}{\fs{26}\bfseries\color{#5}#7\par}}}
-\newcommand{\smallq}[5]{\at{#1}{#2}{#3}{{\fs{37}\bfseries\color{ink}#4\par}\vspace{-1mm}{\fs{23}\bfseries\color{ours}#5\par}}}
-\newcommand{\lab}[4]{\at[center]{#1}{#2}{#3}{\fs{23}\bfseries#4}}
+\renewcommand{\bigq}[7]{\at{#1}{#2}{#3}{{\fs{50}\bfseries\color{#4}#6\par}\vspace{-1mm}{\fs{26}\bfseries\color{#5}#7\par}}}
+\renewcommand{\smallq}[5]{\at{#1}{#2}{#3}{{\fs{37}\bfseries\color{ink}#4\par}\vspace{-1mm}{\fs{23}\bfseries\color{ours}#5\par}}}
+\renewcommand{\lab}[4]{\at[center]{#1}{#2}{#3}{\fs{23}\bfseries#4}}
 \definecolor{cgood}{HTML}{868E96}\definecolor{ccrack}{HTML}{E8590C}\definecolor{ccut}{HTML}{1C7ED6}\definecolor{chole}{HTML}{2B8A3E}\definecolor{cprint}{HTML}{C2255C}
 \fill[night] (0,0) rectangle (594,320);
 \titleat{22}{14}{560}{81}{white}{Finding defects from a single good photo}
