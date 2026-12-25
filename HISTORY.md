@@ -1,6 +1,6 @@
 # Experiment and findings index
 
-No weekly experiment reports or experiment records were present during the 2026-12-03 review. This index is the root record until weekly reports are established; it links no separate records yet.
+This is the only log of the project: finished experiments in the table, then the step-by-step log below.
 
 ## Experiment reports (one dated folder per experiment)
 
@@ -128,7 +128,7 @@ Each finished experiment has a folder `experiments/YYYY-MM-DD_<short-name>/` wit
 
 ## MVTec AD overview report
 
-- 2026-12-06 10:33 +0100 — Added [`scripts/dataset_overview.py`](scripts/dataset_overview.py) and its output [`reports/mvtec_ad_overview.md`](reports/mvtec_ad_overview.md) (moved to [`MVTEC_AD_OVERVIEW.md`](MVTEC_AD_OVERVIEW.md) on 2026-12-06) with two figures in `reports/figures/`: per-category and per-defect-type tables, defect area measured in DINOv2 patches at 448 px (1 patch = 1/1024 of the image), a normal/defective example grid with mask outlines, and a defect-size boxplot. Findings (from the masks, no model run): screw has the smallest defects (median 2.9 patches at 448 px), then capsule (4.4) and leather (4.7); defects smaller than one patch occur only in capsule (5%), pill (5%) and leather (1%); grid, toothbrush and wood have several defect regions in at least half of their masks. Installed Matplotlib and SciPy in the local `.venv`.
+- 2026-12-06 10:33 +0100 — Added [`scripts/dataset_overview.py`](scripts/dataset_overview.py) and its output `reports/mvtec_ad_overview.md` (moved to [`MVTEC_AD_OVERVIEW.md`](MVTEC_AD_OVERVIEW.md) on 2026-12-06) with two figures in `reports/figures/`: per-category and per-defect-type tables, defect area measured in DINOv2 patches at 448 px (1 patch = 1/1024 of the image), a normal/defective example grid with mask outlines, and a defect-size boxplot. Findings (from the masks, no model run): screw has the smallest defects (median 2.9 patches at 448 px), then capsule (4.4) and leather (4.7); defects smaller than one patch occur only in capsule (5%), pill (5%) and leather (1%); grid, toothbrush and wood have several defect regions in at least half of their masks. Installed Matplotlib and SciPy in the local `.venv`.
 
 ## AnomalyDINO installed on the DGX, MVTec AD 1-shot benchmark submitted
 
