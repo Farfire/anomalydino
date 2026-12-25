@@ -4,7 +4,7 @@ Print deadline: **2026-12-28**. Session: 2027-01-05, 13:45 to 17:00. Compare the
 
 | Path | Use |
 |---|---|
-| [`versions/`](versions/) | The posters, one `.tex` file each. `v1` is the previous draft; `v2`, `v3` and `v4` present the paper in three ways; `v5` is version 4 with technical titles; `v6` adds one-shot wording and outlined defects; **current: `v7`, version 6 with AnomalyDINO in the title** |
+| [`versions/`](versions/) | The posters, one `.tex` file each. `v1` is the previous draft; `v2`, `v3` and `v4` present the paper in three ways; `v5` is version 4 with technical titles; `v6` adds one-shot wording and outlined defects; `v7` is version 6 with AnomalyDINO in the title; **current: `v8`, one title per section, detection and localization scores, DINOv2 + WinCLIP, QR code at the top** |
 | [`pdf/`](pdf/) | Compiled posters, ready to print |
 | [`poster.sty`](poster.sty) | Names, project title, link, fonts, and the sentence for each result (shared by all versions) |
 | [`make_figures.py`](make_figures.py), [`embed.py`](embed.py), [`gallery.py`](gallery.py), [`lighting.py`](lighting.py), [`marks.py`](marks.py) | Rebuild the pictures; `embed.py` first, for the clustering maps |
@@ -13,7 +13,7 @@ Print deadline: **2026-12-28**. Session: 2027-01-05, 13:45 to 17:00. Compare the
 
 1. From the repo root: `git archive --format=zip -o anomalydino-poster.zip HEAD:poster`
 2. Overleaf: New Project, Upload Project, choose the zip.
-3. Compiler pdfLaTeX, main document `versions/v7.tex` (or another version).
+3. Compiler pdfLaTeX, main document `versions/v8.tex` (or another version).
 
 Blocks are placed with `\at{x}{y}{width}{text}` and `\img{x}{y}{width}{file}`, in mm from the top-left corner. Text does not push other blocks down, so look at the PDF after changing a sentence.
 
@@ -44,6 +44,10 @@ Also used:
 | v6 speed: 99, 127 and 364 ms | One-shot, same A100 slice (`1g.10gb`) | [EXP-005](../experiments/2026-12-12_mvtec-ad-dinov2-vs-winclip-shots/REPORT.md) |
 | v6 nearest-neighbor picture, 0.40 and 0.97 | Real DINOv2 ViT-S/14 cosine similarities, `bottle/broken_small/016` against one reference, 672 px, computed by `marks.py` | not a benchmark |
 | v6 red outlines | Dataset masks, enlarged and smoothed by `marks.py` | not a prediction |
+| v8 score table, one-shot: AU-PRO 30 % and 5 % | PatchCore 83.4 / 79.7 as published. CLIP and WinCLIP+: EXP-005 metrics. DINOv2 77.0 % AU-PRO 5 %: recomputed from the saved EXP-001 maps, 3 seeds (77.3, 76.6, 77.0) | [EXP-005](../experiments/2026-12-12_mvtec-ad-dinov2-vs-winclip-shots/REPORT.md), [EXP-001](../experiments/2026-12-07_mvtec-1shot-reproduction/REPORT.md) |
+| v8 16-shot table and 0 to 16-shot charts | Same test images for every method, 3 seeds, defect weight 0.25, equal fusion weights | [EXP-020](../experiments/2026-12-25_winclip-defect-memory-fusion/REPORT.md) |
+| v8 distillation: 98.1 / 86.4 / 80.9 AUROC, images per second | Autoencoder score, no memory bank. CPU: ONNX Runtime, 4 cores. GPU: half precision, fastest runtime for each model. The speed chart on the left is the official code with a memory bank, so its speeds differ | [EXP-013](../experiments/2026-12-14_knowledge-distillation-edge/REPORT.md), [EXP-014](../experiments/2026-12-14_onnx-tensorrt-runtime/REPORT.md) |
+| v8 red ellipses | Fitted to the dataset masks and enlarged by `v8_figures.py` | not a prediction |
 | PatchCore 83.4, WinCLIP+ 93.1, AnomalyDINO 96.6 % | As published in the paper, 1 good photo. Our own WinCLIP+ run gives 94.2 | [Paper](https://arxiv.org/abs/2405.14529) |
 | Maps of walnuts, wall plugs and fabric | Illustration made by `lighting.py`: 1 good photo in usual light, 700 px copies, one color scale per product | not a benchmark |
 
@@ -58,6 +62,6 @@ Also used:
 
 ## Rebuild the pictures
 
-`ANOMALYDINO_ROOT=<checkout with data/ and results/> FIRA_DIR=<folder with FiraSans .otf files> python poster/make_figures.py`
+`ANOMALYDINO_ROOT=<checkout with data/ and results/> FIRA_DIR=<folder with FiraSans .otf files> python poster/make_figures.py`, then the same with `poster/v8_figures.py` for version 8. `python poster/make_v8.py` (from the repository root) rewrites `versions/v8.tex`.
 
 `logo_centralesupelec.png` is the emblem cropped from the logo on centralesupelec.fr. Photos: MVTec AD, CC BY-NC-SA 4.0, non-commercial.
