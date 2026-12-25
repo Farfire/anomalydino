@@ -409,5 +409,5 @@ Each finished experiment has a folder `experiments/YYYY-MM-DD_<short-name>/` wit
 - v1 is the previous draft, unchanged. v2 puts the paper in a corner box, v3 explains it inside the main example, v4 gives it a left column. Recommended: v3.
 - v2 to v4 add zero-shot against few-shot, Distillation with ONNX Runtime and TensorRT, e-means, autoencoder embeddings, a clear zipper defect and the open lighting problem. No new benchmark.
 - Fabian chose the v4 layout. v5 is v4 with technical titles and terms, plus e-means memory compression (98.2 to 97.4 image AUROC with 1 % of the patches).
-- v6 (17:37): one-shot wording, true defects outlined in red, real nearest-neighbor picture, more methods in the one-shot chart, speed chart. No new benchmark.
+- v6 (17:37): one-shot wording, true defects outlined in red, real nearest-neighbor picture, CLIP added to the one-shot chart, speed chart, patch size (14 x 14 px). No new benchmark.
 - Open: confirm v6, printer bleed, print by 2026-12-28. Report: `reports/2026-12-25_poster-concepts.md`.

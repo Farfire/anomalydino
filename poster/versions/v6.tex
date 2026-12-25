@@ -8,22 +8,21 @@
 \at{22}{47}{440}{\fs{34}\color{white}\project}
 \at[right]{452}{44}{120}{\fs{29}\color{white}\names}
 \at{22}{76}{165}{{\fs{48}\bfseries\color{white}The paper\par}\vspace{-1mm}{\fs{23}\bfseries\color{glow}AnomalyDINO, Damm et al., WACV 2025\par}}
-\img{22.0}{109.0}{70.0}{grid_1.jpg}
-\at{97}{109}{92}{{\fs{25}\bfseries\color{white}1. Memory bank\par}{\fs{23}\color{white}DINOv2 patch embeddings of the reference image. No training.\par}}
+\img{22.0}{109.0}{70.0}{grid48.jpg}
+\at{97}{109}{92}{{\fs{25}\bfseries\color{white}1. Memory bank\par}{\fs{23}\color{white}DINOv2 embedding of each \textbf{14 $\times$ 14 px} patch of the reference image. No training.\par}}
 \img{22.0}{183.0}{70.0}{step_bottle_2.jpg}
-\at{97}{183}{92}{{\fs{25}\bfseries\color{white}2. Test image\par}{\fs{23}\color{white}Same encoder, same patch embeddings.\par}}
+\at{97}{183}{92}{{\fs{25}\bfseries\color{white}2. Test image\par}{\fs{23}\color{white}Same encoder: 672 px gives 48 $\times$ 48 patches (448 px: 32 $\times$ 32).\par}}
 \at{22}{257}{167}{{\fs{25}\bfseries\color{white}3. Nearest neighbor\par}{\fs{23}\color{white}Cosine distance (1 $-$ cos) from each test patch to its closest reference patch.\par}}
 \node[anchor=north west,inner sep=0] at (22,289) {\includegraphics[width=165mm]{nn.pdf}};
 \img{22.0}{364.0}{70.0}{step_bottle_4.jpg}
 \at{97}{364}{92}{{\fs{25}\bfseries\color{white}4. Anomaly map\par}{\fs{23}\color{white}Upsampled distances. Image score: mean of the top 1\,\% of patches.\par}}
 \node[anchor=north west,inner sep=0] at (97,421) {\includegraphics[width=90mm,height=5mm]{colorbar.png}};\at{97}{427}{90}{\fs{21}\color{white}normal\hfill anomalous}
 \at{22}{440}{168}{{\fs{33}\bfseries\color{white}One-shot image AUROC\par}\vspace{-.5mm}{\fs{22}\bfseries\color{glow}By method, MVTec AD, in \%\par}}
-\at{22}{465}{80}{\fs{22}\color{white}PatchCore$^\dagger$}\fill[base] (100,465.5) rectangle ++(73.4,9.5);\node[anchor=east] at (172.4,470.2) {\fs{22}\bfseries\color{night}83.4};
-\at{22}{477}{80}{\fs{22}\color{white}CLIP, images only}\fill[base] (100,477.5) rectangle ++(79.2,9.5);\node[anchor=east] at (178.2,482.2) {\fs{22}\bfseries\color{night}90.0};
-\at{22}{489}{80}{\fs{22}\color{white}WinCLIP+}\fill[base] (100,489.5) rectangle ++(82.9,9.5);\node[anchor=east] at (181.9,494.2) {\fs{22}\bfseries\color{night}94.2};
-\at{22}{501}{80}{\fs{22}\color{white}DINOv2}\fill[glow] (100,501.5) rectangle ++(85.0,9.5);\node[anchor=east] at (184.0,506.2) {\fs{22}\bfseries\color{night}96.6};
-\at{22}{513}{80}{\fs{22}\color{white}DINOv2 + WinCLIP}\fill[glow] (100,513.5) rectangle ++(85.3,9.5);\node[anchor=east] at (184.3,518.2) {\fs{22}\bfseries\color{night}96.9};
-\at{22}{526}{168}{\fs{20}\color{white}$^\dagger$\,From the paper. Others: our runs (last: 448 px).}
+\at{22}{467}{80}{\fs{22}\color{white}PatchCore$^\dagger$}\fill[base] (100,467.5) rectangle ++(73.4,9.5);\node[anchor=east] at (172.4,472.2) {\fs{22}\bfseries\color{night}83.4};
+\at{22}{481}{80}{\fs{22}\color{white}CLIP, images only}\fill[base] (100,481.5) rectangle ++(79.2,9.5);\node[anchor=east] at (178.2,486.2) {\fs{22}\bfseries\color{night}90.0};
+\at{22}{495}{80}{\fs{22}\color{white}WinCLIP+}\fill[base] (100,495.5) rectangle ++(82.9,9.5);\node[anchor=east] at (181.9,500.2) {\fs{22}\bfseries\color{night}94.2};
+\at{22}{509}{80}{\fs{22}\color{white}DINOv2}\fill[glow] (100,509.5) rectangle ++(85.0,9.5);\node[anchor=east] at (184.0,514.2) {\fs{22}\bfseries\color{night}96.6};
+\at{22}{526}{168}{\fs{20}\color{white}$^\dagger$\,From the paper. Others: our runs, mean of 3 seeds.}
 \at{22}{540}{168}{\fs{22}\bfseries\color{glow}On all 15 categories, DINOv2 at 672 px, in \%}
 \img{22.0}{552.0}{30.6}{m_wall_01.jpg}
 \at[center]{21.0}{582.8}{32.6}{{\fs{17}\color{white}Bottle\par}\vspace{-.6mm}{\fs{23}\bfseries\color{white}99.7\par}}

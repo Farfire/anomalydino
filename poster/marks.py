@@ -58,6 +58,15 @@ def ad2():
         mf.save(f"m_tiny_{cat}.jpg", mark(cv2.resize(im, size, interpolation=cv2.INTER_AREA), cv2.dilate(m, np.ones((9, 9), np.uint8)), .014, .05))
 
 
+def patch_grid():
+    """Reference bottle at 672 px with its real 48 x 48 grid of 14 px patches."""
+    im = cv2.resize(read(mf.OUT / "bottle_good.jpg"), (1344, 1344), interpolation=cv2.INTER_AREA)
+    for i in range(0, 1345, 28):
+        for line in (np.s_[:, max(i - 1, 0):i + 1], np.s_[max(i - 1, 0):i + 1]):
+            im[line] = (.35 * im[line] + .65 * np.array([200, 200, 210])).astype(np.uint8)
+    mf.save("grid48.jpg", im)
+
+
 def nearest(key="bottle/broken_small/016"):
     """One normal and one defective patch of the test image, each linked to its real nearest neighbor in the reference image."""
     model = torch.hub.load("facebookresearch/dinov2", "dinov2_vits14", skip_validation=True, verbose=False).eval()
@@ -104,4 +113,5 @@ if __name__ == "__main__":
     mf.save("cable_heat.jpg", mf.heat("cable/missing_wire/001", 600))
     ad1("zipper", "zipper/split_teeth/004", np.s_[0:424, 300:724])
     ad2()
+    patch_grid()
     nearest()

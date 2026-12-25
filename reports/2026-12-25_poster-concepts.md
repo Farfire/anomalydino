@@ -7,7 +7,8 @@
 Changes from v5, asked by Fabian:
 
 - Same technical wording everywhere: one-shot, image AUROC, categories, reference image.
-- Chart by method: the duplicate bar is gone; CLIP with images only and DINOv2 + WinCLIP are added, all our own runs except PatchCore.
+- Chart by method: the duplicate bar is gone; CLIP with images only is added; all are our own runs except PatchCore. DINOv2 + WinCLIP (96.9 ± 0.6) was removed again: the gain is within the variation between seeds.
+- The method steps now give the patch size: 14 x 14 px, so 48 x 48 patches at 672 px.
 - Thin red outline around each true defect, from the dataset masks.
 - Step 3 shows two real nearest neighbors (cosine similarity 0.40 for the broken patch, 0.97 for a normal one) instead of a second copy of the anomaly map.
 - Zipper, tile, cable and metal nut examples moved to the top; the freed space shows speed on the same GPU. The main example is now the hazelnut, so the bottle map appears once.
