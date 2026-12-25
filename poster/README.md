@@ -1,44 +1,42 @@
 # AnomalyDINO poster (A1 portrait, 594 x 841 mm)
 
-Print deadline: **2026-12-28**. Session: 2027-01-05, 13:45 to 17:00.
+Print deadline: **2026-12-28**. Session: 2027-01-05, 13:45 to 17:00. Compare the five versions in the [report](../reports/2026-12-25_poster-concepts.md).
 
-| File | Use |
+| Path | Use |
 |---|---|
-| [`main.tex`](main.tex) | Poster to edit (concept 1). Names and title are at the top |
-| [`main.pdf`](main.pdf) | Compiled version |
-| [`poster.sty`](poster.sty) | Fonts, colours and placement macros |
-| [`concepts/`](concepts/) | A1 mockups of the four other concepts |
-| [`preview/`](preview/) | Small images of all five |
-| [`make_figures.py`](make_figures.py) | Rebuilds every figure from saved results |
+| [`versions/`](versions/) | The five posters, one `.tex` file each |
+| [`pdf/`](pdf/) | Compiled posters, ready to print |
+| [`poster.sty`](poster.sty) | Names, project title, link, fonts, and the sentence for each result (shared by all versions) |
+| [`make_figures.py`](make_figures.py), [`embed.py`](embed.py) | Rebuild the pictures; `embed.py` first, for the clustering maps |
 
 ## Open in Overleaf
 
 1. From the repo root: `git archive --format=zip -o anomalydino-poster.zip HEAD:poster`
 2. Overleaf: New Project, Upload Project, choose the zip.
-3. Compiler pdfLaTeX, main document `main.tex` (or a file in `concepts/`).
+3. Compiler pdfLaTeX, main document `versions/1_half_hazelnut.tex` (or another version).
 
-Blocks are placed with `\at{x}{y}{width}{text}` and `\img{x}{y}{width}{file}`, in mm from the top-left corner. Text does not reflow between blocks, so look at the PDF after changing a length.
+Blocks are placed with `\at{x}{y}{width}{text}` and `\img{x}{y}{width}{file}`, in mm from the top-left corner. Text does not push other blocks down, so look at the PDF after changing a sentence.
 
 ## Where the numbers come from
 
-| Poster | Source |
-|---|---|
-| 96.6 % AUROC, 92.7 % PRO, same as the paper | [EXP-001](../experiments/2026-12-07_mvtec-1shot-reproduction/REPORT.md) (1 photo, 672 px, 3 seeds) |
-| VisA matches the paper (image AUROC); 93.4 to 95.6 % with 4 defect photos | [EXP-016](../experiments/2026-12-20_visa-reproduction-extensions/REPORT.md) (16 good photos, alpha frozen at 0.25) |
-| MVTec AD 98.2 to 98.9 %, AD 2 rows, sheet metal loss, cans and wall plugs below 50 % | [EXP-010](../experiments/2026-12-13_dual-memory-normal-defect/REPORT.md) (alpha 0.25 for the chart; cans and wall plugs stay below 50 % at 0.25 and 0.50) |
-| 39.3 to 47.9 % IoU, change per category | [EXP-009](../experiments/2026-12-13_mvtec-ad-sam-fixed/REPORT.md) (2 tuning and 8 held-out photos per category) |
-| False alarms per lighting (8 categories); 18.5 to 7.0 % and misses 64.9 to 73.2 % (5 categories, mean of 5 lightings) | [EXP-018](../experiments/2026-12-19_ad2-lighting-threshold-refs/REPORT.md) |
-| Attention 66.7 % PRO | [EXP-006](../experiments/2026-12-12_mvtec-ad-attention-localization/REPORT.md) |
+| Poster | Setup | Source |
+|---|---|---|
+| 96.6 % image AUROC and the 15 product scores | MVTec AD, 1 good photo per product, 672 px, mean of 3 seeds, 1,725 test photos. The paper reports 96.6 | [EXP-001](../experiments/2026-12-07_mvtec-1shot-reproduction/REPORT.md) |
+| 93.4 to 95.6 % image AUROC | VisA, 16 good photos, then 4 defect photos added and removed from the test. Weight 0.25 chosen on MVTec AD. 3 seeds | [EXP-016](../experiments/2026-12-20_visa-reproduction-extensions/REPORT.md) |
+| 39 to 48 % mean IoU | Thresholded heatmap, then SAM. 120 held-out photos, tuned on 2 others per product. 10 of 15 products improve | [EXP-009](../experiments/2026-12-13_mvtec-ad-sam-fixed/REPORT.md) |
+| 3 in 4 (75.6 % purity) and 88 % (87.8 % accuracy) | 14 products, 72 defect types, 4 good photos. k-means is given the number of types. Classifier: logistic regression, 5-fold cross-validation | [EXP-011](../experiments/2026-12-13_defect-clustering-classification-2d/REPORT.md) |
+| 3 to 24 % false alarms (2.9 to 23.9) | MVTec AD 2, 8 products, 4 good photos, threshold set under regular light. The other two lightings give 18.8 and 22.1 | [EXP-018](../experiments/2026-12-19_ad2-lighting-threshold-refs/REPORT.md) |
 
 ## Be ready to explain
 
-- The hero photos are among the best cases (the poster says so). `hazelnut/hole/000` has an IoU of 90.4 %, against a mean of 47.9 %.
-- SAM outlines were recovered from the saved EXP-009 sheets, because the raw masks were not kept. Their IoU is 0.2 to 5.3 points below the logged value (`make_figures.py` prints both).
-- Each heatmap is scaled on its own image, so colours do not compare between photos.
-- Alpha was chosen after looking at MVTec AD test results. VisA is the clean check.
+- **The pictures are good cases, picked by hand.** The chipped pill outline is far better than the 48 % mean.
+- **Each heatmap has its own colour scale**, so brightness does not compare between photos.
+- **The maps are t-SNE.** Distances are approximate, and circles were pushed apart so that none overlap, with a wider gap between products. They use 1 good photo per product; the 3 in 4 score uses 4.
+- **The SAM outline** was recovered from the saved EXP-009 picture, because the raw mask was not kept.
+- **Purity** counts, in each group, the share of the most common type.
 
-## Rebuild the figures
+## Rebuild the pictures
 
 `ANOMALYDINO_ROOT=<checkout with data/ and results/> FIRA_DIR=<folder with FiraSans .otf files> python poster/make_figures.py`
 
-Photos: MVTec AD and MVTec AD 2, CC BY-NC-SA 4.0, non-commercial.
+`logo_centralesupelec.png` is the emblem cropped from the logo on centralesupelec.fr. Photos: MVTec AD, CC BY-NC-SA 4.0, non-commercial.

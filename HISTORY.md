@@ -385,3 +385,10 @@ Each finished experiment has a folder `experiments/YYYY-MM-DD_<short-name>/` wit
 - Five poster concepts with A1 mockups; recommended: "Show it one good part. It finds the bad ones." Overleaf-ready source in `poster/`, compiled with pdfLaTeX.
 - Hero images rebuilt from saved EXP-001 maps and EXP-009 masks; chart means recomputed from JSON match the reports. No new experiment.
 - Open: pick a concept, confirm the co-author's name, print by 2026-12-28. Report: `reports/2026-12-25_poster-concepts.md`.
+
+## 2026-12-25 10:50 Five new poster versions with reader reviews
+
+- Replaced the first five concepts (kept in commit `c0a05fe`) with five posters built on different pictures: half hazelnut, spot the defect, defect map, fifteen products, four questions. Recommended: half hazelnut.
+- New clustering maps made of real defect photos (t-SNE of DINOv2 embeddings, 1 good photo per product). All scores come from existing reports; no new benchmark.
+- Three review rounds with Claude Sonnet as student, teacher and Fabian; wording and layout changed after each.
+- Open: pick a version, printer bleed, print by 2026-12-28. Report: `reports/2026-12-25_poster-concepts.md`.

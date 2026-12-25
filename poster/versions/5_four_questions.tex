@@ -1,0 +1,55 @@
+\documentclass{article}
+\usepackage{poster}
+\begin{document}
+\begin{poster}
+% Version 5: four questions, four full-size pictures
+\titleat{22}{14}{560}{96}{ink}{Four questions about a defect}
+\ptitle{58}{ink}
+\newcommand{\q}[6]{\fill[#3] (#1,#2) rectangle ++(297,46);\at{#1+14}{#2+5}{275}{{\fs{66}\bfseries\color{#4}#5\par}\vspace{-2mm}{\fs{30}\color{#4}#6\par}}}
+% 1
+\img{104}{142}{189}{wall_01_photo.jpg}\img{8}{230}{88}{bottle_good.jpg}
+\at{8}{216}{92}{\fs{25}\bfseries\color{ink}The one good photo}\at{8}{150}{92}{\fs{25}\bfseries\color{ink}New photo:\\chipped bottle}
+\q{0}{96}{ours}{white}{Is it broken?}{Anomaly detection}
+% 2
+\fill[black] (297,142) rectangle ++(297,189);\img{401}{142}{189}{wall_01_heat.jpg}
+\q{297}{96}{night}{white}{Where?}{Defect localization}
+\at{311}{290}{86}{\fs{25}\bfseries\color{white}The same bottle}\cbar{311}{306}{112}{white}
+% 3
+\crop{0}{419}{297}{189}{297}{zoom_outline.jpg}
+\q{0}{373}{night}{white}{What shape?}{Defect segmentation}
+\img{8}{550}{54}{zoom_photo.jpg}\draw[white,line width=.8mm] (8,550) rectangle ++(54,54);\node[anchor=south west,fill=ink,inner sep=1.5mm] at (7.6,550) {\fs{23}\bfseries\color{white}A chipped pill};
+% 4
+\fill[night] (297,419) rectangle (594,608);
+\img{314}{420}{255}{map_hazelnut.jpg}
+\node[anchor=south] at (349.7,496.7) {\fs{27}\bfseries\color[HTML]{FF6B6B}Printed letters};
+\node[anchor=west] at (484.9,573.3) {\fs{27}\bfseries\color[HTML]{4CC9F0}Cuts};
+\node[anchor=east] at (431.3,472.4) {\fs{27}\bfseries\color[HTML]{7AE582}Holes};
+\node[anchor=north] at (533.3,558.4) {\fs{27}\bfseries\color[HTML]{FFB000}Cracks};
+\at{305}{424}{120}{\fs{25}\bfseries\color{white}Damaged hazelnuts}
+\q{297}{373}{ours}{white}{What kind?}{Defect clustering and classification}
+\at{14}{333}{275}{\body{\textbf{96.6\,\%} image AUROC with one good photo per product: we reran the paper's method and got its score.}}
+\at{311}{333}{269}{\body{DINOv2 compares every small patch with the good photo. Patches with no close match light up.}}
+\at{14}{610}{275}{\body{\textbf{We added} SAM (green). On 120 photos, mean IoU with the true defect (white) rises from \textbf{39 to 48\,\%}.}}
+\at{311}{610}{275}{\body{\textbf{We added} clustering: \textbf{3 in 4} join their own type (k-means, given only the number of types). A trained classifier names \textbf{88\,\%}.}}
+\at{14}{645}{566}{\fs{27}\bfseries\color{ink}Image AUROC for each product, in \% (our rerun of the paper)}
+\img{14.0}{657}{36}{wall_01_photo.jpg}\at[center]{14.0}{694}{36}{\fs{27}\bfseries\color{ink}99.7}
+\img{51.9}{657}{36}{wall_02_photo.jpg}\at[center]{51.9}{694}{36}{\fs{27}\bfseries\color{ink}92.7}
+\img{89.8}{657}{36}{wall_03_photo.jpg}\at[center]{89.8}{694}{36}{\fs{27}\bfseries\color{ink}97.5}
+\img{127.7}{657}{36}{wall_04_photo.jpg}\at[center]{127.7}{694}{36}{\fs{27}\bfseries\color{ink}99.9}
+\img{165.6}{657}{36}{wall_05_photo.jpg}\at[center]{165.6}{694}{36}{\fs{27}\bfseries\color{ink}100}
+\img{203.5}{657}{36}{wall_06_photo.jpg}\at[center]{203.5}{694}{36}{\fs{27}\bfseries\color{ink}98.0}
+\img{241.4}{657}{36}{wall_07_photo.jpg}\at[center]{241.4}{694}{36}{\fs{27}\bfseries\color{ink}90.9}
+\img{279.3}{657}{36}{wall_08_photo.jpg}\at[center]{279.3}{694}{36}{\fs{27}\bfseries\color{ink}93.7}
+\img{317.2}{657}{36}{wall_09_photo.jpg}\at[center]{317.2}{694}{36}{\fs{27}\bfseries\color{ink}100}
+\img{355.1}{657}{36}{wall_10_photo.jpg}\at[center]{355.1}{694}{36}{\fs{27}\bfseries\color{ink}97.4}
+\img{393.0}{657}{36}{wall_11_photo.jpg}\at[center]{393.0}{694}{36}{\fs{27}\bfseries\color{ink}97.4}
+\img{430.9}{657}{36}{wall_12_photo.jpg}\at[center]{430.9}{694}{36}{\fs{27}\bfseries\color{ink}100}
+\img{468.8}{657}{36}{wall_13_photo.jpg}\at[center]{468.8}{694}{36}{\fs{27}\bfseries\color{ink}93.2}
+\img{506.7}{657}{36}{wall_14_photo.jpg}\at[center]{506.7}{694}{36}{\fs{27}\bfseries\color{ink}99.1}
+\img{544.6}{657}{36}{wall_15_photo.jpg}\at[center]{544.6}{694}{36}{\fs{27}\bfseries\color{ink}90.2}
+\at{14}{711}{275}{\fs{36}\bfseries\color{ink}We also tested}
+\Rfaults{14}{727}{275}{ink}
+\Rlight{311}{727}{269}{ink}
+\foot{ink}
+\end{poster}
+\end{document}

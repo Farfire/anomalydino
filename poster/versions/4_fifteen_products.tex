@@ -1,0 +1,39 @@
+\documentclass{article}
+\usepackage{poster}
+\begin{document}
+\begin{poster}
+% Version 4: every product with its heatmap and its score
+\fill[night] (0,0) rectangle (594,841);
+\crop{0}{128}{99}{95}{99}{wall_01_photo.jpg}\crop{99}{128}{99}{95}{99}{wall_01_heat.jpg}\node[anchor=south west,fill=night,inner sep=2mm] at (0,223) {\fs{25}\color{white}Bottle \textbf{99.7}};
+\crop{198}{128}{99}{95}{99}{wall_02_photo.jpg}\crop{297}{128}{99}{95}{99}{wall_02_heat.jpg}\node[anchor=south west,fill=night,inner sep=2mm] at (198,223) {\fs{25}\color{white}Cable \textbf{92.7}};
+\crop{396}{128}{99}{95}{99}{wall_03_photo.jpg}\crop{495}{128}{99}{95}{99}{wall_03_heat.jpg}\node[anchor=south west,fill=night,inner sep=2mm] at (396,223) {\fs{25}\color{white}Hazelnut \textbf{97.5}};
+\crop{0}{223}{99}{95}{99}{wall_04_photo.jpg}\crop{99}{223}{99}{95}{99}{wall_04_heat.jpg}\node[anchor=south west,fill=night,inner sep=2mm] at (0,318) {\fs{25}\color{white}Metal nut \textbf{99.9}};
+\crop{198}{223}{99}{95}{99}{wall_05_photo.jpg}\crop{297}{223}{99}{95}{99}{wall_05_heat.jpg}\node[anchor=south west,fill=night,inner sep=2mm] at (198,318) {\fs{25}\color{white}Tile \textbf{100}};
+\crop{396}{223}{99}{95}{99}{wall_06_photo.jpg}\crop{495}{223}{99}{95}{99}{wall_06_heat.jpg}\node[anchor=south west,fill=night,inner sep=2mm] at (396,318) {\fs{25}\color{white}Wood \textbf{98.0}};
+\crop{0}{318}{99}{95}{99}{wall_07_photo.jpg}\crop{99}{318}{99}{95}{99}{wall_07_heat.jpg}\node[anchor=south west,fill=night,inner sep=2mm] at (0,413) {\fs{25}\color{white}Transistor \textbf{90.9}};
+\crop{198}{318}{99}{95}{99}{wall_08_photo.jpg}\crop{297}{318}{99}{95}{99}{wall_08_heat.jpg}\node[anchor=south west,fill=night,inner sep=2mm] at (198,413) {\fs{25}\color{white}Pill \textbf{93.7}};
+\crop{396}{318}{99}{95}{99}{wall_09_photo.jpg}\crop{495}{318}{99}{95}{99}{wall_09_heat.jpg}\node[anchor=south west,fill=night,inner sep=2mm] at (396,413) {\fs{25}\color{white}Carpet \textbf{100}};
+\crop{0}{413}{99}{95}{99}{wall_10_photo.jpg}\crop{99}{413}{99}{95}{99}{wall_10_heat.jpg}\node[anchor=south west,fill=night,inner sep=2mm] at (0,508) {\fs{25}\color{white}Zipper \textbf{97.4}};
+\crop{198}{413}{99}{95}{99}{wall_11_photo.jpg}\crop{297}{413}{99}{95}{99}{wall_11_heat.jpg}\node[anchor=south west,fill=night,inner sep=2mm] at (198,508) {\fs{25}\color{white}Toothbrush \textbf{97.4}};
+\crop{396}{413}{99}{95}{99}{wall_12_photo.jpg}\crop{495}{413}{99}{95}{99}{wall_12_heat.jpg}\node[anchor=south west,fill=night,inner sep=2mm] at (396,508) {\fs{25}\color{white}Leather \textbf{100}};
+\crop{0}{508}{99}{95}{99}{wall_13_photo.jpg}\crop{99}{508}{99}{95}{99}{wall_13_heat.jpg}\node[anchor=south west,fill=night,inner sep=2mm] at (0,603) {\fs{25}\color{white}Screw \textbf{93.2}};
+\crop{198}{508}{99}{95}{99}{wall_14_photo.jpg}\crop{297}{508}{99}{95}{99}{wall_14_heat.jpg}\node[anchor=south west,fill=night,inner sep=2mm] at (198,603) {\fs{25}\color{white}Grid \textbf{99.1}};
+\crop{396}{508}{99}{95}{99}{wall_15_photo.jpg}\crop{495}{508}{99}{95}{99}{wall_15_heat.jpg}\node[anchor=south west,fill=night,inner sep=2mm] at (396,603) {\fs{25}\color{white}Capsule \textbf{90.2}};
+\titleat{22}{14}{560}{116}{white}{15 products.\\One good photo of each.}
+\ptitle{102}{white}
+\at{22}{611}{370}{\fs{25}\color{white}Left: a defective part. Right: DINOv2 compares every small patch with the one good photo; patches with no close match light up. Number: our image AUROC, in \%.}
+\cbar{412}{615}{160}{white}
+\paperhead{22}{638}{170}{white}\ourhead{186}{638}{140}{white}
+\Rpaper{22}{656}{146}{white}
+\at{22}{728}{146}{\fs{24}\color{white}AUROC: the chance that a defective part scores above a good one. A photo's score is the mean of its 1\,\% most unusual patches.}
+\Rfaults{186}{656}{132}{white}
+\Rlight{186}{724}{132}{white}
+\img{332}{641}{56}{zoom_photo.jpg}\img{390}{641}{56}{zoom_outline.jpg}
+\at{332}{698}{118}{\fs{21}\color{white}Chipped pill. Green: SAM.\\White: the true defect.}
+\Rsam{332}{718}{116}{white}
+\img{462}{641}{76}{map_hazelnut.jpg}
+\at{462}{698}{114}{\fs{21}\color{white}Damaged hazelnuts. Ring colour: true defect type.}
+\Rgroup{462}{718}{112}{white}
+\foot{white}
+\end{poster}
+\end{document}

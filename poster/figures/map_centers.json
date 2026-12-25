@@ -1,0 +1,174 @@
+{
+ "hazelnut": {
+  "hazelnut": [
+   0.584,
+   0.564
+  ],
+  "hazelnut/crack": [
+   0.828,
+   0.467
+  ],
+  "hazelnut/cut": [
+   0.52,
+   0.714
+  ],
+  "hazelnut/hole": [
+   0.644,
+   0.344
+  ],
+  "hazelnut/print": [
+   0.158,
+   0.642
+  ]
+ },
+ "six": {
+  "cable": [
+   0.845,
+   0.466
+  ],
+  "cable/bent_wire": [
+   0.857,
+   0.622
+  ],
+  "cable/cable_swap": [
+   0.82,
+   0.419
+  ],
+  "cable/combined": [
+   0.893,
+   0.45
+  ],
+  "cable/cut_inner_insulation": [
+   0.828,
+   0.543
+  ],
+  "cable/cut_outer_insulation": [
+   0.739,
+   0.48
+  ],
+  "cable/missing_cable": [
+   0.951,
+   0.38
+  ],
+  "cable/missing_wire": [
+   0.898,
+   0.467
+  ],
+  "cable/poke_insulation": [
+   0.706,
+   0.409
+  ],
+  "carpet": [
+   0.205,
+   0.812
+  ],
+  "carpet/color": [
+   0.147,
+   0.722
+  ],
+  "carpet/cut": [
+   0.141,
+   0.911
+  ],
+  "carpet/hole": [
+   0.169,
+   0.865
+  ],
+  "carpet/metal_contamination": [
+   0.299,
+   0.717
+  ],
+  "carpet/thread": [
+   0.274,
+   0.835
+  ],
+  "hazelnut": [
+   0.699,
+   0.176
+  ],
+  "hazelnut/crack": [
+   0.7,
+   0.281
+  ],
+  "hazelnut/cut": [
+   0.7,
+   0.139
+  ],
+  "hazelnut/hole": [
+   0.776,
+   0.206
+  ],
+  "hazelnut/print": [
+   0.625,
+   0.09
+  ],
+  "leather": [
+   0.171,
+   0.439
+  ],
+  "leather/color": [
+   0.232,
+   0.5
+  ],
+  "leather/cut": [
+   0.198,
+   0.387
+  ],
+  "leather/fold": [
+   0.067,
+   0.442
+  ],
+  "leather/glue": [
+   0.142,
+   0.54
+  ],
+  "leather/poke": [
+   0.191,
+   0.309
+  ],
+  "metal_nut": [
+   0.642,
+   0.828
+  ],
+  "metal_nut/bent": [
+   0.557,
+   0.87
+  ],
+  "metal_nut/color": [
+   0.645,
+   0.829
+  ],
+  "metal_nut/flip": [
+   0.746,
+   0.881
+  ],
+  "metal_nut/scratch": [
+   0.643,
+   0.722
+  ],
+  "tile": [
+   0.464,
+   0.455
+  ],
+  "tile/crack": [
+   0.507,
+   0.256
+  ],
+  "tile/glue_strip": [
+   0.522,
+   0.475
+  ],
+  "tile/gray_stroke": [
+   0.377,
+   0.566
+  ],
+  "tile/oil": [
+   0.437,
+   0.383
+  ],
+  "tile/rough": [
+   0.45,
+   0.568
+  ]
+ }
+}
