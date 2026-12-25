@@ -13,7 +13,7 @@ Click a picture for the full PDF.
 | | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
 | **Title** | Show it one good hazelnut. It spots the damaged ones. | Spot the defect. | Similar defects end up side by side. | 15 products. One good photo of each. | Four questions about a defect |
-| **Main picture** | One giant hazelnut, half photo, half heatmap | Eight photos to search, heatmaps as answers | Clustering map made of about 460 defect photos | Wall of 15 photos, each beside its heatmap | Four large panels: broken? where? what shape? what kind? |
+| **Main picture** | One giant hazelnut, half photo, half heatmap | Eight photos to search, heatmaps as answers | Clustering map made of 520 defect photos | Wall of 15 photos, each beside its heatmap | Four large panels: broken? where? what shape? what kind? |
 | **Comes first** | Anomaly detection | A game for people walking past | Defect clustering | Performance on every product | The four tasks, by name |
 | **Products shown large** | 1 (all 15 in the graph) | 8 | 6 | 15 | 3 (all 15 in a strip) |
 | **Score per product** | Graph | No | No | On each photo | Strip |
