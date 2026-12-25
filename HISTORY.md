@@ -397,3 +397,9 @@ Each finished experiment has a folder `experiments/YYYY-MM-DD_<short-name>/` wit
 
 - Fabian rejected the maps made of photo circles; replaced by dot-style t-SNE graphs. New step-by-step rows: good photo, new photo, DINOv2 patches, anomaly map, SAM regions, defect mask.
 - `poster/gallery.py` rebuilds them into `poster/gallery/`. No new benchmark. Waiting for Fabian's choice before the next poster. Report: `reports/2026-12-25_poster-concepts.md`.
+
+## 2026-12-25 11:40 Poster version 6: every part of the project
+
+- One question per section with its technologies; simple examples first, then hard MVTec AD 2 scenes (many objects, tiny defects, four lights).
+- Shows the drop from 96.5 to 67.7 image AUROC between MVTec AD and MVTec AD 2 (same setup, usual light). Lighting is not the main cause (0 to 4 points).
+- New illustration maps for walnuts, wall plugs and fabric (`poster/lighting.py`), not a benchmark. Waiting for Fabian's feedback. Report: `reports/2026-12-25_poster-concepts.md`.

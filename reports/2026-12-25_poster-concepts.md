@@ -44,3 +44,9 @@ The last fixes, made after the cold read, were checked by the lead agent and not
 ## Next version: pictures to choose from
 
 Fabian finds the photo circles of the defect maps unreadable and wants one section per question, with the technologies named. Candidates in [`poster/gallery/`](../poster/gallery/): step-by-step rows for [bottle](../poster/gallery/steps_bottle.png), [zipper](../poster/gallery/steps_zipper.png), [tile](../poster/gallery/steps_tile.png) and [hazelnut](../poster/gallery/steps_hazelnut.png), dot-style t-SNE graphs, and a [score graph](../poster/gallery/scores.png). The other candidates are existing experiment figures.
+
+## Version 6: every part of the project
+
+[![6](../poster/preview/6_all_questions.jpg)](../poster/pdf/6_all_questions.pdf)
+
+One question per section, with its technologies: detection, localization and segmentation (DINOv2, SAM); clustering and classification; easy against hard dataset (many objects, tiny defects, new light); defect memory; WinCLIP; small networks; score of all 15 products. One Claude Sonnet reader reviewed it; its seven main points were fixed, and the fixes were checked by the lead agent only.
