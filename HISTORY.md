@@ -416,5 +416,5 @@ Each finished experiment has a folder `experiments/YYYY-MM-DD_<short-name>/` wit
 ## 2026-12-25 19:35 EXP-020 WinCLIP+ defect memory and fusion; poster v7 and v8
 
 - DGX jobs 14327 to 14330 (`prod10`, A100 `1g.10gb`), commit `7508418`, 20 to 38 min each. Outputs: DGX HOME `results/exp020-*`, Mac `results/exp020/`. Image AUROC at 16-shot, DINOv2 → both + 4 defect images: 98.2 → 99.1 (MVTec AD), 71.2 → 75.4 (MVTec AD 2). Localization is best without WinCLIP+. Report: `experiments/2026-12-25_winclip-defect-memory-fusion/REPORT.md`.
-- Poster v7: AnomalyDINO in the title. v8: Fabian's layout changes, AU-PRO next to AUROC, speed charts, fusion results. Notes: `poster/README.md`.
+- Poster v7: AnomalyDINO in the title. v8: Fabian's layout changes, AU-PRO next to AUROC, speed charts, fusion results. v9 (19:50): goal and vocabulary first, defect memory and WinCLIP explained before the combined scores, takeaway under the charts; read by a Sonnet reviewer as a visitor. Notes: `poster/README.md`.
 - Open: printer bleed, Overleaf test, PDF due 2026-12-28.

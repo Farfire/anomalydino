@@ -4,7 +4,7 @@ Print deadline: **2026-12-28**. Session: 2027-01-05, 13:45 to 17:00. Compare the
 
 | Path | Use |
 |---|---|
-| [`versions/`](versions/) | The posters, one `.tex` file each. `v1` is the previous draft; `v2`, `v3` and `v4` present the paper in three ways; `v5` is version 4 with technical titles; `v6` adds one-shot wording and outlined defects; `v7` is version 6 with AnomalyDINO in the title; **current: `v8`, one title per section, detection and localization scores, DINOv2 + WinCLIP, QR code at the top** |
+| [`versions/`](versions/) | The posters, one `.tex` file each. `v1` is the previous draft; `v2`, `v3` and `v4` present the paper in three ways; `v5` is version 4 with technical titles; `v6` adds one-shot wording and outlined defects; `v7` is version 6 with AnomalyDINO in the title; `v8` has one title per section, detection and localization scores, DINOv2 + WinCLIP, QR code at the top; **current: `v9`, version 8 with the goal and vocabulary first, and the combined DINOv2 + WinCLIP result after its two ideas** |
 | [`pdf/`](pdf/) | Compiled posters, ready to print |
 | [`poster.sty`](poster.sty) | Names, project title, link, fonts, and the sentence for each result (shared by all versions) |
 | [`make_figures.py`](make_figures.py), [`embed.py`](embed.py), [`gallery.py`](gallery.py), [`lighting.py`](lighting.py), [`marks.py`](marks.py) | Rebuild the pictures; `embed.py` first, for the clustering maps |
@@ -13,7 +13,7 @@ Print deadline: **2026-12-28**. Session: 2027-01-05, 13:45 to 17:00. Compare the
 
 1. From the repo root: `git archive --format=zip -o anomalydino-poster.zip HEAD:poster`
 2. Overleaf: New Project, Upload Project, choose the zip.
-3. Compiler pdfLaTeX, main document `versions/v8.tex` (or another version).
+3. Compiler pdfLaTeX, main document `versions/v9.tex` (or another version).
 
 Blocks are placed with `\at{x}{y}{width}{text}` and `\img{x}{y}{width}{file}`, in mm from the top-left corner. Text does not push other blocks down, so look at the PDF after changing a sentence.
 
@@ -62,6 +62,6 @@ Also used:
 
 ## Rebuild the pictures
 
-`ANOMALYDINO_ROOT=<checkout with data/ and results/> FIRA_DIR=<folder with FiraSans .otf files> python poster/make_figures.py`, then the same with `poster/v8_figures.py` for version 8. `python poster/make_v8.py` (from the repository root) rewrites `versions/v8.tex`.
+`ANOMALYDINO_ROOT=<checkout with data/ and results/> FIRA_DIR=<folder with FiraSans .otf files> python poster/make_figures.py`, then the same with `poster/v8_figures.py` for version 8. `python poster/make_v8.py` (from the repository root) rewrites `versions/v8.tex`. Version 9: `poster/v9_figures.py` (charts), then `poster/make_v9.py`.
 
 `logo_centralesupelec.png` is the emblem cropped from the logo on centralesupelec.fr. Photos: MVTec AD, CC BY-NC-SA 4.0, non-commercial.
