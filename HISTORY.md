@@ -420,8 +420,9 @@ Each finished experiment has a folder `experiments/YYYY-MM-DD_<short-name>/` wit
 - Poster v7: AnomalyDINO in the title. v8: Fabian's layout changes, AU-PRO next to AUROC, speed charts, fusion results. v9 (19:47): goal and vocabulary first, defect memory and WinCLIP explained before the combined scores, takeaway under the charts; read by a Sonnet reviewer as a visitor. Notes: `poster/README.md`.
 - Open: printer bleed, Overleaf test, PDF due 2026-12-28.
 
-## 2026-12-25 21:25 EXP-021 inference time; poster v10, v11 and v12
+## 2026-12-25 21:25 EXP-021 inference time; poster v10 to v14 (updated 22:15)
 
 - DGX job 14339 (`prod10`, A100 `1g.10gb`, 00:17:03). Time per image at 16-shot: DINOv2 + 4 defect images 146 ms, WinCLIP+ 373 ms. Report: `experiments/2026-12-25_inference-time/REPORT.md`.
 - Poster rebuilt after Fabian's feedback: existing work on the left, ours on the right, separate detection and localization pipelines, charts instead of tables. v10 black panel, v11 all white, v12 all white without distillation and complex scenes. Method kept: DINOv2 with 16 normal + 4 defect images.
-- Open: choice of version and t-SNE drawing, printer bleed, Overleaf test, PDF due 2026-12-28. Notes: `poster/README.md`.
+- v13 (one white area) and v14 (three columns), both from v10: one hazelnut followed from photo to score (0.43, normal ones 0.24) and outline, images per category (273 normal / 84 defective; 401 / 88), density clouds.
+- Open: v13 or v14, printer bleed, Overleaf test, PDF due 2026-12-28. Notes: `poster/README.md`.

@@ -175,6 +175,7 @@ def build(name, dark, light, tsne="B"):
     print(name, "gaps: left", gl, "right", gr)
 
 
-build("v10", True, False)
-build("v11", False, False)
-build("v12", False, True)
+if __name__ == "__main__":
+    build("v10", True, False)
+    build("v11", False, False)
+    build("v12", False, True)

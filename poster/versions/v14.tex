@@ -1,0 +1,176 @@
+\documentclass{article}
+\usepackage{poster}
+\begin{document}
+\begin{poster}
+\fill[night] (0,0) rectangle (594,70);\fill[night] (0,0) rectangle (176,841);
+\titleat{22}{9}{400}{96}{white}{AnomalyDINO:}
+\titleat{22}{45}{500}{51}{white}{Few-Shot Defect Detection, Localization and Classification}
+\at[right]{350.00}{13.00}{150.00}{\fs{29}\color{white}\names}
+\fill[white] (530,9) rectangle (572,51);\node[anchor=north west,inner sep=0] at (532,11) {\qrcode[height=38mm]{\repourl}};
+\at[center]{516.00}{53.00}{70.00}{\fs{19}\color{white}\bfseries\faGithub\ GitHub project}
+\at[left]{22.00}{85.00}{146.00}{\fs{31}\color{white}\bfseries The paper}
+\at[left]{22.00}{102.00}{140.00}{\fs{25}\color{white}Damm et al., WACV 2025\par\vspace{3mm}\textbf{Goal:} find product defects from a few normal images.\par\vspace{3mm}\textbf{Model:} DINOv2 (Meta), used without any training.\par\vspace{4mm}\textbf{Published one-shot image AUROC:}}
+\node[anchor=north west,inner sep=0] at (22.00,177.00) {\includegraphics[width=140.00mm]{v10_paper_dark.pdf}};
+\at[left]{22.00}{252.50}{146.00}{\fs{31}\color{white}\bfseries All 15 MVTec AD categories}
+\at[left]{22.00}{268.50}{148.00}{\fs{24}\color{white}Average per category: \textbf{273 normal} and \textbf{84 defective} images (ratio 3.3 : 1)}
+\img{22.00}{293.50}{44.00}{e_wall_01.jpg}
+\at[center]{17.00}{338.00}{54.00}{\fs{21}\color{white}Bottle}
+\img{70.00}{293.50}{44.00}{e_wall_02.jpg}
+\at[center]{65.00}{338.00}{54.00}{\fs{21}\color{white}Cable}
+\img{118.00}{293.50}{44.00}{e_wall_03.jpg}
+\at[center]{113.00}{338.00}{54.00}{\fs{21}\color{white}Hazelnut}
+\img{22.00}{351.50}{44.00}{e_wall_04.jpg}
+\at[center]{17.00}{396.00}{54.00}{\fs{21}\color{white}Metal~nut}
+\img{70.00}{351.50}{44.00}{e_wall_05.jpg}
+\at[center]{65.00}{396.00}{54.00}{\fs{21}\color{white}Tile}
+\img{118.00}{351.50}{44.00}{e_wall_06.jpg}
+\at[center]{113.00}{396.00}{54.00}{\fs{21}\color{white}Wood}
+\img{22.00}{409.50}{44.00}{e_wall_07.jpg}
+\at[center]{17.00}{454.00}{54.00}{\fs{21}\color{white}Transistor}
+\img{70.00}{409.50}{44.00}{e_wall_08.jpg}
+\at[center]{65.00}{454.00}{54.00}{\fs{21}\color{white}Pill}
+\img{118.00}{409.50}{44.00}{e_wall_09.jpg}
+\at[center]{113.00}{454.00}{54.00}{\fs{21}\color{white}Carpet}
+\img{22.00}{467.50}{44.00}{e_wall_10.jpg}
+\at[center]{17.00}{512.00}{54.00}{\fs{21}\color{white}Zipper}
+\img{70.00}{467.50}{44.00}{e_wall_11.jpg}
+\at[center]{65.00}{512.00}{54.00}{\fs{21}\color{white}Toothbrush}
+\img{118.00}{467.50}{44.00}{e_wall_12.jpg}
+\at[center]{113.00}{512.00}{54.00}{\fs{21}\color{white}Leather}
+\img{22.00}{525.50}{44.00}{e_wall_13.jpg}
+\at[center]{17.00}{570.00}{54.00}{\fs{21}\color{white}Screw}
+\img{70.00}{525.50}{44.00}{e_wall_14.jpg}
+\at[center]{65.00}{570.00}{54.00}{\fs{21}\color{white}Grid}
+\img{118.00}{525.50}{44.00}{e_wall_15.jpg}
+\at[center]{113.00}{570.00}{54.00}{\fs{21}\color{white}Capsule}
+\at[left]{22.00}{611.00}{146.00}{\fs{31}\color{white}\bfseries All 8 MVTec AD 2 categories}
+\at[left]{22.00}{627.00}{148.00}{\fs{24}\color{white}Average per category: \textbf{401 normal} and \textbf{88 defective} images (ratio 4.6 : 1)}
+\img{22.00}{652.00}{44.00}{v10_ad2_can.jpg}
+\at[center]{17.00}{696.50}{54.00}{\fs{21}\color{white}Can}
+\img{70.00}{652.00}{44.00}{v10_ad2_fabric.jpg}
+\at[center]{65.00}{696.50}{54.00}{\fs{21}\color{white}Fabric}
+\img{118.00}{652.00}{44.00}{v10_ad2_fruit_jelly.jpg}
+\at[center]{113.00}{696.50}{54.00}{\fs{21}\color{white}Fruit jelly}
+\img{22.00}{710.00}{44.00}{v10_ad2_rice.jpg}
+\at[center]{17.00}{754.50}{54.00}{\fs{21}\color{white}Rice}
+\img{70.00}{710.00}{44.00}{v10_ad2_sheet_metal.jpg}
+\at[center]{65.00}{754.50}{54.00}{\fs{21}\color{white}Sheet metal}
+\img{118.00}{710.00}{44.00}{v10_ad2_vial.jpg}
+\at[center]{113.00}{754.50}{54.00}{\fs{21}\color{white}Vial}
+\img{22.00}{768.00}{44.00}{v10_ad2_wallplugs.jpg}
+\at[center]{17.00}{812.50}{54.00}{\fs{21}\color{white}Wall plugs}
+\img{70.00}{768.00}{44.00}{v10_ad2_walnuts.jpg}
+\at[center]{65.00}{812.50}{54.00}{\fs{21}\color{white}Walnuts}
+\draw[rule,line width=.7mm] (384,84) -- (384,824);
+\at[left]{190.00}{84.00}{186.00}{\fs{38}\color{ink}\bfseries Defect detection}
+\at[center]{192.00}{101.00}{86.00}{\fs{23}\color{ink}\bfseries Normal image}
+\img{204.00}{111.50}{62.00}{v13_ref.jpg}
+\draw[-{Stealth[length=6mm,width=7mm]},line width=1.7mm,ours,rounded corners=3mm] (235.00,175.50) -- (235.00,187.00);
+\at[center]{288.00}{101.00}{86.00}{\fs{23}\color{ink}\bfseries Test image}
+\img{300.00}{111.50}{62.00}{v13_test.jpg}
+\draw[-{Stealth[length=6mm,width=7mm]},line width=1.7mm,ours,rounded corners=3mm] (331.00,175.50) -- (331.00,187.00);
+\fill[night,rounded corners=3mm] (190.00,189.00) rectangle ++(186.00,18.00);
+\at[center]{190.00}{193.50}{186.00}{\fs{22}\color{white}\textbf{DINOv2:} one embedding per patch of 14 $\times$ 14 px}
+\draw[-{Stealth[length=6mm,width=7mm]},line width=1.7mm,ours,rounded corners=3mm] (235.00,209.00) -- (247.00,220.00);
+\draw[-{Stealth[length=6mm,width=7mm]},line width=1.7mm,ours,rounded corners=3mm] (331.00,209.00) -- (319.00,220.00);
+\at[center]{190.00}{222.00}{186.00}{\fs{24}\color{ink}\bfseries Nearest neighbor by cosine similarity}
+\img{190.00}{234.00}{32.00}{v13_patch_good_test.jpg}
+\img{247.00}{234.00}{32.00}{v13_patch_good_ref.jpg}
+\at[center]{222.00}{242.00}{25.00}{\fs{34}\color{ink}\bfseries\color[HTML]{0B8F52} 0.96}
+\img{287.00}{234.00}{32.00}{v13_patch_bad_test.jpg}
+\img{344.00}{234.00}{32.00}{v13_patch_bad_ref.jpg}
+\at[center]{319.00}{242.00}{25.00}{\fs{34}\color{ink}\bfseries\color[HTML]{E03131} 0.53}
+\at[center]{186.00}{267.00}{40.00}{\fs{18}\color{ink}test patch}
+\at[center]{238.50}{267.00}{49.00}{\fs{18}\color{ink}normal patch}
+\at[center]{283.00}{267.00}{40.00}{\fs{18}\color{ink}test patch}
+\at[center]{335.50}{267.00}{49.00}{\fs{18}\color{ink}normal patch}
+\draw[line width=1.7mm,ours,rounded corners=3mm] (332,276) -- (332,281) -- (234,281);
+\draw[-{Stealth[length=6mm,width=7mm]},line width=1.7mm,ours,rounded corners=3mm] (234.00,276.00) -- (234.00,290.00);
+\at[center]{187.00}{291.00}{94.00}{\fs{23}\color{ink}\bfseries Distance = 1 -- cosine}
+\img{199.00}{301.50}{70.00}{v13_dist.jpg}
+\draw[-{Stealth[length=6mm,width=7mm]},line width=1.7mm,ours,rounded corners=3mm] (273.00,336.00) -- (288.00,336.00);
+\at[center]{290.00}{300.00}{86.00}{\fs{24}\color{ink}\bfseries Image score}
+\at[center]{290.00}{309.00}{86.00}{\fs{66}\color{ink}\bfseries\color[HTML]{E03131} 0.43}
+\at[center]{290.00}{335.00}{86.00}{\fs{21}\color{ink}mean of the \textbf{top 1\,\%}\\distances (in blue)}
+\at[center]{290.00}{357.00}{86.00}{\fs{21}\color{ink}Normal hazelnuts:\\\textbf{\color[HTML]{0B8F52}0.24} on average}
+\at[left]{190.00}{387.33}{186.00}{\fs{38}\color{ink}\bfseries Defect localization}
+\at[center]{169.00}{404.33}{92.00}{\fs{20}\color{ink}\bfseries\mbox{Anomaly map}}
+\img{190.00}{414.83}{50.00}{step_hazelnut_4.jpg}
+\at[center]{237.00}{404.33}{92.00}{\fs{20}\color{ink}\bfseries\mbox{Segment Anything (SAM)}}
+\img{258.00}{414.83}{50.00}{step_hazelnut_5.jpg}
+\draw[-{Stealth[length=6mm,width=7mm]},line width=1.7mm,ours,rounded corners=3mm] (243.00,439.83) -- (255.00,439.83);
+\at[center]{305.00}{404.33}{92.00}{\fs{20}\color{ink}\bfseries\mbox{Defect outline}}
+\img{326.00}{414.83}{50.00}{step_hazelnut_6.jpg}
+\draw[-{Stealth[length=6mm,width=7mm]},line width=1.7mm,ours,rounded corners=3mm] (311.00,439.83) -- (323.00,439.83);
+\node[anchor=north west,inner sep=0] at (190.00,467.33) {\includegraphics[width=186.00mm]{v14_sam.pdf}};
+\at[center]{190.00}{534.33}{186.00}{\fs{20}\color{ink}\textbf{Mean IoU} = overlap between the outline and the true defect (100\,\% = perfect)}
+\at[left]{190.00}{558.67}{186.00}{\fs{38}\color{ink}\bfseries WinCLIP+ vs DINOv2}
+\at[center]{178.00}{575.67}{84.00}{\fs{23}\color{ink}\bfseries Test image}
+\begin{scope}\clip (190.00,586.17) rectangle ++(60.00,44.00);\node[inner sep=0] at (220.00,608.17) {\includegraphics[width=60.00mm]{cmp_leather_photo.jpg}};\end{scope}
+\at[center]{241.00}{575.67}{84.00}{\fs{23}\color{ink}\bfseries WinCLIP+}
+\begin{scope}\clip (253.00,586.17) rectangle ++(60.00,44.00);\node[inner sep=0] at (283.00,608.17) {\includegraphics[width=60.00mm]{cmp_leather_winclip.jpg}};\end{scope}
+\at[center]{304.00}{575.67}{84.00}{\fs{23}\color{ink}\bfseries DINOv2}
+\begin{scope}\clip (316.00,586.17) rectangle ++(60.00,44.00);\node[inner sep=0] at (346.00,608.17) {\includegraphics[width=60.00mm]{cmp_leather_dinov2.jpg}};\end{scope}
+\at[left]{190.00}{646.00}{186.00}{\fs{38}\color{ink}\bfseries Classification and clustering}
+\node[anchor=north west,inner sep=0] at (213.00,662.00) {\includegraphics[width=140.00mm]{v10_tsne_D.pdf}};
+\at[left]{294.00}{720.00}{80.00}{\fs{20}\color{muted}\textbf{t-SNE map:}\\one dot = one image}
+\fill[cgood] (190.00,746.00) rectangle ++(34.80,30.00);
+\begin{scope}\clip (191.00,747.00) rectangle ++(32.80,19.50);\node[inner sep=0] at (207.40,756.75) {\includegraphics[width=32.80mm]{good_hazelnut.jpg}};\end{scope}
+\at[center]{190.00}{766.70}{34.80}{\fs{20}\color{white}\bfseries Normal}
+\fill[ccrack] (227.80,746.00) rectangle ++(34.80,30.00);
+\begin{scope}\clip (228.80,747.00) rectangle ++(32.80,19.50);\node[inner sep=0] at (245.20,756.75) {\includegraphics[width=32.80mm]{p_h_crack.jpg}};\end{scope}
+\at[center]{227.80}{766.70}{34.80}{\fs{20}\color{white}\bfseries Crack}
+\fill[ccut] (265.60,746.00) rectangle ++(34.80,30.00);
+\begin{scope}\clip (266.60,747.00) rectangle ++(32.80,19.50);\node[inner sep=0] at (283.00,756.75) {\includegraphics[width=32.80mm]{p_cut.jpg}};\end{scope}
+\at[center]{265.60}{766.70}{34.80}{\fs{20}\color{white}\bfseries Cut}
+\fill[chole] (303.40,746.00) rectangle ++(34.80,30.00);
+\begin{scope}\clip (304.40,747.00) rectangle ++(32.80,19.50);\node[inner sep=0] at (320.80,756.75) {\includegraphics[width=32.80mm]{p_hole.jpg}};\end{scope}
+\at[center]{303.40}{766.70}{34.80}{\fs{20}\color{white}\bfseries Hole}
+\fill[cprint] (341.20,746.00) rectangle ++(34.80,30.00);
+\begin{scope}\clip (342.20,747.00) rectangle ++(32.80,19.50);\node[inner sep=0] at (358.60,756.75) {\includegraphics[width=32.80mm]{p_print.jpg}};\end{scope}
+\at[center]{341.20}{766.70}{34.80}{\fs{20}\color{white}\bfseries Print}
+\at[center]{190.00}{781.00}{62.00}{\fs{23}\color{ink}\bfseries With labels}
+\at[center]{190.00}{790.00}{62.00}{\fs{20}\color{muted}accuracy}
+\at[center]{190.00}{798.00}{62.00}{\fs{42}\color{ours}\bfseries 88\,\%}
+\at[center]{190.00}{814.00}{62.00}{\fs{21}\color{ink}logistic regression}
+\at[center]{252.00}{781.00}{124.00}{\fs{23}\color{ink}\bfseries Without labels}
+\at[center]{252.00}{790.00}{124.00}{\fs{20}\color{muted}purity}
+\at[center]{252.00}{798.00}{62.00}{\fs{42}\color{ours}\bfseries 76\,\%}
+\at[center]{252.00}{814.00}{62.00}{\fs{21}\color{ink}k-means}
+\at[center]{314.00}{798.00}{62.00}{\fs{42}\color{ours}\bfseries 74\,\%}
+\at[center]{314.00}{814.00}{62.00}{\fs{21}\color{ink}e-means}
+\draw[rule,line width=.6mm] (252.0,782.0) -- (252.0,822.0);
+\at[left]{392.00}{84.00}{180.00}{\fs{38}\color{ink}\bfseries Robustness: light and scene}
+\at[left]{392.00}{101.00}{180.00}{\fs{23}\color{ink}\bfseries Regular light}
+\begin{scope}\clip (392.00,111.00) rectangle ++(89.00,37.00);\node[inner sep=0] at (436.50,115.50) {\includegraphics[width=89.00mm]{e_walnuts_regular.jpg}};\end{scope}
+\begin{scope}\clip (483.00,111.00) rectangle ++(89.00,37.00);\node[inner sep=0] at (527.50,115.50) {\includegraphics[width=89.00mm]{light_walnuts_regular_map.jpg}};\end{scope}
+\at[left]{392.00}{150.50}{180.00}{\fs{23}\color{ink}\bfseries Overexposed}
+\begin{scope}\clip (392.00,160.50) rectangle ++(89.00,37.00);\node[inner sep=0] at (436.50,165.00) {\includegraphics[width=89.00mm]{e_walnuts_overexposed.jpg}};\end{scope}
+\begin{scope}\clip (483.00,160.50) rectangle ++(89.00,37.00);\node[inner sep=0] at (527.50,165.00) {\includegraphics[width=89.00mm]{light_walnuts_overexposed_map.jpg}};\end{scope}
+\at[left]{392.00}{200.00}{180.00}{\fs{23}\color{ink}\bfseries Side light}
+\begin{scope}\clip (392.00,210.00) rectangle ++(89.00,37.00);\node[inner sep=0] at (436.50,214.50) {\includegraphics[width=89.00mm]{e_walnuts_shift_1.jpg}};\end{scope}
+\begin{scope}\clip (483.00,210.00) rectangle ++(89.00,37.00);\node[inner sep=0] at (527.50,214.50) {\includegraphics[width=89.00mm]{light_walnuts_shift_1_map.jpg}};\end{scope}
+\at[left]{392.00}{249.50}{180.00}{\fs{23}\color{ink}\bfseries Many objects}
+\begin{scope}\clip (392.00,259.50) rectangle ++(89.00,37.00);\node[inner sep=0] at (436.50,292.00) {\includegraphics[width=89.00mm]{e_wallplugs_regular.jpg}};\end{scope}
+\begin{scope}\clip (483.00,259.50) rectangle ++(89.00,37.00);\node[inner sep=0] at (527.50,292.00) {\includegraphics[width=89.00mm]{light_wallplugs_regular_map.jpg}};\end{scope}
+\at[left]{392.00}{299.00}{180.00}{\fs{23}\color{ink}\bfseries Busy pattern}
+\begin{scope}\clip (392.00,309.00) rectangle ++(89.00,37.00);\node[inner sep=0] at (436.50,322.50) {\includegraphics[width=89.00mm]{m_fabric_regular.jpg}};\end{scope}
+\begin{scope}\clip (483.00,309.00) rectangle ++(89.00,37.00);\node[inner sep=0] at (527.50,322.50) {\includegraphics[width=89.00mm]{light_fabric_regular_map.jpg}};\end{scope}
+\at[left]{392.00}{370.33}{180.00}{\fs{38}\color{ink}\bfseries Memory of known defects}
+\begin{scope}\clip (392.00,397.83) rectangle ++(43.25,43.00);\node[inner sep=0] at (413.62,419.33) {\includegraphics[width=43.25mm]{cmp_nut_good_1.jpg}};\end{scope}
+\begin{scope}\clip (436.25,397.83) rectangle ++(43.25,43.00);\node[inner sep=0] at (457.88,419.33) {\includegraphics[width=43.25mm]{cmp_nut_good_2.jpg}};\end{scope}
+\begin{scope}\clip (484.50,397.83) rectangle ++(43.25,43.00);\node[inner sep=0] at (506.12,419.33) {\includegraphics[width=43.25mm]{e_nut_1.jpg}};\end{scope}
+\begin{scope}\clip (528.75,397.83) rectangle ++(43.25,43.00);\node[inner sep=0] at (550.38,419.33) {\includegraphics[width=43.25mm]{e_nut_3.jpg}};\end{scope}
+\at[left]{392.00}{442.83}{180.00}{\fs{21}\color{ink}A patch close to a known defect gets a higher score.}
+\at[center]{392.00}{387.33}{87.50}{\fs{23}\color{ink}\bfseries 16 normal images}
+\at[center]{484.50}{387.33}{87.50}{\fs{23}\color{ink}\bfseries + 4 defect images}
+\at[left]{392.00}{474.67}{180.00}{\fs{38}\color{ink}\bfseries Comparison of methods}
+\at[left]{392.00}{491.67}{186.00}{\fs{20}\color{ink}\textcolor[HTML]{1C7ED6}{\rule[.02em]{.75em}{.75em}}\ WinCLIP+ \hspace{7mm} \textcolor[HTML]{D9480F}{\rule[.02em]{.75em}{.75em}}\ DINOv2 \hspace{7mm} \textcolor[HTML]{2B8A3E}{\rule[.02em]{.75em}{.75em}}\ \textbf{DINOv2 + 4 defect images}}
+\node[anchor=north west,inner sep=0] at (392.00,505.67) {\includegraphics[width=89.00mm]{v14_auroc_mvtec.pdf}};
+\node[anchor=north west,inner sep=0] at (483.00,505.67) {\includegraphics[width=89.00mm]{v14_auroc_ad2.pdf}};
+\node[anchor=north west,inner sep=0] at (392.00,602.67) {\includegraphics[width=89.00mm]{v14_aupro.pdf}};
+\node[anchor=north west,inner sep=0] at (483.00,602.67) {\includegraphics[width=89.00mm]{v14_speed.pdf}};
+\at[left]{392.00}{719.00}{180.00}{\fs{38}\color{ink}\bfseries Distillation for edge devices}
+\node[anchor=north west,inner sep=0] at (392.00,736.00) {\includegraphics[width=180.00mm]{v14_distill.pdf}};
+\end{poster}
+\end{document}
