@@ -1,8 +1,26 @@
 # Posters for the deep learning session
 
-## Current versions: v1 to v4
+## Current version: v5
 
-**Recommendation: v3.** It explains the paper inside the main example and shows at once what is ours.
+[![v5](../poster/preview/v5.jpg)](../poster/pdf/v5.pdf)
+
+Fabian chose the layout of v4 and asked for more technical titles. v4 is kept unchanged.
+
+| v4 | v5 |
+|---|---|
+| Can we outline the defect? | Defect detection and localization |
+| What type of defect is it? | Defect classification and clustering |
+| Where does it still struggle? | Robustness to lighting and scene complexity |
+| What if it also sees defects? | Memory bank of known defects |
+| Can WinCLIP find defects from words? | WinCLIP: zero-shot with text prompts |
+| How many good photos are enough? | Zero-shot vs few-shot (0 to 32 photos) |
+| Distillation: can it fit a small device? | Distillation for edge devices |
+
+Descriptions use standard terms (cosine distance, IoU, purity, false positive rate), and the e-means memory compression result was added. One Claude Sonnet reader reviewed it as a technical audience; the fixes were checked by the lead agent only.
+
+## Versions v1 to v4
+
+**Recommended at that time: v3.** It explains the paper inside the main example and shows at once what is ours.
 
 | v1 | v2 | v3 | v4 |
 |---|---|---|---|

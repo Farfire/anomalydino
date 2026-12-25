@@ -1,10 +1,10 @@
 # AnomalyDINO poster (A1 portrait, 594 x 841 mm)
 
-Print deadline: **2026-12-28**. Session: 2027-01-05, 13:45 to 17:00. Compare the four versions in the [report](../reports/2026-12-25_poster-concepts.md).
+Print deadline: **2026-12-28**. Session: 2027-01-05, 13:45 to 17:00. Compare the versions in the [report](../reports/2026-12-25_poster-concepts.md).
 
 | Path | Use |
 |---|---|
-| [`versions/`](versions/) | The posters, one `.tex` file each. `v1` is the previous draft; `v2`, `v3` and `v4` present the paper in three ways |
+| [`versions/`](versions/) | The posters, one `.tex` file each. `v1` is the previous draft; `v2`, `v3` and `v4` present the paper in three ways; **current: `v5`**, version 4 with technical titles |
 | [`pdf/`](pdf/) | Compiled posters, ready to print |
 | [`poster.sty`](poster.sty) | Names, project title, link, fonts, and the sentence for each result (shared by all versions) |
 | [`make_figures.py`](make_figures.py), [`embed.py`](embed.py), [`gallery.py`](gallery.py), [`lighting.py`](lighting.py) | Rebuild the pictures; `embed.py` first, for the clustering maps |
@@ -13,7 +13,7 @@ Print deadline: **2026-12-28**. Session: 2027-01-05, 13:45 to 17:00. Compare the
 
 1. From the repo root: `git archive --format=zip -o anomalydino-poster.zip HEAD:poster`
 2. Overleaf: New Project, Upload Project, choose the zip.
-3. Compiler pdfLaTeX, main document `versions/v3.tex` (or another version).
+3. Compiler pdfLaTeX, main document `versions/v5.tex` (or another version).
 
 Blocks are placed with `\at{x}{y}{width}{text}` and `\img{x}{y}{width}{file}`, in mm from the top-left corner. Text does not push other blocks down, so look at the PDF after changing a sentence.
 
@@ -34,7 +34,7 @@ Also used:
 | 96.5 and 67.7 % image AUROC | MVTec AD and MVTec AD 2 (usual light), 1 good photo, 448 px, 3 seeds | [EXP-001](../experiments/2026-12-07_mvtec-1shot-reproduction/REPORT.md), [EXP-002](../experiments/2026-12-09_mvtec-ad2-shots-lighting/REPORT.md) |
 | WinCLIP 94.2 %, DINOv2 about 3 times faster | 1 good photo; 364 and 127 ms per photo | [EXP-005](../experiments/2026-12-12_mvtec-ad-dinov2-vs-winclip-shots/REPORT.md) |
 | 2, 16 and 131 photos per second; 98, 86 and 81 % | 448 px, 4 CPU cores, ONNX Runtime, autoencoder score trained on all good photos | [EXP-013](../experiments/2026-12-14_knowledge-distillation-edge/REPORT.md) |
-| k-means 76 %, e-means 74 % (76.1 and 74.4 % purity) | Same clustering task, 5 seeds | [EXP-017](../experiments/2026-12-19_emeans-vs-kmeans/REPORT.md) |
+| k-means 76 %, e-means 74 % (76.1 and 74.4 % purity) | Same clustering task, 5 seeds. Compression (v5): 1 % of the good patches kept, 16 good photos, 448 px, 98.17 to 97.37 | [EXP-017](../experiments/2026-12-19_emeans-vs-kmeans/REPORT.md) |
 | Zero-shot and few-shot chart, WinCLIP 90.4 % | MVTec AD, 0, 1, 4 and 16 good photos. DINOv2 with 0 compares the test photos with each other. "Exact defect names did worse" comes from a smaller test (76.7 against 83.9 %) | [EXP-005](../experiments/2026-12-12_mvtec-ad-dinov2-vs-winclip-shots/REPORT.md) |
 | MVTec AD 2 chart | 1, 2, 4, 8, 16, 32 good photos: 67.7, 70.0, 72.6, 71.3, 72.1, 70.9 % | [EXP-002](../experiments/2026-12-09_mvtec-ad2-shots-lighting/REPORT.md) |
 | Autoencoder embeddings, 98.1 % | Small autoencoder on DINOv2 embeddings, all good training photos, no memory bank | [EXP-012](../experiments/2026-12-14_autoencoder-embeddings-benchmark/REPORT.md) |
