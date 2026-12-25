@@ -42,7 +42,7 @@ Two people work in this repo: Fabian (owner, GitHub `Farfire`) and Timothée. If
 
 ## Compute: always use the A100 for heavy work
 - **Any heavy work that runs drastically faster on the A100 must run there**, not on Fabian's MacBook Pro M1 Pro (16 GB, no CUDA): full MVTec AD runs, multi-seed reproductions, reference-count and resolution sweeps, GPU timing benchmarks, training, distillation, large downloads. The Mac is for code, reading results and checks that finish in a few minutes.
-- **Follow the `hubia-dgx` skill** for everything DGX: turning on the VPN by command (you always have access; never ask Fabian to click), SSH (`ssh hubia-dgx`), Slurm jobs, storage, backups, and alerting Fabian on Slack with the `blocked-alert` skill if access fails (never by email).
+- **Follow the `hubia-dgx` skill** for everything DGX: turning on the VPN by command (you always have access; never ask Fabian to click), SSH (`ssh hubia-dgx`), Slurm jobs, storage, backups, and alerting Fabian on his iPhone with the `blocked-alert` skill if access fails (never by email).
 - Private connection values (login, hostname, VPN profile) live only in `~/.ssh/config` and `~/.config/hubia-dgx/env` on the Mac. Never write them into this public repo.
 
 ### This project on the DGX

@@ -379,3 +379,4 @@ Each finished experiment has a folder `experiments/YYYY-MM-DD_<short-name>/` wit
 
 - Renamed `EXPERIMENTS.md` to `HISTORY.md` (same content) and merged the short-lived second log into it.
 - `main` is now protected: teammates work on branches and Fabian approves their pull requests. Report: `reports/2026-12-24_teammate-onboarding-rules.md`.
+- 2026-12-25 21:51: the two progress reporters (`jobs/ad2_night_slack.sh`, `jobs/ad2_progress_slack.sh`) now send short iPhone notifications instead of Slack messages. Checked without sending; no experiment is running.

@@ -1,26 +1,19 @@
 #!/bin/bash
 # Plain progress reporter for the MVTec AD 2 experiments (no AI, takes no action). Runs on the Mac every 15 min
-# (launchd), reads the DGX queue over ssh and posts a short, supervisor-level message to Slack #anomalydino:
+# (launchd), reads the DGX queue over ssh and sends a short iPhone notification:
 # - running experiment: % done, expected end time, warning if no progress in 15 min (every check);
 # - waiting experiment: "waiting for a free GPU" (once per hour, not every check);
 # - finished experiment: its result in ML terms (image AUROC, PRO, effect of lighting), once.
 # Progress unit = one "=== Evaluate <object> ===" line in the job log; total and label come from the job comment
 # "total=N;label=...". Bookkeeping jobs (ad2-summary) are not reported. Stops itself when no experiment is left.
 set -u
-source ~/.config/slack-alerts/env
 ST=~/.cache/ad2-progress; mkdir -p $ST
-CHANNEL=anomalydino
 SEC_PER_PART=98   # measured on 13162 (full A100): 4h03 for 141 parts; used until the job has its own rate
 
-post() {
-  local p r
-  for ch in $CHANNEL ${SLACK_DEFAULT_CHANNEL:-agent-alerts}; do
-    p=$(python3 -c 'import json,sys; print(json.dumps({"channel": sys.argv[1], "text": sys.argv[2]}))' "$ch" "$1")
-    r=$(curl -sS -m 15 -X POST https://slack.com/api/chat.postMessage -H "Authorization: Bearer $SLACK_BOT_TOKEN" \
-        -H 'Content-type: application/json; charset=utf-8' --data "$p")
-    echo "$r" | grep -q '"error":"channel_not_found"' || break
-  done
-  echo "$(date '+%F %T') $r" | cut -c1-120 >> $ST/post.log
+post() {  # one short iPhone notification; the full message stays in the log
+  local text
+  text=$(printf '%s' "$1" | sed -E 's/:warning:/⚠️/g; s/:x:/❌/g; s/:(white_check_mark|checkered_flag):/✅/g; s/:[a-z_]+: ?//g; s/\*//g; s/^AnomalyDINO: //')
+  echo "$(date '+%F %T') $("$HOME/Coding/phone-notifications/bin/notify" anomalydino "$text" 2>&1) $text" >> $ST/post.log
 }
 
 host=$(ssh -G hubia-dgx | awk '/^hostname /{print $2}')
@@ -87,7 +80,7 @@ while IFS='|' read tag id state el done total age label; do
       left=$(( total > done ? (total - done) * rate : 0 ))
       eta=$(date -r $(( $(date +%s) + left )) '+%H:%M'); [ $left -gt 64800 ] && eta=$(date -r $(( $(date +%s) + left )) '+%a %H:%M')
       pct=0; [ "$total" -gt 0 ] && pct=$(( 100 * done / total ))
-      line=":arrows_counterclockwise: *$label*: $pct% done, expected to finish around *$eta*."
+      line=":arrows_counterclockwise: $label $pct% done, ETA $eta."
       if [ "$prev" -ge 0 ] && [ "$done" -le "$prev" ] && [ "$age" -gt 900 ]; then
         line="$line"$'\n'":warning: *No progress for $((age/60)) min: it may be stuck.*"
       fi
