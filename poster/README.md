@@ -4,16 +4,16 @@ Print deadline: **2026-12-28**. Session: 2027-01-05, 13:45 to 17:00. Compare the
 
 | Path | Use |
 |---|---|
-| [`versions/`](versions/) | The posters, one `.tex` file each. `v1` is the previous draft; `v2`, `v3` and `v4` present the paper in three ways; **current: `v5`**, version 4 with technical titles |
+| [`versions/`](versions/) | The posters, one `.tex` file each. `v1` is the previous draft; `v2`, `v3` and `v4` present the paper in three ways; `v5` is version 4 with technical titles; **current: `v6`**, with one-shot wording, outlined defects and more methods |
 | [`pdf/`](pdf/) | Compiled posters, ready to print |
 | [`poster.sty`](poster.sty) | Names, project title, link, fonts, and the sentence for each result (shared by all versions) |
-| [`make_figures.py`](make_figures.py), [`embed.py`](embed.py), [`gallery.py`](gallery.py), [`lighting.py`](lighting.py) | Rebuild the pictures; `embed.py` first, for the clustering maps |
+| [`make_figures.py`](make_figures.py), [`embed.py`](embed.py), [`gallery.py`](gallery.py), [`lighting.py`](lighting.py), [`marks.py`](marks.py) | Rebuild the pictures; `embed.py` first, for the clustering maps |
 
 ## Open in Overleaf
 
 1. From the repo root: `git archive --format=zip -o anomalydino-poster.zip HEAD:poster`
 2. Overleaf: New Project, Upload Project, choose the zip.
-3. Compiler pdfLaTeX, main document `versions/v5.tex` (or another version).
+3. Compiler pdfLaTeX, main document `versions/v6.tex` (or another version).
 
 Blocks are placed with `\at{x}{y}{width}{text}` and `\img{x}{y}{width}{file}`, in mm from the top-left corner. Text does not push other blocks down, so look at the PDF after changing a sentence.
 
@@ -39,6 +39,11 @@ Also used:
 | MVTec AD 2 chart | 1, 2, 4, 8, 16, 32 good photos: 67.7, 70.0, 72.6, 71.3, 72.1, 70.9 % | [EXP-002](../experiments/2026-12-09_mvtec-ad2-shots-lighting/REPORT.md) |
 | Autoencoder embeddings, 98.1 % | Small autoencoder on DINOv2 embeddings, all good training photos, no memory bank | [EXP-012](../experiments/2026-12-14_autoencoder-embeddings-benchmark/REPORT.md) |
 | ONNX Runtime and TensorRT | ONNX Runtime fastest on CPU; TensorRT fastest on GPU for the small networks, but plain PyTorch is faster for DINOv2 at 448 px. No real embedded device was tested | [Runtime report](../experiments/2026-12-14_onnx-tensorrt-runtime/REPORT.md), [EXP-013](../experiments/2026-12-14_knowledge-distillation-edge/REPORT.md) |
+| v6 one-shot chart: CLIP images only 90.0, WinCLIP+ 94.2, DINOv2 96.6 | Our runs, 3 seeds, 240 px for CLIP and 672 px for DINOv2 | [EXP-005](../experiments/2026-12-12_mvtec-ad-dinov2-vs-winclip-shots/REPORT.md), [EXP-001](../experiments/2026-12-07_mvtec-1shot-reproduction/REPORT.md) |
+| v6 one-shot chart: DINOv2 + WinCLIP 96.9 | Average of both scores, 448 px, 96.9 ± 0.6. DINOv2 alone in that test: 96.5 ± 0.4, so the gain is within the variation between seeds | [EXP-015](../experiments/2026-12-19_winclip-anomalydino-fusion/REPORT.md) |
+| v6 speed: 99, 127 and 364 ms | One-shot, same A100 slice (`1g.10gb`) | [EXP-005](../experiments/2026-12-12_mvtec-ad-dinov2-vs-winclip-shots/REPORT.md) |
+| v6 nearest-neighbor picture, 0.40 and 0.97 | Real DINOv2 ViT-S/14 cosine similarities, `bottle/broken_small/016` against one reference, 672 px, computed by `marks.py` | not a benchmark |
+| v6 red outlines | Dataset masks, enlarged and smoothed by `marks.py` | not a prediction |
 | PatchCore 83.4, WinCLIP+ 93.1, AnomalyDINO 96.6 % | As published in the paper, 1 good photo. Our own WinCLIP+ run gives 94.2 | [Paper](https://arxiv.org/abs/2405.14529) |
 | Maps of walnuts, wall plugs and fabric | Illustration made by `lighting.py`: 1 good photo in usual light, 700 px copies, one color scale per product | not a benchmark |
 

@@ -1,6 +1,21 @@
 # Posters for the deep learning session
 
-## Current version: v5
+## Current version: v6
+
+[![v6](../poster/preview/v6.jpg)](../poster/pdf/v6.pdf)
+
+Changes from v5, asked by Fabian:
+
+- Same technical wording everywhere: one-shot, image AUROC, categories, reference image.
+- Chart by method: the duplicate bar is gone; CLIP with images only and DINOv2 + WinCLIP are added, all our own runs except PatchCore.
+- Thin red outline around each true defect, from the dataset masks.
+- Step 3 shows two real nearest neighbors (cosine similarity 0.40 for the broken patch, 0.97 for a normal one) instead of a second copy of the anomaly map.
+- Zipper, tile, cable and metal nut examples moved to the top; the freed space shows speed on the same GPU. The main example is now the hazelnut, so the bottle map appears once.
+- Removed for space: the e-means memory compression sentence.
+
+One Claude Sonnet reader reviewed it as a technical audience; the fixes were checked by the lead agent only.
+
+## Version v5
 
 [![v5](../poster/preview/v5.jpg)](../poster/pdf/v5.pdf)
 
