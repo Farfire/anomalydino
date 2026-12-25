@@ -392,3 +392,8 @@ Each finished experiment has a folder `experiments/YYYY-MM-DD_<short-name>/` wit
 - New clustering maps made of real defect photos (t-SNE of DINOv2 embeddings, 1 good photo per product). All scores come from existing reports; no new benchmark.
 - Three review rounds with Claude Sonnet as student, teacher and Fabian; wording and layout changed after each.
 - Open: pick a version, printer bleed, print by 2026-12-28. Report: `reports/2026-12-25_poster-concepts.md`.
+
+## 2026-12-25 11:05 Picture choices for the poster
+
+- Fabian rejected the maps made of photo circles; replaced by dot-style t-SNE graphs. New step-by-step rows: good photo, new photo, DINOv2 patches, anomaly map, SAM regions, defect mask.
+- `poster/gallery.py` rebuilds them into `poster/gallery/`. No new benchmark. Waiting for Fabian's choice before the next poster. Report: `reports/2026-12-25_poster-concepts.md`.

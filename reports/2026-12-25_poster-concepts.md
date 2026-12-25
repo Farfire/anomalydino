@@ -40,3 +40,7 @@ The last fixes, made after the cold read, were checked by the lead agent and not
 **Checks:** all five compile from a clean folder with pdfLaTeX to one A1 page, fonts are embedded, and every QR code opens the repo. Not tested on Overleaf itself.
 
 **To decide:** the version, and whether the printer needs bleed. The first five concepts are in commit `c0a05fe`.
+
+## Next version: pictures to choose from
+
+Fabian finds the photo circles of the defect maps unreadable and wants one section per question, with the technologies named. Candidates in [`poster/gallery/`](../poster/gallery/): step-by-step rows for [bottle](../poster/gallery/steps_bottle.png), [zipper](../poster/gallery/steps_zipper.png), [tile](../poster/gallery/steps_tile.png) and [hazelnut](../poster/gallery/steps_hazelnut.png), dot-style t-SNE graphs, and a [score graph](../poster/gallery/scores.png). The other candidates are existing experiment figures.
