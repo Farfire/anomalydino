@@ -28,6 +28,7 @@ Each finished experiment has a folder `experiments/YYYY-MM-DD_<short-name>/` wit
 | EXP-018 | 2026-12-19 | MVTec AD 2 lighting: fixed-threshold errors and references under the new lighting (Colab A100) | Regular-light threshold: 2.9% false alarms on regular vs **19–24% under `shift_*`**; 16 refs worsen it (up to 45%); **+4 normal images under the new lighting**: AUROC 60.2 → 67.1, AU-PRO 5% 29.8 → 33.1, false alarms 18.5% → 7.0% (matched 5 categories) | [REPORT](experiments/2026-12-19_ad2-lighting-threshold-refs/REPORT.md) |
 | EXP-019 | 2026-12-19 | MVTec AD 2 leaderboard config selection on test_public (Colab A100) | **`dual16_448` selected**: 73.5 ± 1.3 image AUROC, **45.4 ± 3.4 AU-PRO 5%**, 27.1 SegF1 vs baseline 4-ref 70.3 / 39.9 / 18.9; 896 px (1 seed) 68.9 / 42.3 / 26.7, inconclusive; `can` and `wallplugs` near failure | [REPORT](experiments/2026-12-19_ad2-leaderboard-config-select/REPORT.md) |
 | EXP-020 | 2026-12-25 | WinCLIP+ with a defect memory, prompt sets, and fusion with DINOv2 on MVTec AD and MVTec AD 2 (DGX A100) | 16 normal + 4 defect images, image AUROC: DINOv2 98.2 → **99.1** (MVTec AD), 71.2 → **75.4** (MVTec AD 2) with both models; WinCLIP+ lowers localization when defect images are used; 4 prompts are 0.8 to 1.1 points below the full set | [REPORT](experiments/2026-12-25_winclip-defect-memory-fusion/REPORT.md) |
+| EXP-021 | 2026-12-25 | Time per image of DINOv2 and WinCLIP+ with one code path (DGX A100 `1g.10gb`) | 16-shot: DINOv2 **144 ms**, + 4 defect images 146 ms, WinCLIP+ 373 ms, both 513 ms | [REPORT](experiments/2026-12-25_inference-time/REPORT.md) |
 
 ## Project setup evidence
 
@@ -418,3 +419,9 @@ Each finished experiment has a folder `experiments/YYYY-MM-DD_<short-name>/` wit
 - DGX jobs 14327 to 14330 (`prod10`, A100 `1g.10gb`), commit `7508418`, 20 to 38 min each. Outputs: DGX HOME `results/exp020-*`, Mac `results/exp020/`. Image AUROC at 16-shot, DINOv2 → both + 4 defect images: 98.2 → 99.1 (MVTec AD), 71.2 → 75.4 (MVTec AD 2). Localization is best without WinCLIP+. Report: `experiments/2026-12-25_winclip-defect-memory-fusion/REPORT.md`.
 - Poster v7: AnomalyDINO in the title. v8: Fabian's layout changes, AU-PRO next to AUROC, speed charts, fusion results. v9 (19:47): goal and vocabulary first, defect memory and WinCLIP explained before the combined scores, takeaway under the charts; read by a Sonnet reviewer as a visitor. Notes: `poster/README.md`.
 - Open: printer bleed, Overleaf test, PDF due 2026-12-28.
+
+## 2026-12-25 21:25 EXP-021 inference time; poster v10, v11 and v12
+
+- DGX job 14339 (`prod10`, A100 `1g.10gb`, 00:17:03). Time per image at 16-shot: DINOv2 + 4 defect images 146 ms, WinCLIP+ 373 ms. Report: `experiments/2026-12-25_inference-time/REPORT.md`.
+- Poster rebuilt after Fabian's feedback: existing work on the left, ours on the right, separate detection and localization pipelines, charts instead of tables. v10 black panel, v11 all white, v12 all white without distillation and complex scenes. Method kept: DINOv2 with 16 normal + 4 defect images.
+- Open: choice of version and t-SNE drawing, printer bleed, Overleaf test, PDF due 2026-12-28. Notes: `poster/README.md`.

@@ -4,7 +4,7 @@ Print deadline: **2026-12-28**. Session: 2027-01-05, 13:45 to 17:00. Compare the
 
 | Path | Use |
 |---|---|
-| [`versions/`](versions/) | The posters, one `.tex` file each. `v1` is the previous draft; `v2`, `v3` and `v4` present the paper in three ways; `v5` is version 4 with technical titles; `v6` adds one-shot wording and outlined defects; `v7` is version 6 with AnomalyDINO in the title; `v8` has one title per section, detection and localization scores, DINOv2 + WinCLIP, QR code at the top; **current: `v9`, version 8 with the goal and vocabulary first, and the combined DINOv2 + WinCLIP result after its two ideas** |
+| [`versions/`](versions/) | The posters, one `.tex` file each. `v1` is the previous draft; `v2`, `v3` and `v4` present the paper in three ways; `v5` is version 4 with technical titles; `v6` adds one-shot wording and outlined defects; `v7` is version 6 with AnomalyDINO in the title; `v8` has one title per section, detection and localization scores, DINOv2 + WinCLIP, QR code at the top; `v9` is version 8 with the goal and vocabulary first, and the combined DINOv2 + WinCLIP result after its two ideas; **current: `v10` (black top and left panel), `v11` (same content, all white) and `v12` (all white, fewer sections)**: existing work on the left, our work on the right, far less text |
 | [`pdf/`](pdf/) | Compiled posters, ready to print |
 | [`poster.sty`](poster.sty) | Names, project title, link, fonts, and the sentence for each result (shared by all versions) |
 | [`make_figures.py`](make_figures.py), [`embed.py`](embed.py), [`gallery.py`](gallery.py), [`lighting.py`](lighting.py), [`marks.py`](marks.py) | Rebuild the pictures; `embed.py` first, for the clustering maps |
@@ -13,7 +13,7 @@ Print deadline: **2026-12-28**. Session: 2027-01-05, 13:45 to 17:00. Compare the
 
 1. From the repo root: `git archive --format=zip -o anomalydino-poster.zip HEAD:poster`
 2. Overleaf: New Project, Upload Project, choose the zip.
-3. Compiler pdfLaTeX, main document `versions/v9.tex` (or another version).
+3. Compiler pdfLaTeX, main document `versions/v11.tex` (or another version).
 
 Blocks are placed with `\at{x}{y}{width}{text}` and `\img{x}{y}{width}{file}`, in mm from the top-left corner. Text does not push other blocks down, so look at the PDF after changing a sentence.
 
@@ -48,6 +48,11 @@ Also used:
 | v8 16-shot table and 0 to 16-shot charts | Same test images for every method, 3 seeds, defect weight 0.25, equal fusion weights | [EXP-020](../experiments/2026-12-25_winclip-defect-memory-fusion/REPORT.md) |
 | v8 distillation: 98.1 / 86.4 / 80.9 AUROC, images per second | Autoencoder score, no memory bank. CPU: ONNX Runtime, 4 cores. GPU: half precision, fastest runtime for each model. The speed chart on the left is the official code with a memory bank, so its speeds differ | [EXP-013](../experiments/2026-12-14_knowledge-distillation-edge/REPORT.md), [EXP-014](../experiments/2026-12-14_onnx-tensorrt-runtime/REPORT.md) |
 | v8 red ellipses | Fitted to the dataset masks and enlarged by `v8_figures.py` | not a prediction |
+| v10 to v12 comparison charts | 1, 4, 16 normal images, 448 px, 3 seeds. Localization: AU-PRO 30 %, both datasets | [EXP-020](../experiments/2026-12-25_winclip-defect-memory-fusion/REPORT.md) |
+| v10 to v12 speed chart | Times: one code path, 5 categories. Scores: EXP-020 | [EXP-021](../experiments/2026-12-25_inference-time/REPORT.md) |
+| v10 to v12 overlap chart (39 to 48, tile 23 to 67, transistor 22 to 14) | Mean IoU on 8 held-out photos per category. SAM gains in 10 of 15 categories; tile is the best and transistor the worst | [EXP-009](../experiments/2026-12-13_mvtec-ad-sam-fixed/REPORT.md) |
+| v10 to v12 bottle pipeline | Grid drawn with 12 x 12 cells for legibility (48 x 48 in reality). Red patches: the real 23 highest distances (1 %) at 672 px, one reference, no rotation | `v10_figures.py` |
+| v10 to v12 t-SNE outlines | Support vector machine fitted on the 2D map, a drawing aid only. The 88 % comes from logistic regression on the embeddings | `v10_figures.py` |
 | PatchCore 83.4, WinCLIP+ 93.1, AnomalyDINO 96.6 % | As published in the paper, 1 good photo. Our own WinCLIP+ run gives 94.2 | [Paper](https://arxiv.org/abs/2405.14529) |
 | Maps of walnuts, wall plugs and fabric | Illustration made by `lighting.py`: 1 good photo in usual light, 700 px copies, one color scale per product | not a benchmark |
 
@@ -62,6 +67,6 @@ Also used:
 
 ## Rebuild the pictures
 
-`ANOMALYDINO_ROOT=<checkout with data/ and results/> FIRA_DIR=<folder with FiraSans .otf files> python poster/make_figures.py`, then the same with `poster/v8_figures.py` for version 8. `python poster/make_v8.py` (from the repository root) rewrites `versions/v8.tex`. Version 9: `poster/v9_figures.py` (charts), then `poster/make_v9.py`.
+`ANOMALYDINO_ROOT=<checkout with data/ and results/> FIRA_DIR=<folder with FiraSans .otf files> python poster/make_figures.py`, then the same with `poster/v8_figures.py` for version 8. `python poster/make_v8.py` (from the repository root) rewrites `versions/v8.tex`. Version 9: `poster/v9_figures.py` (charts), then `poster/make_v9.py`. Versions 10 to 12: `poster/v10_figures.py`, then `poster/make_v10.py`; the letter in `build(..., tsne="B")` picks the t-SNE drawing (A to D).
 
 `logo_centralesupelec.png` is the emblem cropped from the logo on centralesupelec.fr. Photos: MVTec AD, CC BY-NC-SA 4.0, non-commercial.
