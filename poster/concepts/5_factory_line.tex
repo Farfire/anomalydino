@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{poster}
+\begin{document}
+\begin{poster}
+% Concept 5: few-shot pipeline infographic
+\fill[glow] (0,0) rectangle (594,150);
+\at{22}{18}{550}{\fontsize{124}{128}\selectfont\spaceskip=.24em\bfseries\color{ink}From one photo\\to a factory line}
+\at{22}{116}{550}{\fs{28}\color{ink}\names}
+\draw[ours,line width=5mm] (90,170)--(90,800);
+\foreach \y/\f/\h/\n/\t in {
+ 164/hero_screw_reference.jpg/{Take one good photo}/{96.6\,\%}/{image AUROC on MVTec AD with a single photo, the same as the paper.},
+ 292/hero_screw_heat.jpg/{Compare every patch}/{92.7\,\%}/{PRO. Frozen DINOv2 features, nearest patch in the memory, no training.},
+ 420/hero_screw_sam.jpg/{Outline the defect}/{39.3\To47.9\,\%}/{mean IoU when Segment Anything refines the heatmap. Skip it for mesh, glass and missing parts.},
+ 548/light_shift_2.jpg/{Check the light}/{18.5\To7.0\,\%}/{false alarms after adding 4 good photos in the new light. Misses rise from 64.9 to 73.2\,\%.},
+ 676/hero_pill_sam.jpg/{Run it on the line}/{272 photos/s}/{on a GPU slice at 224 px with TensorRT (96.1\,\% AUROC), or 12.9 photos/s on a 4-core CPU.}}{
+ \fill[white] (22,\y) rectangle (146,\y+122);
+ \begin{scope}\clip (25,\y+3) rectangle (143,\y+119);\node[inner sep=0] at (84,\y+61) {\includegraphics[height=118mm]{\f}};\end{scope}
+ \draw[ours,line width=1.6mm] (25,\y+3) rectangle (143,\y+119);
+ \at{170}{\y+10}{402}{{\fs{58}\bfseries\color{ink}\h\par}\bignum{\n}\fs{32}\color{ink}\t}}
+\at{22}{812}{550}{\body{Speed is the DINOv2 pass. At 224 px a small autoencoder replaces the patch memory.}}
+\end{poster}
+\end{document}

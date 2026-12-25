@@ -1,0 +1,114 @@
+% A1 portrait poster (594 x 841 mm), AnomalyDINO, course 3A-MDS-E2-DL.
+% Overleaf: upload the whole poster/ folder, set main.tex as main document, compiler pdfLaTeX.
+% Every block is placed with \at{x}{y}{width}{content}, in millimetres from the top-left corner.
+\documentclass{article}
+\usepackage{poster}  % fonts, colours and \at / \img macros
+
+% ---------------------------------------------------------------- EDIT HERE
+\newcommand{\authorA}{Fabian Arfire}
+\newcommand{\authorB}{Timofey [SURNAME]}        % TODO: confirm spelling and add the surname
+\newcommand{\repourl}{https://github.com/Farfire/anomalydino}
+\newcommand{\postertitle}{Show it one good part.\\It finds the bad ones.}
+% -------------------------------------------------------------------------
+
+\begin{document}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm,shift={(current page.north west)}]
+
+% ================================================================= HERO
+\fill[night] (0,0) rectangle (594,379);
+\at{22}{14}{550}{\fontsize{134}{138}\selectfont\spaceskip=.24em\bfseries\color{white}\postertitle}
+\at{22}{114}{365}{\fs{30}\color{white}AnomalyDINO (Damm et al., WACV 2025) compares every patch of a new photo with one defect-free photo, using frozen DINOv2 features. We reproduced it, then made it sharper and tested where it breaks.}
+\at[right]{402}{114}{170}{\fs{30}\color{white}\textbf{\authorA}\\\textbf{\authorB}\\\fs{24}CentraleSupélec, 3A-MDS-E2-DL}
+
+% One reference, one new part, heatmap, outline
+\foreach \x/\f/\t in {22/reference/{The one good photo},161/photo/{A new part},300/heat/{Where it looks wrong},439/sam/{The defect, outlined}}{
+  \at{\x}{155}{133}{\fs{33}\bfseries\color{white}\t}
+  \img{\x}{172}{133}{hero_hazelnut_\f.jpg}
+}
+\draw[sam,line width=1.6mm] (439,172) rectangle (572,305);
+
+\img{344}{295}{42}{colorbar.png}
+\at[right]{305}{292}{36}{\fs{18}\color{white}as usual}
+\at{389}{292}{40}{\fs{18}\color{white}unusual}
+
+% Five more parts: photo, then heatmap
+\foreach \x/\c/\t in {22/tile/{Tile, glue},133/screw/{Screw, neck scratch},244/pill/{Pill, crack},355/leather/{Leather, colour},466/wood/{Wood, liquid}}{
+  \img{\x}{312}{52}{hero_\c_photo.jpg}
+  \img{\x+54}{312}{52}{hero_\c_heat.jpg}
+  \at{\x}{366}{106}{\fs{20}\color{white}\t}
+}
+
+% ================================================================= METHOD + REPRODUCTION
+\at{22}{385}{366}{\head{One photo becomes a memory of normal patches}}
+\img{22}{407}{46}{hero_screw_reference.jpg}
+\patchgrid{22}{407}
+\img{218}{407}{46}{hero_screw_photo.jpg}
+\patchgrid{218}{407}
+\img{334}{407}{46}{hero_screw_heat.jpg}
+\foreach \i in {0,...,5}\foreach \j in {0,...,5} \fill[base] (138+\i*8,411+\j*7.6) circle (2.3);
+\fill[ours] (196,430) circle (3.2);
+\draw[ours,line width=1mm] (193,430)--(181,430);
+\begin{scope}[-{Stealth[length=6mm,width=6mm]},line width=1.4mm,ink]
+  \draw (72,430)--(130,430);
+  \draw (214,430)--(201,430);
+  \draw (268,430)--(330,430);
+\end{scope}
+\at[center]{72}{409}{56}{\fs{23}\bfseries frozen\\DINOv2}
+\at[center]{268}{409}{60}{\fs{23}\bfseries distance to\\nearest patch}
+\at{22}{454}{106}{\note{Good photo, cut into patches}}
+\at{134}{454}{80}{\note{Memory of patches}}
+\at{218}{454}{106}{\note{New photo, same patches}}
+\at{334}{454}{60}{\note{Far = suspicious}}
+
+\at{400}{385}{172}{\head{Paper reproduced}
+  \vspace{-2mm}{\fs{80}\bfseries\color{ink}96.6\fs{50}\,\%}\par
+  \body{image AUROC with 1 photo, MVTec AD. The paper reports 96.6.}
+  \vspace{2mm}
+  \note{PRO 92.7 vs 92.7. VisA matches too.}}
+
+\draw[rule,line width=.7mm] (22,473)--(572,473);
+
+% ================================================================= THREE RESULTS
+\at{22}{478}{172}{\head{Four defect photos sharpen detection}
+  \vspace{2mm}{\fs{74}\bfseries\color{ours}93.4\To 95.6\fs{42}\,\%}\par
+  \body{image AUROC on VisA. We add a second memory of 4 known defects to 16 good photos. No training.}
+  \vspace{4mm}\includegraphics[width=172mm]{chart_dual.pdf}\par
+  \vspace{1mm}\note{\dotc{base} 16 good photos \quad \dotc{ours} + 4 defect photos}
+  \vspace{4mm}\body{$s=\max(0,\;d_{\text{good}}-\alpha\,d_{\text{defect}}+\alpha)$}
+  \vspace{2mm}\note{High when far from good patches and near a known defect. $\alpha=0.25$. Sheet metal loses 6 points.}}
+
+\at{211}{478}{172}{\head{Segment Anything draws a tighter outline}
+  \vspace{2mm}{\fs{74}\bfseries\color{ours}39.3\To 47.9\fs{42}\,\%}\par
+  \body{mean IoU on 120 held-out photos. The heatmap tells SAM where to look.}
+  \vspace{3mm}\includegraphics[width=165mm]{chart_sam.pdf}\par
+  \vspace{1mm}\note{Change in IoU, in points. SAM needs an edge, so it loses on missing parts, mesh and glass. Tuned on 2 photos per category.}}
+
+\at{400}{478}{172}{\head{New lighting breaks the alarm threshold}
+  \vspace{2mm}{\fs{74}\bfseries\color{ours}2.9\To 23.9\fs{42}\,\%}\par
+  \body{false alarms on good parts, MVTec AD~2. Threshold set under regular light.}
+  \vspace{3mm}
+  \includegraphics[width=84mm]{light_regular.jpg}\kern4mm\includegraphics[width=84mm]{light_shift_2.jpg}\par
+  \note{Same good parts: regular light, then shift 2}
+  \vspace{2mm}\includegraphics[width=165mm]{chart_lighting.pdf}\par
+  \vspace{1mm}\note{4 good photos in the new light: false alarms fall 18.5 to 7.0\,\%, misses rise 64.9 to 73.2\,\%.}}
+
+\draw[rule,line width=.7mm] (22,709)--(572,709);
+
+% ================================================================= ATTENTION + TAKEAWAYS
+\at{22}{713}{361}{\head{DINOv2 attention alone is not enough}}
+\foreach \x/\c/\f/\t in {22/leather/photo/{Leather, cut},80/leather/attention/{Attention},138/leather/heat/{AnomalyDINO},211/screw/photo/{Screw, scratch},269/screw/attention/{Attention},327/screw/heat/{AnomalyDINO}}{
+  \img{\x}{731}{56}{att_\c_\f.jpg}
+  \at{\x}{788}{57}{\note{\t}}
+}
+\at{22}{800}{361}{\body{Attention finds the cut on plain leather, but follows the thread on a screw. Localization (PRO): attention 66.7\,\%, AnomalyDINO 92.7\,\%.}}
+
+\at{400}{713}{172}{\head{Advice for a factory}}
+\at{400}{731}{172}{\body{One good photo already works.\\[1mm]
+  Keep the defects you find. Four help.\\[1mm]
+  New light? Take new good photos.\\[1mm]
+  Not ready for cans or wall plugs: below 50\,\% AUROC, even with four defects.}}
+\at{540}{796}{32}{\qrcode[height=32mm]{\repourl}}
+\at{400}{799}{134}{\note{Code, reports and all numbers. Hero photos are among our best cases. Data: MVTec AD, MVTec AD 2 (CC BY-NC-SA 4.0).}}
+
+\end{tikzpicture}
+\end{document}

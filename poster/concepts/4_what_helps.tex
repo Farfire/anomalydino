@@ -1,0 +1,16 @@
+\documentclass{article}
+\usepackage{poster}
+\begin{document}
+\begin{poster}
+% Concept 4: ablation story
+\at{22}{22}{550}{\fontsize{132}{136}\selectfont\spaceskip=.24em\bfseries\color{ink}Most changes did\\little. Two helped.}
+\at{22}{136}{550}{\fs{30}\color{muted}We reproduced AnomalyDINO, then changed one thing at a time.\\\names}
+\img{22}{172}{550}{concept_study.pdf}
+\at{22}{566}{550}{\note{Change in image AUROC, in points. Each bar is measured against its own baseline, so the bars do not add up.}}
+\draw[rule,line width=.8mm] (22,582)--(572,582);
+\at{22}{590}{270}{\head{Retake good photos when the light changes}\bignum{60.2\To67.1\,\%}\body{image AUROC on MVTec AD 2 with 4 photos in the new light.}}
+\at{302}{590}{270}{\head{Keep a few photos of known defects}\bignum{93.4\To95.6\,\%}\body{image AUROC on VisA with 4 defect photos and no training.}}
+\foreach \x/\f in {22/hero_hazelnut_photo.jpg,115/hero_hazelnut_heat.jpg,208/hero_hazelnut_sam.jpg,301/hero_tile_photo.jpg,394/hero_tile_heat.jpg,487/hero_tile_sam.jpg}{\img{\x}{728}{85}{\f}}
+\at{22}{816}{550}{\note{Photo, AnomalyDINO heatmap, outline from Segment Anything}}
+\end{poster}
+\end{document}

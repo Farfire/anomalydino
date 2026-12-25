@@ -1,0 +1,23 @@
+\documentclass{article}
+\usepackage{poster}
+\begin{document}
+\begin{poster}
+% Concept 3: failure detective
+\fill[ours] (0,0) rectangle (594,176);
+\at{22}{20}{550}{\fontsize{132}{138}\selectfont\spaceskip=.24em\bfseries\color{white}Four failures,\\four causes}
+\at{22}{128}{550}{\fs{30}\color{white}We reproduced AnomalyDINO exactly (96.6\,\% image AUROC), then went looking for what breaks it.\\\names}
+\foreach \y in {338,502,666}{\draw[rule,line width=.8mm] (22,\y)--(572,\y);}
+\foreach \y/\h/\cause/\fix/\n/\m in {
+ 186/{The mask covered the whole screw}/{Cause: SAM returned the full object as one region.}/{Fix: cap the mask at a share of the object, prompt several hot spots.}/{37.3\To41.3\,\%}/{mean IoU on held-out screws},
+ 350/{New light set off the alarm}/{Cause: normal patches look less like the photos in memory.}/{Fix: add 4 good photos taken in the new light. Misses rise from 64.9 to 73.2\,\%.}/{18.5\To7.0\,\%}/{false alarms, 5 categories},
+ 514/{OpenCLIP looked at the border}/{Cause: a few border patches absorb 50 to 76\,\% of attention. The code was right.}/{Fix: combine all layers and mask the border.}/{1.9\,\%}/{of defects held the attention peak},
+ 678/{The transistor stays hard}/{Likely cause: a missing part has no patch to compare and no edge to outline.}/{Partial fix: 4 defect photos.}/{73.1\To85.1\,\%}/{PRO on transistor}}{
+ \at{310}{\y}{262}{\head{\h}\body{\cause}\vspace{1mm}\body{\fix}\bignum{\n}\note{\m}}}
+\img{22}{210}{90}{concept_screw_photo.jpg}\img{116}{210}{90}{concept_screw_bug.jpg}\img{210}{210}{90}{concept_screw_fixed.jpg}
+\at{22}{302}{278}{\note{Photo, mask before, mask after. Green: hit. Red: false alarm.}}
+\img{22}{366}{136}{light_regular.jpg}\img{164}{366}{136}{light_shift_2.jpg}
+\at{22}{440}{278}{\note{Same good parts: regular light, then shift 2}}
+\img{22}{520}{136}{att_screw_photo.jpg}\img{164}{520}{136}{concept_openclip_screw.jpg}
+\img{22}{684}{136}{concept_transistor_photo.jpg}\img{164}{684}{136}{concept_transistor_heat.jpg}
+\end{poster}
+\end{document}

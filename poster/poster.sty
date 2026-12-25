@@ -1,0 +1,35 @@
+% Shared look of the poster and the concept mockups: fonts, colours, placement macros.
+\ProvidesPackage{poster}
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[paperwidth=594mm,paperheight=841mm,margin=0mm]{geometry}
+\RequirePackage{lmodern}                             % scalable math fonts
+\RequirePackage[sfdefault,lining]{FiraSans}
+\RequirePackage{amsmath,graphicx,tikz,qrcode,microtype}
+\usetikzlibrary{arrows.meta}
+\graphicspath{{figures/}{../figures/}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}\hyphenpenalty=10000\exhyphenpenalty=10000
+
+\definecolor{night}{HTML}{0C0A14}
+\definecolor{ink}{HTML}{17151F}
+\definecolor{muted}{HTML}{5F5B6B}
+\definecolor{rule}{HTML}{DDDAE3}
+\definecolor{base}{HTML}{9A96A6}
+\definecolor{ours}{HTML}{D9480F}
+\definecolor{glow}{HTML}{FCA50A}
+\definecolor{sam}{HTML}{3CF082}
+
+\newcommand{\fs}[1]{\fontsize{#1}{\fpeval{1.24*#1}}\selectfont\spaceskip=.27em\strut}
+\newcommand{\at}[5][left]{\node[anchor=north west,inner sep=0,text width=#4mm,align=#1] at (#2,#3) {#5};}
+\newcommand{\To}{\,\tikz[baseline=-.36em]\draw[-{Stealth[length=7mm,width=8mm]},line width=2.2mm] (0,0)--(15mm,0);\,}
+\newcommand{\patchgrid}[2]{\foreach \i in {0,...,8}{\draw[white,line width=.4mm] (#1+\i*5.75,#2)--(#1+\i*5.75,#2+46) (#1,#2+\i*5.75)--(#1+46,#2+\i*5.75);}}
+\newcommand{\img}[4]{\node[anchor=north west,inner sep=0] at (#1,#2) {\includegraphics[width=#3mm]{#4}};}
+\newcommand{\head}[1]{{\fs{45}\bfseries\color{ink}#1\strut\par}}
+\newcommand{\body}[1]{{\fs{27}\color{ink}#1\par}}
+\newcommand{\note}[1]{{\fs{21}\color{muted}#1\par}}
+\newcommand{\dotc}[1]{\textcolor{#1}{\rule[0.05em]{0.6em}{0.6em}}}
+
+\newcommand{\names}{Fabian Arfire, Timofey [SURNAME]. CentraleSupélec, 3A-MDS-E2-DL. Paper: AnomalyDINO, Damm et al., WACV 2025.}
+\newcommand{\bignum}[2][ours]{{\fs{84}\bfseries\color{#1}#2\par}}
+\newenvironment{poster}{\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm,shift={(current page.north west)}]}{\end{tikzpicture}}

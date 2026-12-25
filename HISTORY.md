@@ -379,3 +379,9 @@ Each finished experiment has a folder `experiments/YYYY-MM-DD_<short-name>/` wit
 
 - Renamed `EXPERIMENTS.md` to `HISTORY.md` (same content) and merged the short-lived second log into it.
 - `main` is now protected: teammates work on branches and Fabian approves their pull requests. Report: `reports/2026-12-24_teammate-onboarding-rules.md`.
+
+## 2026-12-25 09:55 Poster concepts and A1 LaTeX starter
+
+- Five poster concepts with A1 mockups; recommended: "Show it one good part. It finds the bad ones." Overleaf-ready source in `poster/`, compiled with pdfLaTeX.
+- Hero images rebuilt from saved EXP-001 maps and EXP-009 masks; chart means recomputed from JSON match the reports. No new experiment.
+- Open: pick a concept, confirm the co-author's name, print by 2026-12-28. Report: `reports/2026-12-25_poster-concepts.md`.
