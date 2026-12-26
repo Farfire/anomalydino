@@ -10,7 +10,7 @@
 \at[center]{516.00}{53.00}{70.00}{\fs{19}\color{white}\bfseries\faGithub\ GitHub project}
 \at[left]{22.00}{85.00}{146.00}{\fs{31}\color{white}\bfseries Published AnomalyDINO}
 \at[left]{22.00}{102.00}{140.00}{\fs{25}\color{white}Damm et al., WACV 2025\par\vspace{3mm}\textbf{Goal:} find product defects from a few normal images.\par\vspace{3mm}\textbf{Model:} DINOv2 (Meta), used without any training.\par\vspace{14mm}\textbf{Published one-shot image AUROC:}}
-\node[anchor=north west,inner sep=0] at (22.00,187.00) {\includegraphics[width=140.00mm]{v10_paper_dark.pdf}};
+\node[anchor=north west,inner sep=0] at (22.00,187.00) {\includegraphics[width=140.00mm]{v16_paper_dark.pdf}};
 \at[left]{22.00}{252.50}{146.00}{\fs{31}\color{white}\bfseries All 15 MVTec AD categories}
 \at[left]{22.00}{268.50}{150.00}{\fs{22}\color{white}\textbf{5,354 images.} Average per category:\\273 normal, 84 defective}
 \img{22.00}{293.50}{44.00}{e_wall_01.jpg}
@@ -101,7 +101,7 @@
 \at[center]{421.00}{204.00}{92.00}{\fs{18}\color{ours}\bfseries\mbox{Defect outline}}
 \img{445.00}{214.00}{44.00}{step_hazelnut_6.jpg}
 \draw[-{Stealth[length=6mm,width=7mm]},line width=1.7mm,ours,rounded corners=3mm] (431.00,236.00) -- (443.00,236.00);
-\node[anchor=north west,inner sep=0] at (496.00,183.00) {\includegraphics[width=76.00mm]{v15_sam.pdf}};
+\node[anchor=north west,inner sep=0] at (496.00,183.00) {\includegraphics[width=76.00mm]{v16_sam.pdf}};
 \at[center]{490.00}{241.00}{88.00}{\fs{17}\color{ink}\textbf{Mean IoU:} overlap with\\the true defect}
 \fill[ours!68!night] (190,266.30) rectangle (572,277.80);
 \at[left]{197.00}{267.60}{368.00}{\fs{21}\color{white}\bfseries Our extensions and experiments}
@@ -193,14 +193,14 @@
 \begin{scope}\clip (503.50,545.40) rectangle ++(63.00,26.50);\node[inner sep=0] at (535.00,555.65) {\includegraphics[width=63.00mm]{v16_fabric_regular_map.jpg}};\end{scope}
 \at[center]{498.00}{572.40}{74.00}{\fs{18}\color{ink}\bfseries 51.5\,\% / 46.4\,\%}
 \at[left]{190.00}{587.20}{382.00}{\fs{38}\color{ink}\bfseries Comparison of methods}
-\at[left]{190.00}{604.20}{382.00}{\fs{22}\color{ink}\textcolor[HTML]{1C7ED6}{\rule[.02em]{.75em}{.75em}}\ WinCLIP+ (text + normal images) \hspace{6mm} \textcolor[HTML]{D9480F}{\rule[.02em]{.75em}{.75em}}\ DINOv2 (normal images) \hspace{6mm} \textcolor[HTML]{2B8A3E}{\rule[.02em]{.75em}{.75em}}\ \textbf{DINOv2 + 4 defect images}}
-\node[anchor=north west,inner sep=0] at (190.00,617.20) {\includegraphics[width=124.00mm]{v15_auroc_mvtec.pdf}};
-\node[anchor=north west,inner sep=0] at (319.00,617.20) {\includegraphics[width=124.00mm]{v15_auroc_ad2.pdf}};
-\node[anchor=north west,inner sep=0] at (448.00,617.20) {\includegraphics[width=124.00mm]{v15_aupro.pdf}};
+\at[left]{190.00}{604.20}{382.00}{\fs{22}\color{ink}\textcolor[HTML]{663798}{\rule[.02em]{.75em}{.75em}}\ WinCLIP+ (text + normal images) \hspace{6mm} \textcolor[HTML]{8D522C}{\rule[.02em]{.75em}{.75em}}\ DINOv2 (normal images) \hspace{6mm} \textcolor[HTML]{007F82}{\rule[.02em]{.75em}{.75em}}\ \textbf{DINOv2 + 4 defect images}}
+\node[anchor=north west,inner sep=0] at (190.00,617.20) {\includegraphics[width=124.00mm]{v16_auroc_mvtec.pdf}};
+\node[anchor=north west,inner sep=0] at (319.00,617.20) {\includegraphics[width=124.00mm]{v16_auroc_ad2.pdf}};
+\node[anchor=north west,inner sep=0] at (448.00,617.20) {\includegraphics[width=124.00mm]{v16_aupro.pdf}};
 \at[left]{190.00}{714.00}{190.00}{\fs{38}\color{ink}\bfseries Performance vs speed}
-\node[anchor=north west,inner sep=0] at (190.00,731.00) {\includegraphics[width=186.00mm]{v15_speed.pdf}};
+\node[anchor=north west,inner sep=0] at (190.00,731.00) {\includegraphics[width=186.00mm]{v16_speed.pdf}};
 \at[left]{386.00}{714.00}{190.00}{\fs{38}\color{ink}\bfseries Distillation for edge devices}
 \at[left]{386.00}{731.00}{194.00}{\fs{17}\color{ink}A small network (student) learns to copy DINOv2, then runs alone.\\Fastest runtime: ONNX Runtime (CPU), TensorRT or PyTorch (GPU).}
-\node[anchor=north west,inner sep=0] at (386.00,748.00) {\includegraphics[width=186.00mm]{v15_distill.pdf}};
+\node[anchor=north west,inner sep=0] at (386.00,748.00) {\includegraphics[width=186.00mm]{v16_distill.pdf}};
 \end{poster}
 \end{document}

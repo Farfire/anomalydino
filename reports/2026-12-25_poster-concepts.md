@@ -6,7 +6,9 @@
 
 The blue band identifies the paper method reproduced in the project. The rust band introduces the team's extensions and experiments. The Segment Anything refinement is marked as a team addition where it branches from the paper's anomaly map. The left column explicitly labels the published AnomalyDINO results.
 
-The revised layout adds space above and inside both bands and balances the published one-shot results against the dataset gallery. In the robustness section, red outlines identify the labeled defects directly on all five photos, including both walnut lighting conditions. The anomaly maps underneath use a shared grayscale scale to distinguish their colors from those in the comparison charts. The side-lit walnut photo uses the regular-light mask for the same scene after checking image alignment.
+The revised layout adds space above and inside both bands and balances the published one-shot results against the dataset gallery. In the robustness section, red outlines identify the labeled defects directly on all five photos, including both walnut lighting conditions. The maps use the original shared Inferno scale. The side-lit walnut photo uses the regular-light mask for the same scene after checking image alignment.
+
+The method charts use a separate palette from the defect classes. WinCLIP+ is purple across the published results, comparison, and speed charts. The original AnomalyDINO and its DINOv2 baseline use brown, including DINOv2 as the distillation teacher. Teal identifies DINOv2 with four defect images, and the two student models each have their own color.
 
 Two GPT-6.1-Terra reviewers inspected the first render as a student and a teacher. Their feedback led to taller bands and more separation before classification. Both reviewed the revised render and found no overlaps or blocked labels. The comparison captions remain dense at full-poster scale.
 

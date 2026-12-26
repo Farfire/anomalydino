@@ -4,6 +4,7 @@ from statistics import mean
 
 from make_v10 import X, W, LX, LW, TOP, BOT
 from make_v13 import M, SQUARE, Poster, classes, finish, frame, pair, tsne, BAD, GOOD
+from v16_palette import METHOD_COLORS
 
 with open("experiments/2026-12-25_winclip-defect-memory-fusion/metrics.json") as source:
     BENCHMARK = json.load(source)
@@ -20,7 +21,7 @@ def left(p, attribution=False):
         p.lhead(y, "Published AnomalyDINO" if attribution else "The paper")
         score_gap = 14 if attribution else 4
         p.at(LX, y + 18, LW, 25, r"Damm et al., WACV 2025\par\vspace{3mm}\textbf{Goal:} find product defects from a few normal images.\par\vspace{3mm}\textbf{Model:} DINOv2 (Meta), used without any training." + rf"\par\vspace{{{score_gap}mm}}\textbf{{Published one-shot image AUROC:}}", "white")
-        p.pdf(LX, y + 89 + score_gap, LW, "v10_paper_dark.pdf")
+        p.pdf(LX, y + 89 + score_gap, LW, "v16_paper_dark.pdf" if attribution else "v10_paper_dark.pdf")
 
     def tiles(title, note, items, size=44, pitch=58, cols=3):
         def draw(y):
@@ -39,6 +40,7 @@ def v15(attribution=False):
     p = Poster(True, False)
     frame(p)
     gl = left(p, attribution)
+    chart_version = "v16" if attribution else "v15"
 
     def section_band(y, label, color):
         p.w(rf"\fill[{color}] ({X},{y:.2f}) rectangle ({X + W},{y + 11.5:.2f});")
@@ -77,7 +79,7 @@ def v15(attribution=False):
             p.at(x + s / 2 - 46, y + 18, 92, 18, rf"\bfseries\mbox{{{t}}}", color, "center"), p.img(x, y + 28, s, f)
             if i:
                 p.line((x - 14, y + 50), (x - 2, y + 50))
-        p.pdf(X + W - 76, y - 3, 76, "v15_sam.pdf"), p.at(X + W - 82, y + 55, 88, 17, r"\textbf{Mean IoU:} overlap with\\the true defect", "ink", "center")
+        p.pdf(X + W - 76, y - 3, 76, f"{chart_version}_sam.pdf"), p.at(X + W - 82, y + 55, 88, 17, r"\textbf{Mean IoU:} overlap with\\the true defect", "ink", "center")
 
     def two(y):
         """Tile reference photos and a separate wood comparison across four methods."""
@@ -152,15 +154,16 @@ def v15(attribution=False):
 
     def compare(y):
         p.head(X, y, W, "Comparison of methods")
-        p.at(X, y + 17, W, 22, rf"{SQUARE('1C7ED6')}\ WinCLIP+ (text + normal images) \hspace{{6mm}} {SQUARE('D9480F')}\ DINOv2 (normal images) \hspace{{6mm}} {SQUARE('2B8A3E')}\ \textbf{{DINOv2 + 4 defect images}}")
+        clip, dino, defects = (METHOD_COLORS[key][1:] for key in ("winclip", "dino", "dino_defects")) if attribution else ("1C7ED6", "D9480F", "2B8A3E")
+        p.at(X, y + 17, W, 22, rf"{SQUARE(clip)}\ WinCLIP+ (text + normal images) \hspace{{6mm}} {SQUARE(dino)}\ DINOv2 (normal images) \hspace{{6mm}} {SQUARE(defects)}\ \textbf{{DINOv2 + 4 defect images}}")
         for i, f in enumerate(("auroc_mvtec", "auroc_ad2", "aupro")):
-            p.pdf(X + i * 129, y + 30, 124, f"v15_{f}.pdf")
+            p.pdf(X + i * 129, y + 30, 124, f"{chart_version}_{f}.pdf")
 
     def speed(y):
-        p.head(X, y, 190, "Performance vs speed"), p.pdf(X, y + 17, 186, "v15_speed.pdf")
+        p.head(X, y, 190, "Performance vs speed"), p.pdf(X, y + 17, 186, f"{chart_version}_speed.pdf")
         p.head(X + 196, y, 190, "Distillation for edge devices")
         p.at(X + 196, y + 17, 194, 17, r"A small network (student) learns to copy DINOv2, then runs alone.\\Fastest runtime: ONNX Runtime (CPU), TensorRT or PyTorch (GPU).", "ink")
-        p.pdf(X + 196, y + 34, 186, "v15_distill.pdf")
+        p.pdf(X + 196, y + 34, 186, f"{chart_version}_distill.pdf")
     top_inset = 8 if attribution else 0
     review_space = 5 if attribution else 0
     gr = p.flow([(176 + review_space, method), (101 + review_space, two), (82, classification), (91, robustness), (118, compare), (118, speed)], TOP + top_inset, BOT + top_inset)
