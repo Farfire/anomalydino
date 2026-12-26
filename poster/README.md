@@ -11,9 +11,11 @@ Print deadline: **2026-12-28**. Session: 2027-01-05, 13:45 to 17:00. Compare the
 
 ## Open in Overleaf
 
+Use [v16](pdf/v16.pdf) for the labeled separation between the paper method and the team's experiments, or [v15](pdf/v15.pdf) for the preceding layout. Generate the v16 source with `python poster/make_v16.py`.
+
 1. From the repo root: `git archive --format=zip -o anomalydino-poster.zip HEAD:poster`
 2. Overleaf: New Project, Upload Project, choose the zip.
-3. Compiler pdfLaTeX, main document `versions/v15.tex` (or another version).
+3. Compiler pdfLaTeX, main document `versions/v16.tex` (or another version).
 
 Blocks are placed with `\at{x}{y}{width}{text}` and `\img{x}{y}{width}{file}`, in mm from the top-left corner. Text does not push other blocks down, so look at the PDF after changing a sentence.
 

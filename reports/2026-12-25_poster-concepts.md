@@ -1,6 +1,12 @@
 # Posters for the deep learning session
 
-## Current version: v15
+## Version v16
+
+[![v16](../poster/preview/v16.jpg)](../poster/pdf/v16.pdf)
+
+The blue band identifies the paper method reproduced in the project. The rust band introduces the team's extensions and experiments. The Segment Anything refinement is marked as a team addition where it branches from the paper's anomaly map. The left column explicitly labels the published AnomalyDINO results.
+
+## Version v15
 
 [![v15](../poster/preview/v15.jpg)](../poster/pdf/v15.pdf)
 

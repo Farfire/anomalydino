@@ -15,9 +15,9 @@ def percent(value):
     return rf"{100 * value:.1f}\,\%"
 
 
-def left(p):
+def left(p, attribution=False):
     def paper(y):
-        p.lhead(y, "The paper")
+        p.lhead(y, "Published AnomalyDINO" if attribution else "The paper")
         p.at(LX, y + 18, LW, 25, r"Damm et al., WACV 2025\par\vspace{3mm}\textbf{Goal:} find product defects from a few normal images.\par\vspace{3mm}\textbf{Model:} DINOv2 (Meta), used without any training.\par\vspace{4mm}\textbf{Published one-shot image AUROC:}", "white")
         p.pdf(LX, y + 93, LW, "v10_paper_dark.pdf")
 
@@ -34,13 +34,19 @@ def left(p):
                    tiles("All 8 MVTec AD 2 categories", r"\textbf{8,004 images.} Average per category:\\401 normal, 88 defective (public part)", [(n, f"v10_ad2_{f}.jpg") for n, f in ad2])], TOP, BOT)
 
 
-def v15():
+def v15(attribution=False):
     p = Poster(True, False)
     frame(p)
-    gl = left(p)
+    gl = left(p, attribution)
+
+    def section_band(y, label, color):
+        p.w(rf"\fill[{color}] ({X},{y:.2f}) rectangle ({X + W},{y + 8.5:.2f});")
+        p.at(X + 4, y, W - 8, 20, rf"\bfseries {label}", "white")
 
     def method(y):
         """Both photos on the left feed one DINOv2 box; detection at the top right, localization below."""
+        if attribution:
+            section_band(y - 11.5, "Paper method reproduced in our project", "blue!45!night")
         s, R = 66, X + 134
         p.head(X, y, 120, "Defect detection")
         y0 = y + 18
@@ -62,15 +68,19 @@ def v15():
         y += 101
         p.head(R, y, 246, "Defect localization")
         s = 44
-        for i, (t, f) in enumerate([("Anomaly map", "step_hazelnut_4.jpg"), ("Segment Anything (SAM)", "step_hazelnut_5.jpg"), ("Defect outline", "step_hazelnut_6.jpg")]):
+        refinement = "Our SAM refinement" if attribution else "Segment Anything (SAM)"
+        for i, (t, f) in enumerate([("Anomaly map", "step_hazelnut_4.jpg"), (refinement, "step_hazelnut_5.jpg"), ("Defect outline", "step_hazelnut_6.jpg")]):
             x = R + i * 60
-            p.at(x + s / 2 - 46, y + 18, 92, 18, rf"\bfseries\mbox{{{t}}}", "ink", "center"), p.img(x, y + 28, s, f)
+            color = "ours" if attribution and i > 0 else "ink"
+            p.at(x + s / 2 - 46, y + 18, 92, 18, rf"\bfseries\mbox{{{t}}}", color, "center"), p.img(x, y + 28, s, f)
             if i:
                 p.line((x - 14, y + 50), (x - 2, y + 50))
         p.pdf(X + W - 76, y - 3, 76, "v15_sam.pdf"), p.at(X + W - 82, y + 55, 88, 17, r"\textbf{Mean IoU:} overlap with\\the true defect", "ink", "center")
 
     def two(y):
         """Tile reference photos and a separate wood comparison across four methods."""
+        if attribution:
+            section_band(y - 10.8, "Our extensions and experiments", "ours!68!night")
         a, s = 38, 40
         p.head(X, y, 170, "Memory of known defects")
         for i, (f, label) in enumerate((("good_1", ""), ("good_2", ""), ("crack", "Crack"), ("glue_strip", "Glue strip"))):
@@ -144,7 +154,7 @@ def v15():
         p.at(X + 196, y + 17, 194, 17, r"A small network (student) learns to copy DINOv2, then runs alone.\\Fastest runtime: ONNX Runtime (CPU), TensorRT or PyTorch (GPU).", "ink")
         p.pdf(X + 196, y + 34, 186, "v15_distill.pdf")
     gr = p.flow([(176, method), (101, two), (82, classification), (91, robustness), (118, compare), (118, speed)], TOP, BOT)
-    finish(p, "v15", gl, gr)
+    finish(p, "v16" if attribution else "v15", gl, gr)
 
 
 if __name__ == "__main__":
