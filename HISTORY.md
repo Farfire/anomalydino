@@ -428,7 +428,7 @@ Each finished experiment has a folder `experiments/YYYY-MM-DD_<short-name>/` wit
 - v13 (one white area) and v14 (three columns), both from v10: one hazelnut followed from photo to score (0.43, normal ones 0.24) and outline, images per category (273 normal / 84 defective; 401 / 88), density clouds.
 - Open: v13 or v14, printer bleed, Overleaf test, PDF due 2026-12-28. Notes: `poster/README.md`.
 
-## 2026-12-26 14:45 Poster v15 and v16; EXP-022 (number of neighbors and of defect images) (poster updated 17:48)
+## 2026-12-26 14:45 Poster v15 and v16; EXP-022 (number of neighbors and of defect images) (poster updated 18:17)
 
 - v15, from v13 after Fabian's feedback: clean and bigger hazelnut photos (no grid, no outline on the map), WinCLIP+ and DINOv2 maps of one metal nut with and without 4 defect images, total images (5,354 and 8,004), settings named in every chart. [PDF](poster/pdf/v15.pdf), [notes](poster/README.md).
 - EXP-022 finished 16:07: 1 to 20 nearest neighbors and 0 to 16 defect images, Google Colab T4 (the DGX account was at its 4-job limit), commit `b8eb84b`. Keep 1 neighbor and 4 defect images. Outputs: Mac `results/exp022-colab/`. [Report](experiments/2026-12-26_neighbors-defect-count/REPORT.md).
@@ -437,3 +437,4 @@ Each finished experiment has a folder `experiments/YYYY-MM-DD_<short-name>/` wit
 - v16 adds labeled bands for the reproduced paper method and the team's experiments, and marks Segment Anything refinement as a team addition. The v15 files remain available. [PDF](poster/pdf/v16.pdf).
 - v16 follow-up: spaced both bands and the published scores, marked all five robustness photos in red, and used grayscale maps. Two visual review rounds. [Report](reports/2026-12-25_poster-concepts.md).
 - v16 color correction: restored the original robustness heatmap scale and matched method colors across the published results, comparisons, speed, and distillation charts. [PDF](poster/pdf/v16.pdf).
+- v16 now states the EXP-022 results (number of neighbors and of defect images): 1 neighbor is best, 4 defect images are enough on MVTec AD. [Report](experiments/2026-12-26_neighbors-defect-count/REPORT.md).

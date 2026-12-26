@@ -59,7 +59,11 @@ def v15(attribution=False):
             p.label(X, yy, s, t, 24), p.img(X, yy + 11, s, f), p.line((X + s + 2, yy + 11 + s / 2), (X + s + 13, yy + 11 + s / 2))
         p.box(X + s + 15, y0 + 11, 41, s + pitch), p.at(X + s + 15, y0 + pitch - 19, 41, 28, r"\bfseries DINOv2", "white", "center"), p.at(X + s + 15, y0 + pitch - 4, 41, 19, r"one\\embedding\\per patch of\\14 $\times$ 14 px", "white", "center"), p.line((X + s + 58, y0 + 44), (X + 133, y0 + 44))
         R = X + 135
-        p.at(R, y - 1, 86, 24, r"\bfseries Nearest neighbor", "ink", "center"), p.at(R, y + 9, 86, 20, "by cosine similarity", "muted", "center")
+        if attribution:
+            p.at(R, y - 2.5, 86, 24, r"\bfseries Nearest neighbor", "ink", "center"), p.at(R, y + 6.5, 86, 18, "by cosine similarity", "muted", "center")
+            p.at(R - 10, y + 13, 102, 15.5, "Best with 1 neighbor (1 to 20 tested)", "ours", "center")
+        else:
+            p.at(R, y - 1, 86, 24, r"\bfseries Nearest neighbor", "ink", "center"), p.at(R, y + 9, 86, 20, "by cosine similarity", "muted", "center")
         pair(p, R, y + 21, 30, "good"), pair(p, R, y + 55, 30, "bad")
         p.at(R - 4, y + 86, 38, 19, "test patch", "ink", "center"), p.at(R + 47, y + 86, 48, 19, "normal patch", "ink", "center")
         mx, ms = R + 101, 66
@@ -94,10 +98,14 @@ def v15(attribution=False):
                 p.label(xx, y + 67, a, label, 18)
         p.at(X, y + 17, 2 * a + 1, 22, r"\bfseries 16 normal tile images", "ink", "center"), p.at(X + 2 * a + 6, y + 17, 2 * a + 1, 22, r"\bfseries + 4 defect images", "ink", "center")
         p.at(X, y + 78, 160, 20, r"Patches close to a known defect score higher.", "ink")
-        p.at(X, y + 90, 69, 18, "Relative map intensity", "muted")
-        p.at(X + 69, y + 90, 16, 18, "Low", "muted")
-        p.pdf(X + 84, y + 93, 43, "colorbar.png")
-        p.at(X + 131, y + 90, 18, 18, "High", "muted")
+        legend = y + 90
+        if attribution:
+            p.at(X, y + 87, 168, 20, r"\textbf{4 are enough:} 8 or 16 add nothing on MVTec AD.", "ink")
+            legend = y + 99
+        p.at(X, legend, 69, 18, "Relative map intensity", "muted")
+        p.at(X + 69, legend, 16, 18, "Low", "muted")
+        p.pdf(X + 84, legend + 3, 43, "colorbar.png")
+        p.at(X + 131, legend, 18, 18, "High", "muted")
         x = X + 176
         p.head(x, y, 206, "WinCLIP+ vs DINOv2")
         variants = [("WinCLIP+", "", "clip+_full", "clip"), ("WinCLIP+", "+ 4 defects", "clip+_full_def0.25", "clipdef"),

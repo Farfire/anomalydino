@@ -12,6 +12,8 @@ The method charts use a separate palette from the defect classes. WinCLIP+ is pu
 
 Two GPT-6.1-Terra reviewers inspected the first render as a student and a teacher. Their feedback led to taller bands and more separation before classification. Both reviewed the revised render and found no overlaps or blocked labels. The comparison captions remain dense at full-poster scale.
 
+Two lines state the results of [EXP-022](../experiments/2026-12-26_neighbors-defect-count/REPORT.md): one neighbor is best (orange, as our addition, under "Nearest neighbor"), and four defect images are enough on MVTec AD (under "Memory of known defects"). A Sonnet 5.6 reader who had not seen the project understood both.
+
 ## Version v15
 
 [![v15](../poster/preview/v15.jpg)](../poster/pdf/v15.pdf)

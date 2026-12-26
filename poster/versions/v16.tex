@@ -74,8 +74,9 @@
 \at[center]{266.00}{167.00}{41.00}{\fs{28}\color{white}\bfseries DINOv2}
 \at[center]{266.00}{182.00}{41.00}{\fs{19}\color{white}one\\embedding\\per patch of\\14 $\times$ 14 px}
 \draw[-{Stealth[length=6mm,width=7mm]},line width=1.7mm,ours,rounded corners=3mm] (309.00,154.00) -- (323.00,154.00);
-\at[center]{325.00}{91.00}{86.00}{\fs{24}\color{ink}\bfseries Nearest neighbor}
-\at[center]{325.00}{101.00}{86.00}{\fs{20}\color{muted}by cosine similarity}
+\at[center]{325.00}{89.50}{86.00}{\fs{24}\color{ink}\bfseries Nearest neighbor}
+\at[center]{325.00}{98.50}{86.00}{\fs{18}\color{muted}by cosine similarity}
+\at[center]{315.00}{105.00}{102.00}{\fs{15.5}\color{ours}Best with 1 neighbor (1 to 20 tested)}
 \img{325.00}{113.00}{30.00}{v13_patch_good_test.jpg}
 \img{381.00}{113.00}{30.00}{v13_patch_good_ref.jpg}
 \at[center]{355.00}{120.00}{26.00}{\fs{34}\color{ink}\bfseries\color[HTML]{0B8F52} 0.96}
@@ -115,10 +116,11 @@
 \at[center]{190.00}{298.80}{77.00}{\fs{22}\color{ink}\bfseries 16 normal tile images}
 \at[center]{272.00}{298.80}{77.00}{\fs{22}\color{ink}\bfseries + 4 defect images}
 \at[left]{190.00}{359.80}{160.00}{\fs{20}\color{ink}Patches close to a known defect score higher.}
-\at[left]{190.00}{371.80}{69.00}{\fs{18}\color{muted}Relative map intensity}
-\at[left]{259.00}{371.80}{16.00}{\fs{18}\color{muted}Low}
-\node[anchor=north west,inner sep=0] at (274.00,374.80) {\includegraphics[width=43.00mm]{colorbar.png}};
-\at[left]{321.00}{371.80}{18.00}{\fs{18}\color{muted}High}
+\at[left]{190.00}{368.80}{168.00}{\fs{20}\color{ink}\textbf{4 are enough:} 8 or 16 add nothing on MVTec AD.}
+\at[left]{190.00}{380.80}{69.00}{\fs{18}\color{muted}Relative map intensity}
+\at[left]{259.00}{380.80}{16.00}{\fs{18}\color{muted}Low}
+\node[anchor=north west,inner sep=0] at (274.00,383.80) {\includegraphics[width=43.00mm]{colorbar.png}};
+\at[left]{321.00}{380.80}{18.00}{\fs{18}\color{muted}High}
 \at[left]{366.00}{281.80}{206.00}{\fs{38}\color{ink}\bfseries WinCLIP+ vs DINOv2}
 \at[center]{365.00}{298.80}{42.00}{\fs{19}\color{ink}\bfseries Test image}
 \at[center]{365.00}{305.80}{42.00}{\fs{18}\color{muted}Wood scratch}
