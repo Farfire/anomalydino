@@ -316,5 +316,5 @@ The originals, matching masks, checksums and individual viewers are under `resul
 | One JSON per unit (851 files) | Mac `results/ad2-night/done/`, DGX `~/anomalydino/results/ad2-night/done/` (git-ignored) |
 | Per-unit run outputs (patch-distance maps, metrics, logs) | DGX `~/anomalydino/results/ad2-night/runs/` and `logs/` |
 | Earlier runs | `results/ad2-lshots-13285/` (Mac and DGX), DGX `~/anomalydino/results/ad2-l448-13162/` |
-| Code | [`jobs/ad2_eval_stream.py`](../../jobs/ad2_eval_stream.py), [`jobs/ad2_worker.sbatch`](../../jobs/ad2_worker.sbatch), [`jobs/ad2_night_slack.sh`](../../jobs/ad2_night_slack.sh), [`scripts/summarize_ad2_night.py`](../../scripts/summarize_ad2_night.py), [`scripts/plot_ad2_clean_grid.py`](../../scripts/plot_ad2_clean_grid.py) |
+| Code | [`jobs/ad2_eval_stream.py`](../../jobs/ad2_eval_stream.py), [`jobs/ad2_worker.sbatch`](../../jobs/ad2_worker.sbatch), [`jobs/ad2_night_iphone.sh`](../../jobs/ad2_night_iphone.sh), [`scripts/summarize_ad2_night.py`](../../scripts/summarize_ad2_night.py), [`scripts/plot_ad2_clean_grid.py`](../../scripts/plot_ad2_clean_grid.py) |
 | Chronological log | [`HISTORY.md`](../../HISTORY.md), entries 2026-12-07 16:40 to 2026-12-09 |
