@@ -13,6 +13,8 @@ Print deadline: **2026-12-28**. Session: 2027-01-05, 13:45 to 17:00. Compare the
 
 Use [v16](pdf/v16.pdf) for the labeled separation between the paper method and the team's experiments, or [v15](pdf/v15.pdf) for the preceding layout. Generate the v16 source with `python poster/make_v16.py`.
 
+To rebuild the v16 robustness images from the local data, run `python poster/v15_figures.py v16_maps` with `ANOMALYDINO_ROOT` pointing to the checkout with the dataset and `results/ad2-lighting-samples/`.
+
 1. From the repo root: `git archive --format=zip -o anomalydino-poster.zip HEAD:poster`
 2. Overleaf: New Project, Upload Project, choose the zip.
 3. Compiler pdfLaTeX, main document `versions/v16.tex` (or another version).

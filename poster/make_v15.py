@@ -18,8 +18,9 @@ def percent(value):
 def left(p, attribution=False):
     def paper(y):
         p.lhead(y, "Published AnomalyDINO" if attribution else "The paper")
-        p.at(LX, y + 18, LW, 25, r"Damm et al., WACV 2025\par\vspace{3mm}\textbf{Goal:} find product defects from a few normal images.\par\vspace{3mm}\textbf{Model:} DINOv2 (Meta), used without any training.\par\vspace{4mm}\textbf{Published one-shot image AUROC:}", "white")
-        p.pdf(LX, y + 93, LW, "v10_paper_dark.pdf")
+        score_gap = 14 if attribution else 4
+        p.at(LX, y + 18, LW, 25, r"Damm et al., WACV 2025\par\vspace{3mm}\textbf{Goal:} find product defects from a few normal images.\par\vspace{3mm}\textbf{Model:} DINOv2 (Meta), used without any training." + rf"\par\vspace{{{score_gap}mm}}\textbf{{Published one-shot image AUROC:}}", "white")
+        p.pdf(LX, y + 89 + score_gap, LW, "v10_paper_dark.pdf")
 
     def tiles(title, note, items, size=44, pitch=58, cols=3):
         def draw(y):
@@ -40,20 +41,21 @@ def v15(attribution=False):
     gl = left(p, attribution)
 
     def section_band(y, label, color):
-        p.w(rf"\fill[{color}] ({X},{y:.2f}) rectangle ({X + W},{y + 8.5:.2f});")
-        p.at(X + 4, y, W - 8, 20, rf"\bfseries {label}", "white")
+        p.w(rf"\fill[{color}] ({X},{y:.2f}) rectangle ({X + W},{y + 11.5:.2f});")
+        p.at(X + 7, y + 1.3, W - 14, 21, rf"\bfseries {label}", "white")
 
     def method(y):
         """Both photos on the left feed one DINOv2 box; detection at the top right, localization below."""
         if attribution:
-            section_band(y - 11.5, "Paper method reproduced in our project", "blue!45!night")
-        s, R = 66, X + 134
+            section_band(y - 16, "Paper method reproduced in our project", "blue!45!night")
+        s = 61 if attribution else 66
+        pitch = 76 if attribution else 81
         p.head(X, y, 120, "Defect detection")
         y0 = y + 18
         for i, (t, f) in enumerate([("Normal image", "v15_ref.jpg"), ("Test image", "v15_test.jpg")]):
-            yy = y0 + i * 81
+            yy = y0 + i * pitch
             p.label(X, yy, s, t, 24), p.img(X, yy + 11, s, f), p.line((X + s + 2, yy + 11 + s / 2), (X + s + 13, yy + 11 + s / 2))
-        p.box(X + s + 15, y0 + 11, 41, 147), p.at(X + s + 15, y0 + 62, 41, 28, r"\bfseries DINOv2", "white", "center"), p.at(X + s + 15, y0 + 77, 41, 19, r"one\\embedding\\per patch of\\14 $\times$ 14 px", "white", "center"), p.line((X + 124, y0 + 44), (X + 133, y0 + 44))
+        p.box(X + s + 15, y0 + 11, 41, s + pitch), p.at(X + s + 15, y0 + pitch - 19, 41, 28, r"\bfseries DINOv2", "white", "center"), p.at(X + s + 15, y0 + pitch - 4, 41, 19, r"one\\embedding\\per patch of\\14 $\times$ 14 px", "white", "center"), p.line((X + s + 58, y0 + 44), (X + 133, y0 + 44))
         R = X + 135
         p.at(R, y - 1, 86, 24, r"\bfseries Nearest neighbor", "ink", "center"), p.at(R, y + 9, 86, 20, "by cosine similarity", "muted", "center")
         pair(p, R, y + 21, 30, "good"), pair(p, R, y + 55, 30, "bad")
@@ -65,7 +67,7 @@ def v15(attribution=False):
         p.at(sx, y + 14, sw, 24, r"\bfseries Image score", "ink", "center"), p.at(sx, y + 24, sw, 60, rf"\bfseries{BAD} {M['image_score']:.2f}", "ink", "center")
         p.at(sx, y + 48, sw, 20, r"mean of the \textbf{top 1\,\%}\\distances", "ink", "center"), p.at(sx, y + 69, sw, 20, rf"Normal hazelnuts:\\\textbf{{{GOOD}{M['normal_scores_mean']:.2f}}} on average", "ink", "center")
         # localization
-        y += 101
+        y += 94 if attribution else 101
         p.head(R, y, 246, "Defect localization")
         s = 44
         refinement = "Our SAM refinement" if attribution else "Segment Anything (SAM)"
@@ -80,7 +82,7 @@ def v15(attribution=False):
     def two(y):
         """Tile reference photos and a separate wood comparison across four methods."""
         if attribution:
-            section_band(y - 10.8, "Our extensions and experiments", "ours!68!night")
+            section_band(y - 15.5, "Our extensions and experiments", "ours!68!night")
         a, s = 38, 40
         p.head(X, y, 170, "Memory of known defects")
         for i, (f, label) in enumerate((("good_1", ""), ("good_2", ""), ("crack", "Crack"), ("glue_strip", "Glue strip"))):
@@ -124,7 +126,10 @@ def v15(attribution=False):
     def robustness(y):
         p.head(X, y, W, "Robustness to lighting, clutter and small defects")
         p.at(X, y + 14.5, W, 18, r"DINOv2, 16 normal images (one run). Image AUROC / AU-PRO (30\,\%) by category and lighting.", "muted")
-        p.at(X + W - 82, y + 14.5, 82, 18, "Cyan = labeled defect", "muted", "right")
+        if attribution:
+            p.at(X + W - 111, y + 14.5, 111, 16, "Red = defect. Bright = unusual.", "muted", "right")
+        else:
+            p.at(X + W - 82, y + 14.5, 82, 18, "Cyan = labeled defect", "muted", "right")
         a = (W - 12) / 5
         screw = BENCHMARK["mvtec_screw"]["shots"]["16"]["0"]["metrics"]["dino"]
         cases = [("Screw, missing tip", "v15_screw.jpg", "v15_screw_map.jpg", 0,
@@ -138,6 +143,9 @@ def v15(attribution=False):
             x = X + i * (a + 3)
             p.label(x, y + 22, a, title, 21)
             width = 63 if title == "Busy fabric pattern" else a
+            if attribution:
+                key = "screw" if i == 0 else heatmap.removeprefix("v15_").removesuffix("_map.jpg")
+                photo, heatmap = f"v16_{key}_photo.jpg", f"v16_{key}_map.jpg"
             p.crop(x + (a - width) / 2, y + 30.5, width, 26.5, photo, offset)
             p.crop(x + (a - width) / 2, y + 58, width, 26.5, heatmap, offset)
             p.at(x, y + 85, a, 18, rf"\bfseries {percent(scores[0])} / {percent(scores[1])}", "ink", "center")
@@ -153,7 +161,9 @@ def v15(attribution=False):
         p.head(X + 196, y, 190, "Distillation for edge devices")
         p.at(X + 196, y + 17, 194, 17, r"A small network (student) learns to copy DINOv2, then runs alone.\\Fastest runtime: ONNX Runtime (CPU), TensorRT or PyTorch (GPU).", "ink")
         p.pdf(X + 196, y + 34, 186, "v15_distill.pdf")
-    gr = p.flow([(176, method), (101, two), (82, classification), (91, robustness), (118, compare), (118, speed)], TOP, BOT)
+    top_inset = 8 if attribution else 0
+    review_space = 5 if attribution else 0
+    gr = p.flow([(176 + review_space, method), (101 + review_space, two), (82, classification), (91, robustness), (118, compare), (118, speed)], TOP + top_inset, BOT + top_inset)
     finish(p, "v16" if attribution else "v15", gl, gr)
 
 

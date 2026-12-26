@@ -28,24 +28,28 @@ def method():
     v13.method("v15", lines=False)
 
 
-def maps():
+def maps(attribution=False):
     """Render the wood comparison and robustness cases from saved patch distances."""
     src = json.loads((mf.REPO / "poster/v15_cases.json").read_text())
 
     def paint(m, lo, hi):
         return (mf.INFERNO(np.clip((m - lo) / (hi - lo), 0, 1))[..., :3] * 255).astype(np.uint8)
 
+    def grayscale(m, lo, hi):
+        intensity = (np.clip((m - lo) / (hi - lo), 0, 1) * 255).astype(np.uint8)
+        return cv2.cvtColor(intensity, cv2.COLOR_GRAY2RGB)
+
     def grid(values, size):
         return cv2.resize(values.astype(np.float32), size, interpolation=cv2.INTER_CUBIC)
 
     def mark_defect(image, mask, *, circle):
         contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-        color = (72, 246, 255)
+        color, thickness = ((255, 30, 30), 6) if attribution else ((72, 246, 255), 4)
         if circle:
             (x, y), radius = cv2.minEnclosingCircle(np.concatenate(contours))
-            cv2.circle(image, (round(x), round(y)), round(radius) + 8, color, 4, cv2.LINE_AA)
+            cv2.circle(image, (round(x), round(y)), round(radius) + 8, color, thickness, cv2.LINE_AA)
         else:
-            cv2.drawContours(image, contours, -1, color, 4, cv2.LINE_AA)
+            cv2.drawContours(image, contours, -1, color, thickness, cv2.LINE_AA)
         return image
 
     with np.load(mf.REPO / "poster/v15_maps.npz") as z:
@@ -62,6 +66,17 @@ def maps():
         screw_map = grid(z[f"{SCREW}|dino"], (700, 700))
         lo, hi = np.percentile(np.concatenate([m[m > 0] for m in [*lighting.values(), screw_map]]), [8, 99.6])
         for key, m in lighting.items():
+            if attribution:
+                photo = np.array(Image.open(mf.OUT / f"light_{key}_photo.jpg").convert("RGB"))
+                category, light = key.split("_", 1)
+                # The side light changes illumination only. The regular scene mask is registered to it.
+                mask_light = "regular" if light == "shift_1" else light
+                path = mf.ROOT / "results/ad2-lighting-samples" / f"{category}_gt_000_{mask_light}_mask.png"
+                mask = np.array(Image.open(path).convert("L"))
+                mask = cv2.resize(mask, photo.shape[1::-1], interpolation=cv2.INTER_NEAREST)
+                mf.save(f"v16_{key}_photo.jpg", mark_defect(photo, mask, circle=category != "fabric"))
+                mf.save(f"v16_{key}_map.jpg", grayscale(m, lo, hi))
+                continue
             image = paint(m, lo, hi)
             if key in ("wallplugs_regular", "fabric_regular"):
                 category = key.removesuffix("_regular")
@@ -80,6 +95,10 @@ def maps():
         mask = np.array(Image.open(mask_path).convert("L"))
         mask = cv2.resize(mask, (700, 700), interpolation=cv2.INTER_NEAREST)
         mask = cv2.warpAffine(mask, rotate, (700, 700), flags=cv2.INTER_NEAREST)
+        if attribution:
+            mf.save("v16_screw_photo.jpg", mark_defect(photo, mask, circle=True)[227:478])
+            mf.save("v16_screw_map.jpg", grayscale(heatmap, lo, hi)[227:478])
+            return
         mf.save("v15_screw.jpg", photo[227:478])
         mf.save("v15_screw_map.jpg", mark_defect(paint(heatmap, lo, hi), mask, circle=True)[227:478])
 
@@ -88,6 +107,10 @@ def maps():
                        ("crack", "test/crack/000.png"), ("glue_strip", "test/glue_strip/000.png")):
         image = np.array(Image.open(mf.MVTEC / "tile" / path).convert("RGB"))
         mf.save(f"v15_tile_{kind}.jpg", cv2.resize(image, (700, 700), interpolation=cv2.INTER_AREA))
+
+
+def v16_maps():
+    maps(attribution=True)
 
 
 def new(w, h, left=33, bottom=12, top=13, right=2, fs=FS):
