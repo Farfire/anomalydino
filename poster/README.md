@@ -4,7 +4,7 @@ Print deadline: **2026-12-28**. Session: 2027-01-05, 13:45 to 17:00. Compare the
 
 | Path | Use |
 |---|---|
-| [`versions/`](versions/) | The posters, one `.tex` file each. `v1` is the previous draft; `v2`, `v3` and `v4` present the paper in three ways; `v5` is version 4 with technical titles; `v6` adds one-shot wording and outlined defects; `v7` is version 6 with AnomalyDINO in the title; `v8` has one title per section, detection and localization scores, DINOv2 + WinCLIP, QR code at the top; `v9` is version 8 with the goal and vocabulary first, and the combined DINOv2 + WinCLIP result after its two ideas; **current: `v10` (black top and left panel), `v11` (same content, all white) and `v12` (all white, fewer sections)**: existing work on the left, our work on the right, far less text `v13` and `v14` come from `v10`: full hazelnut method diagram, counts per dataset, WinCLIP+ and DINOv2 maps, charts without grid; `v14` has three columns. |
+| [`versions/`](versions/) | The posters, one `.tex` file each. `v1` is the previous draft; `v2`, `v3` and `v4` present the paper in three ways; `v5` is version 4 with technical titles; `v6` adds one-shot wording and outlined defects; `v7` is version 6 with AnomalyDINO in the title; `v8` has one title per section, detection and localization scores, DINOv2 + WinCLIP, QR code at the top; `v9` is version 8 with the goal and vocabulary first, and the combined DINOv2 + WinCLIP result after its two ideas; **current: `v10` (black top and left panel), `v11` (same content, all white) and `v12` (all white, fewer sections)**: existing work on the left, our work on the right, far less text `v13` and `v14` come from `v10`: full hazelnut method diagram, counts per dataset, WinCLIP+ and DINOv2 maps, charts without grid; `v14` has three columns; `v15` is `v13` with bigger clean photos, whole images, WinCLIP+ and DINOv2 maps with defect images, and named settings. |
 | [`pdf/`](pdf/) | Compiled posters, ready to print |
 | [`poster.sty`](poster.sty) | Names, project title, link, fonts, and the sentence for each result (shared by all versions) |
 | [`make_figures.py`](make_figures.py), [`embed.py`](embed.py), [`gallery.py`](gallery.py), [`lighting.py`](lighting.py), [`marks.py`](marks.py) | Rebuild the pictures; `embed.py` first, for the clustering maps |
@@ -13,7 +13,7 @@ Print deadline: **2026-12-28**. Session: 2027-01-05, 13:45 to 17:00. Compare the
 
 1. From the repo root: `git archive --format=zip -o anomalydino-poster.zip HEAD:poster`
 2. Overleaf: New Project, Upload Project, choose the zip.
-3. Compiler pdfLaTeX, main document `versions/v13.tex` (or another version).
+3. Compiler pdfLaTeX, main document `versions/v15.tex` (or another version).
 
 Blocks are placed with `\at{x}{y}{width}{text}` and `\img{x}{y}{width}{file}`, in mm from the top-left corner. Text does not push other blocks down, so look at the PDF after changing a sentence.
 
@@ -54,6 +54,9 @@ Also used:
 | v10 to v12 bottle pipeline | Grid drawn with 12 x 12 cells for legibility (48 x 48 in reality). Red patches: the real 23 highest distances (1 %) at 672 px, one reference, no rotation | `v10_figures.py` |
 | v10 to v12 t-SNE outlines | Support vector machine fitted on the 2D map, a drawing aid only. The 88 % comes from logistic regression on the embeddings | `v10_figures.py` |
 | v13, v14 hazelnut: cosine 0.96 and 0.53, image score 0.43, normal hazelnuts 0.24 on average (highest 0.32) | `hazelnut/crack/014`, one normal image with 8 rotations, 672 px, distances saved by the official code; values in `v13_method.json`. The grid is drawn with 12 x 12 cells (48 x 48 in reality) | [EXP-001](../experiments/2026-12-07_mvtec-1shot-reproduction/REPORT.md), `v13_figures.py` |
+| v15 metal nut maps | `metal_nut/scratch/011`, picked by hand: 16 normal images, seed 0, then 4 defect images (weight 0.25), 448 px (DINOv2) and 240 px (WinCLIP+). The AU-PRO under each map is the mean over MVTec AD, not this photo | [EXP-020](../experiments/2026-12-25_winclip-defect-memory-fusion/REPORT.md), `v15_figures.py` |
+| v15 image totals: 5,354 and 8,004 | All photos of each dataset. MVTec AD 2: 3,914 public and 4,090 in the two private tests (one with regular, one with mixed lighting) | file lists |
+| v15 model sizes: 43, 4.4 and 0.8 MB | Half-precision ONNX files. ResNet18 is cut after its third block | [EXP-014](../experiments/2026-12-14_onnx-tensorrt-runtime/REPORT.md) |
 | v13, v14 images per category: 273 normal and 84 defective, 401 and 88 | Files counted. MVTec AD: train + test. MVTec AD 2: train + validation + public test, all lightings (the private test has no public labels) | `v13_counts.json` |
 | v13, v14 "Total time" and "Model time" | Total: photo on disk to score and map. Model: network and small autoencoder only | [EXP-021](../experiments/2026-12-25_inference-time/REPORT.md), [EXP-014](../experiments/2026-12-14_onnx-tensorrt-runtime/REPORT.md) |
 | PatchCore 83.4, WinCLIP+ 93.1, AnomalyDINO 96.6 % | As published in the paper, 1 good photo. Our own WinCLIP+ run gives 94.2 | [Paper](https://arxiv.org/abs/2405.14529) |
@@ -70,6 +73,6 @@ Also used:
 
 ## Rebuild the pictures
 
-`ANOMALYDINO_ROOT=<checkout with data/ and results/> FIRA_DIR=<folder with FiraSans .otf files> python poster/make_figures.py`, then the same with `poster/v8_figures.py` for version 8. `python poster/make_v8.py` (from the repository root) rewrites `versions/v8.tex`. Version 9: `poster/v9_figures.py` (charts), then `poster/make_v9.py`. Versions 13 (one white area) and 14 (three columns): `poster/v13_figures.py`, then `poster/make_v13.py`. Versions 10 to 12: `poster/v10_figures.py`, then `poster/make_v10.py`; the letter in `build(..., tsne="B")` picks the t-SNE drawing (A to D).
+`ANOMALYDINO_ROOT=<checkout with data/ and results/> FIRA_DIR=<folder with FiraSans .otf files> python poster/make_figures.py`, then the same with `poster/v8_figures.py` for version 8. `python poster/make_v8.py` (from the repository root) rewrites `versions/v8.tex`. Version 9: `poster/v9_figures.py` (charts), then `poster/make_v9.py`. Version 15: `poster/v15_figures.py`, then `poster/make_v15.py`. Versions 13 (one white area) and 14 (three columns): `poster/v13_figures.py`, then `poster/make_v13.py`. Versions 10 to 12: `poster/v10_figures.py`, then `poster/make_v10.py`; the letter in `build(..., tsne="B")` picks the t-SNE drawing (A to D).
 
 `logo_centralesupelec.png` is the emblem cropped from the logo on centralesupelec.fr. Photos: MVTec AD, CC BY-NC-SA 4.0, non-commercial.

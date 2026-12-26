@@ -20,8 +20,8 @@ KEY, PHOTO, N = "hazelnut/crack/014", 1008, 48
 DOT = "#5F5B6B"
 
 
-def method():
-    """One hazelnut through the whole method: 672 px, one reference with 8 rotations, distances saved by the official code (EXP-001)."""
+def method(tag="v13", lines=True):
+    """One hazelnut through the whole method: 672 px, one reference with 8 rotations, distances saved by the official code (EXP-001). lines: grid and top 1 % outline."""
     import torch
     import torch.nn.functional as F
     model = torch.hub.load("facebookresearch/dinov2", "dinov2_vits14", skip_validation=True, verbose=False).eval()
@@ -65,7 +65,7 @@ def method():
     (mf.REPO / "poster/v13_method.json").write_text(json.dumps(out, indent=1) + "\n")
     a, b = (cv2.resize(im, (PHOTO, PHOTO), interpolation=cv2.INTER_AREA) for im in (test, ref))
     clean = {"test": a.copy(), "ref": b.copy()}
-    for im in (a, b):                                             # 12 x 12 cells drawn, 48 x 48 in reality
+    for im in (a, b) if lines else ():                            # 12 x 12 cells drawn, 48 x 48 in reality
         layer = im.copy()
         for v in np.linspace(0, PHOTO, 13).astype(int):
             cv2.line(layer, (v, 0), (v, PHOTO), (205, 205, 210), 4), cv2.line(layer, (0, v), (PHOTO, v), (205, 205, 210), 4)
@@ -77,16 +77,17 @@ def method():
             r = 63
             x, y = (int(np.clip(v, r, PHOTO - r)) for v in (x, y))
             z = cv2.resize(clean[side][y - r:y + r, x - r:x + r], (400, 400), interpolation=cv2.INTER_CUBIC)
-            mf.save(f"v13_patch_{name}_{side}.jpg", cv2.copyMakeBorder(z, 22, 22, 22, 22, cv2.BORDER_CONSTANT, value=c))
-    mf.save("v13_test.jpg", a), mf.save("v13_ref.jpg", b)
+            mf.save(f"{tag}_patch_{name}_{side}.jpg", cv2.copyMakeBorder(z, 22, 22, 22, 22, cv2.BORDER_CONSTANT, value=c))
+    mf.save(f"{tag}_test.jpg", a), mf.save(f"{tag}_ref.jpg", b)
     lo, hi = 0, np.percentile(flat, 99.8)
     g = (mf.INFERNO(np.clip((flat.reshape(N, N) - lo) / (hi - lo), 0, 1))[..., :3] * 255).astype(np.uint8)
     g = cv2.resize(g, (N * 21, N * 21), interpolation=cv2.INTER_NEAREST)
     m = np.zeros(N * N, np.uint8)
     m[top] = 1
     m = cv2.resize(m.reshape(N, N), (N * 21, N * 21), interpolation=cv2.INTER_NEAREST)
-    cv2.drawContours(g, cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0], -1, (90, 230, 255), 7)
-    mf.save("v13_dist.jpg", g)
+    if lines:
+        cv2.drawContours(g, cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0], -1, (90, 230, 255), 7)
+    mf.save(f"{tag}_dist.jpg", g)
 
 
 def plain(w, h, fs=18, **box):

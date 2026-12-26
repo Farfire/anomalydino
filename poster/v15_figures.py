@@ -1,0 +1,118 @@
+"""Pictures and charts of poster version 15. Same environment variables as v8_figures.py.
+
+Usage: python poster/v15_figures.py [method|maps|charts ...]
+v15_maps.npz: 16-shot patch maps of EXP-020's code, seed 0, without and with 4 defect images.
+"""
+import json
+import os
+import sys
+
+import cv2
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib import font_manager
+
+import make_figures as mf
+import v13_figures as v13
+from v8_figures import CLIP, DEF, DINO, INK, done
+from v10_figures import GREY, pct
+from v13_figures import plain
+
+FS, DOT = 18, "#5F5B6B"
+NUT = "metal_nut/scratch/011"
+
+
+def method():
+    v13.method("v15", lines=False)
+
+
+def maps():
+    """WinCLIP+ and DINOv2, 16 normal images, without and with 4 defect images: one photo, one colour scale per map."""
+    z = np.load(mf.REPO / "poster/v15_maps.npz")
+    for n in ("clip", "clipdef", "dino", "dinodef"):
+        m = cv2.resize(z[f"{NUT}|{n}"].astype(np.float32), (700, 700), interpolation=cv2.INTER_CUBIC)
+        fg = m[m > 0]
+        lo, hi = np.percentile(fg, 40), np.percentile(fg, 99.7)
+        mf.save(f"v15_map_{n}.jpg", (mf.INFERNO(np.clip((m - lo) / (hi - lo), 0, 1))[..., :3] * 255).astype(np.uint8))
+    mf.save("v15_nut.jpg", cv2.resize(mf.photo(NUT), (700, 700), interpolation=cv2.INTER_AREA))
+
+
+def new(w, h, left=33, bottom=12, top=13, right=2, fs=FS):
+    return plain(w, h, fs, left=left / w, right=1 - right / w, bottom=bottom / h, top=1 - top / h)
+
+
+def title(x, t, fs=FS):
+    x.figure.text(.53, 1, t, fontsize=fs + 3, fontweight="bold", color=INK, ha="center", va="top")
+
+
+def label(x, t="Image AUROC"):
+    x.set_ylabel(t, fontsize=FS, color=INK, labelpad=6)
+
+
+def charts():
+    S = json.loads((mf.EXP / "2026-12-25_winclip-defect-memory-fusion/summary.json").read_text())
+    T = json.loads((mf.EXP / "2026-12-25_inference-time/timing.json").read_text())["mean_of_medians_ms"]
+    L = [("clip+_full", CLIP), ("dino", DINO), ("dino_def0.25", DEF)]
+    v = lambda kind, k, n, m="image_auroc": S[kind][k][n][m]["mean"]
+    for kind, t, lim, ticks in (("mvtec", "Detection, MVTec AD", (93, 99.7), [94, 96, 98]), ("ad2", "Detection, MVTec AD 2", (61, 74.2), [62, 66, 70, 74])):
+        fig, x = new(124, 88)
+        ends = []
+        for n, c in L:
+            ys = [v(kind, k, n) for k in ("1", "4", "16")]
+            x.plot([0, 1, 2], ys, "-o", color=c, lw=4.5, ms=13), ends.append((ys[-1], c))
+        last = -1e9
+        for e, c in sorted(ends):
+            last = max(e, last + (lim[1] - lim[0]) * .115)
+            x.text(2.12, last, f"{e:.1f}", fontsize=FS + 1, fontweight="bold", color=c, va="center")
+        x.set_xticks([0, 1, 2], ["1-shot", "4-shot", "16-shot"]), x.set_xlim(-.15, 2.62), x.set_ylim(*lim), pct(x, ticks), title(x, t), label(x)
+        done(fig, f"v15_auroc_{kind}.pdf")
+    fig, x = new(124, 88, left=4)
+    for i, kind in enumerate(("mvtec", "ad2")):
+        for j, (n, c) in enumerate(L):
+            a = v(kind, "16", n, "seg_AUPRO@0.3")
+            x.bar(i + (j - 1) * .28, a, .26, color=c), x.text(i + (j - 1) * .28, a + 1.5, f"{a:.0f}", ha="center", fontsize=FS + 1, fontweight="bold", color=INK)
+    x.set_xticks([0, 1], ["MVTec AD", "MVTec AD 2"]), x.set_yticks([]), x.spines["left"].set_visible(False), x.set_ylim(0, 106), title(x, "Localization, 16-shot AU-PRO (%)")
+    done(fig, "v15_aupro.pdf")
+
+    fig, x = new(186, 100, bottom=21, top=3, right=5)
+    P = [("winclip_0", "1", "text_full", CLIP, "WinCLIP 0-shot (text only)", -14, 0, "right"), ("winclip+_1", "1", "clip+_full", CLIP, "WinCLIP+ 1-shot", -14, 0, "right"),
+         ("winclip+_16", "16", "clip+_full", CLIP, "WinCLIP+ 16-shot", -14, 0, "right"), ("dino_1", "1", "dino", DINO, "DINOv2 1-shot", 0, -1, "center"),
+         ("dino_16", "16", "dino", DINO, "DINOv2 16-shot", 13, -.35, "left"), ("dino_def_16", "16", "dino_def0.25", DEF, "DINOv2 16-shot + 4 defect images", 13, .4, "left")]
+    for t, k, n, c, lab, dx, dy, ha in P:
+        a = v("mvtec", k, n)
+        x.scatter(T[t], a, s=300, color=c, zorder=3), x.text(T[t] + dx, a + dy, lab, fontsize=FS - 1, color=c, fontweight="bold", ha=ha, va="center")
+    x.set_xlim(0, 410), x.set_xticks([0, 100, 200, 300, 400]), x.set_ylim(89, 100), pct(x, [90, 95, 100])
+    x.set_xlabel("Total time per image on GPU (ms), MVTec AD", fontsize=FS, color=INK), label(x)
+    done(fig, "v15_speed.pdf")
+
+    w, h, fs = 76, 57, 14
+    fig, x = plain(w, h, fs, left=.01, right=.99, bottom=9 / h, top=1 - 10 / h)
+    for i, (a, b) in enumerate([(39.3, 47.9), (22.9, 66.8), (21.8, 14.0)]):
+        for d, s, c in ((-.2, a, GREY), (.2, b, DEF)):
+            x.bar(i + d, s, .38, color=c), x.text(i + d, s + 1.5, f"{s:.0f} %", ha="center", fontsize=fs - 1, fontweight="bold", color=INK)
+    x.bar(0, 0, color=GREY, label="Anomaly map"), x.bar(0, 0, color=DEF, label="With SAM"), x.set_yticks([]), x.spines["left"].set_visible(False)
+    x.legend(loc="lower center", bbox_to_anchor=(.5, .93), ncol=2, fontsize=fs, frameon=False, handlelength=1, columnspacing=1.2)
+    x.set_xticks(range(3), ["Average", "Tile", "Transistor"]), x.set_ylim(0, 78), x.set_xlim(-.55, 2.55)
+    done(fig, "v15_sam.pdf")
+
+    fig, x = new(186, 84, bottom=21, top=11, left=33, right=3)
+    for n, a, cpu, gpu, c in [("DINOv2 (teacher, 43 MB)", 98.11, 2.3, 129.7, DINO), ("ResNet18 (student, 4.4 MB)", 86.39, 15.9, 481.7, CLIP), ("MobileNetV3 (student, 0.8 MB)", 80.92, 130.9, 1082.6, "#7048E8")]:
+        x.plot([1000 / gpu, 1000 / cpu], [a, a], color=c, lw=4.5, zorder=2), x.scatter(1000 / cpu, a, s=320, color=c, zorder=3), x.scatter(1000 / gpu, a, s=290, color=c, marker="s", zorder=3)
+        small = n.startswith("Mob")
+        x.text(.75 if small else 1000 / (cpu * gpu) ** .5, a + (-1.2 if small else 1.7), n, color=c, fontsize=FS, fontweight="bold", ha="left" if small else "center", va="top" if small else "bottom")
+        for t, k, s in ((1000 / gpu, "right", .78), (1000 / cpu, "left", 1.28)):
+            x.text(t * s, a, f"{t:.0f}", fontsize=FS, color=INK, ha=k, va="center")
+    x.scatter([], [], s=260, color=DOT, marker="s", label="GPU (1/7 of an A100)"), x.scatter([], [], s=290, color=DOT, label="CPU (4 cores)")
+    x.legend(loc="lower center", bbox_to_anchor=(.47, .97), ncol=2, fontsize=FS, frameon=False, handletextpad=.2)
+    x.set_xscale("log"), x.set_xlim(.5, 1000), x.set_ylim(74, 104), pct(x, [80, 90, 100]), x.set_xticks([1, 10, 100], ["1", "10", "100"]), x.minorticks_off()
+    x.set_xlabel("Model time per image (ms), MVTec AD", fontsize=FS, color=INK), label(x)
+    done(fig, "v15_distill.pdf")
+
+
+if __name__ == "__main__":
+    for f in font_manager.findSystemFonts([os.environ.get("FIRA_DIR", "/usr/share/texmf/fonts/opentype")]):
+        if "FiraSans-" in f:
+            font_manager.fontManager.addfont(f)
+    plt.rcParams.update({"font.family": ["Fira Sans", "DejaVu Sans"], "pdf.fonttype": 3})
+    for name in sys.argv[1:] or ["method", "maps", "charts"]:
+        globals()[name]()
