@@ -29,6 +29,7 @@ Each finished experiment has a folder `experiments/YYYY-MM-DD_<short-name>/` wit
 | EXP-019 | 2026-12-19 | MVTec AD 2 leaderboard config selection on test_public (Colab A100) | **`dual16_448` selected**: 73.5 ± 1.3 image AUROC, **45.4 ± 3.4 AU-PRO 5%**, 27.1 SegF1 vs baseline 4-ref 70.3 / 39.9 / 18.9; 896 px (1 seed) 68.9 / 42.3 / 26.7, inconclusive; `can` and `wallplugs` near failure | [REPORT](experiments/2026-12-19_ad2-leaderboard-config-select/REPORT.md) |
 | EXP-020 | 2026-12-25 | WinCLIP+ with a defect memory, prompt sets, and fusion with DINOv2 on MVTec AD and MVTec AD 2 (DGX A100) | 16 normal + 4 defect images, image AUROC: DINOv2 98.2 → **99.1** (MVTec AD), 71.2 → **75.4** (MVTec AD 2) with both models; WinCLIP+ lowers localization when defect images are used; 4 prompts are 0.8 to 1.1 points below the full set | [REPORT](experiments/2026-12-25_winclip-defect-memory-fusion/REPORT.md) |
 | EXP-021 | 2026-12-25 | Time per image of DINOv2 and WinCLIP+ with one code path (DGX A100 `1g.10gb`) | 16-shot: DINOv2 **144 ms**, + 4 defect images 146 ms, WinCLIP+ 373 ms, both 513 ms | [REPORT](experiments/2026-12-25_inference-time/REPORT.md) |
+| EXP-022 | 2026-12-26 | Number of nearest neighbors (1 to 20) and of defect images (0 to 16), 16 normal images (Colab T4) | **1 neighbor is enough** (MVTec AD 98.1, 98.0 with 5; MVTec AD 2 72.0, 70.2 with 5). **4 defect images are enough on MVTec AD** (98.8 with 4 and 8, 98.7 with 16); MVTec AD 2 73.3 with 4, 74.6 with 8, small test | [REPORT](experiments/2026-12-26_neighbors-defect-count/REPORT.md) |
 
 ## Project setup evidence
 
@@ -427,8 +428,8 @@ Each finished experiment has a folder `experiments/YYYY-MM-DD_<short-name>/` wit
 - v13 (one white area) and v14 (three columns), both from v10: one hazelnut followed from photo to score (0.43, normal ones 0.24) and outline, images per category (273 normal / 84 defective; 401 / 88), density clouds.
 - Open: v13 or v14, printer bleed, Overleaf test, PDF due 2026-12-28. Notes: `poster/README.md`.
 
-## 2026-12-26 14:45 Poster v15; EXP-022 (number of neighbors and of defect images) in progress (poster updated 16:00)
+## 2026-12-26 14:45 Poster v15; EXP-022 (number of neighbors and of defect images) (poster updated 16:00)
 
 - v15, from v13 after Fabian's feedback: clean and bigger hazelnut photos (no grid, no outline on the map), WinCLIP+ and DINOv2 maps of one metal nut with and without 4 defect images, total images (5,354 and 8,004), settings named in every chart. [PDF](poster/pdf/v15.pdf), [notes](poster/README.md).
-- EXP-022, not tested before: 1 to 20 nearest neighbors, and 1 to 16 defect images (only 1 and 4 were tested, EXP-010). Google Colab T4, session `anomalydino-exp022`, script `jobs/exp022_neighbors_defects.py`. The DGX account was at its 4-job limit.
+- EXP-022 finished 16:07: 1 to 20 nearest neighbors and 0 to 16 defect images, Google Colab T4 (the DGX account was at its 4-job limit), commit `b8eb84b`. Keep 1 neighbor and 4 defect images. Outputs: Mac `results/exp022-colab/`. [Report](experiments/2026-12-26_neighbors-defect-count/REPORT.md).
 - Poster follow-up: wood scratch and actual WinCLIP+ prompts, missing-tip screw in place of regular-light walnuts, and category AUROC and AU-PRO under the examples. [Report](reports/2026-12-25_poster-concepts.md).
