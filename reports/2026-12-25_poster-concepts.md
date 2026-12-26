@@ -1,6 +1,16 @@
 # Posters for the deep learning session
 
-## Current version: v6
+## Current version: v15
+
+[![v15](../poster/preview/v15.jpg)](../poster/pdf/v15.pdf)
+
+- Used a held-out wood scratch for the WinCLIP+ and DINOv2 comparison and wood photos for the reference memory. Added two verbatim prompts from the full WinCLIP+ ensemble.
+- Replaced the regular-light walnut example with a screw missing its tip. Kept the two other walnut scenes, wall plugs and fabric, with raw photos above their heatmaps.
+- Added image AUROC and AU-PRO at 30% false-positive rate under the examples. The wood scores average three runs. The robustness scores use the same category, lighting and seed as the displayed maps, with 16 normal references.
+
+The wood and screw maps use the [EXP-020 settings](../experiments/2026-12-25_winclip-defect-memory-fusion/REPORT.md) via the [EXP-022 map code](../jobs/exp022_neighbors_defects.py) on the selected images. The other robustness maps and scores come from [EXP-002](../experiments/2026-12-09_mvtec-ad2-shots-lighting/REPORT.md), job 13285, seed 0. [Source and rebuild notes](../poster/README.md).
+
+## Version v6
 
 [![v6](../poster/preview/v6.jpg)](../poster/pdf/v6.pdf)
 

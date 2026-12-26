@@ -1,6 +1,18 @@
 """Write versions/v15.tex: version 13 with bigger photos, no lines drawn on them, clearer names and settings. Run from the repository root."""
+import json
+from statistics import mean
+
 from make_v10 import X, W, LX, LW, TOP, BOT
-from make_v13 import LIGHTS, M, SQUARE, Poster, classes, finish, frame, pair, tsne, BAD, GOOD
+from make_v13 import M, SQUARE, Poster, classes, finish, frame, pair, tsne, BAD, GOOD
+
+with open("experiments/2026-12-25_winclip-defect-memory-fusion/metrics.json") as source:
+    BENCHMARK = json.load(source)
+with open("poster/v15_cases.json") as source:
+    CASES = json.load(source)
+
+
+def percent(value):
+    return rf"{100 * value:.1f}\,\%"
 
 
 def left(p):
@@ -58,22 +70,37 @@ def v15():
         p.pdf(X + W - 76, y - 3, 76, "v15_sam.pdf"), p.at(X + W - 82, y + 55, 88, 17, r"\textbf{Mean IoU:} overlap with\\the true defect", "ink", "center")
 
     def two(y):
-        """Memory of known defects on the left, WinCLIP+ against DINOv2 on the right: whole photos."""
+        """Wood reference photos and a held-out scratch across four methods."""
         a, s = 38, 40
         p.head(X, y, 170, "Memory of known defects")
-        for i, f in enumerate(["cmp_nut_good_1.jpg", "cmp_nut_good_2.jpg", "e_nut_1.jpg", "e_nut_3.jpg"]):
-            p.crop(X + i * (a + 1) + (4 if i > 1 else 0), y + 28, a, a, f)
+        for i, f in enumerate(("good_1", "good_2", "hole", "liquid")):
+            p.img(X + i * (a + 1) + (4 if i > 1 else 0), y + 28, a, f"v15_wood_{f}.jpg")
         p.at(X, y + 17, 2 * a + 1, 22, r"\bfseries 16 normal images", "ink", "center"), p.at(X + 2 * a + 6, y + 17, 2 * a + 1, 22, r"\bfseries + 4 defect images", "ink", "center")
-        p.at(X, y + 28 + a + 2, 160, 20, r"Patches close to a known defect score higher.", "ink")
+        p.at(X, y + 68, 160, 20, r"Patches close to a known defect score higher.", "ink")
+        p.at(X, y + 80, 160, 18, r"Wood scores with 16 normal images (3-run mean).", "muted")
+        p.at(X, y + 90, 69, 18, "Relative map intensity", "muted")
+        p.at(X + 69, y + 90, 16, 18, "Low", "muted")
+        p.pdf(X + 84, y + 93, 43, "colorbar.png")
+        p.at(X + 131, y + 90, 18, 18, "High", "muted")
         x = X + 176
         p.head(x, y, 206, "WinCLIP+ vs DINOv2")
-        T = [("Test image", "", "v15_nut.jpg", ""), ("WinCLIP+", "", "v15_map_clip.jpg", "87"), ("WinCLIP+", "+ 4 defects", "v15_map_clipdef.jpg", "87"), ("DINOv2", "", "v15_map_dino.jpg", "93"), ("DINOv2", "+ 4 defects", "v15_map_dinodef.jpg", "95")]
-        for i, (t, t2, f, n) in enumerate(T):
+        variants = [("WinCLIP+", "", "clip+_full", "clip"), ("WinCLIP+", "+ 4 defects", "clip+_full_def0.25", "clipdef"),
+                    ("DINOv2", "", "dino", "dino"), ("DINOv2", "+ 4 defects", "dino_def0.25", "dinodef")]
+        p.at(x - 1, y + 17, s + 2, 19, r"\bfseries Test image", "ink", "center")
+        p.at(x - 1, y + 24, s + 2, 18, "Wood scratch", "muted", "center")
+        p.img(x, y + 32, s, "v15_wood_test.jpg")
+        p.at(x - 1, y + 73, s + 2, 18, "Image AUROC", "ink", "center")
+        p.at(x - 1, y + 80, s + 2, 18, r"AU-PRO (30\,\%)", "ink", "center")
+        seeds = BENCHMARK["mvtec_wood"]["shots"]["16"].values()
+        for i, (name, extra, metric_key, map_key) in enumerate(variants, 1):
             xx = x + i * (s + 1.5)
-            p.at(xx - 1, y + 17, s + 2, 19, rf"\bfseries {t}", "ink", "center"), p.img(xx, y + 35 - 7 * 0, s, f)
-            p.at(xx - 1, y + 25.5, s + 2, 18, t2, "ink", "center")
-            p.at(xx - 1, y + 76, s + 2, 21, rf"\bfseries {n}\,\%" if n else r"\mdseries AU-PRO:", "ink", "center")
-        p.at(x, y + 87, 208, 20, r"MVTec AD, 16 normal images. WinCLIP+ also uses text prompts.\\\textbf{DINOv2 localizes better and gains more from defect images.}", "ink")
+            p.at(xx - 1, y + 17, s + 2, 19, rf"\bfseries {name}", "ink", "center")
+            p.at(xx - 1, y + 24, s + 2, 18, extra, "muted", "center")
+            p.img(xx, y + 32, s, f"v15_wood_map_{map_key}.jpg")
+            for dy, metric in ((73, "image_auroc"), (80, "seg_AUPRO@0.3")):
+                score = mean(seed["metrics"][metric_key][metric] for seed in seeds)
+                p.at(xx - 1, y + dy, s + 2, 18, rf"\bfseries {percent(score)}", "ink", "center")
+        p.at(x, y + 89, 207, 18, r"\textbf{WinCLIP+ prompt examples}\\``a photo of a flawless wood.'' / ``a photo of a damaged wood.''", "ink")
 
     def classification(y):
         p.head(X, y, W, "Defect classification and clustering")
@@ -82,11 +109,23 @@ def v15():
             p.at(x, y + 57, w, 20, h, "muted", "center"), p.at(x, y + 66, w, 21, t, "ink", "center")
 
     def robustness(y):
-        p.head(X, y, W, "Robustness to lighting and scene complexity")
+        p.head(X, y, W, "Robustness to lighting, clutter and small defects")
+        p.at(X, y + 14.5, W, 18, r"DINOv2, 16 normal images (one run). Image AUROC / AU-PRO (30\,\%) by category and lighting.", "muted")
         a = (W - 12) / 5
-        for i, (t, f1, f2, d) in enumerate(LIGHTS):
-            x, d = X + i * (a + 3), d + 2 * (t == "Busy pattern")
-            p.label(x, y + 17, a, t), p.crop(x, y + 27.5, a, 31, f1, d), p.crop(x, y + 59.5, a, 31, f2, d)
+        screw = BENCHMARK["mvtec_screw"]["shots"]["16"]["0"]["metrics"]["dino"]
+        cases = [("Screw, missing tip", "v15_screw.jpg", "v15_screw_map.jpg", 0,
+                  (screw["image_auroc"], screw["seg_AUPRO@0.3"]))]
+        for title, key, offset in (("Walnuts, overexposed", "walnuts_overexposed", -14),
+                                   ("Side-lit walnuts", "walnuts_shift_1", -14),
+                                   ("Many wall plugs", "wallplugs_regular", 14),
+                                   ("Busy fabric pattern", "fabric_regular", -3)):
+            cases.append((title, f"light_{key}_photo.jpg", f"v15_{key}_map.jpg", offset, CASES[key]))
+        for i, (title, photo, heatmap, offset, scores) in enumerate(cases):
+            x = X + i * (a + 3)
+            p.label(x, y + 22, a, title, 21)
+            p.crop(x, y + 30.5, a, 26.5, photo, offset)
+            p.crop(x, y + 58, a, 26.5, heatmap, offset)
+            p.at(x, y + 85, a, 18, rf"\bfseries {percent(scores[0])} / {percent(scores[1])}", "ink", "center")
 
     def compare(y):
         p.head(X, y, W, "Comparison of methods")

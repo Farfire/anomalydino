@@ -54,7 +54,8 @@ Also used:
 | v10 to v12 bottle pipeline | Grid drawn with 12 x 12 cells for legibility (48 x 48 in reality). Red patches: the real 23 highest distances (1 %) at 672 px, one reference, no rotation | `v10_figures.py` |
 | v10 to v12 t-SNE outlines | Support vector machine fitted on the 2D map, a drawing aid only. The 88 % comes from logistic regression on the embeddings | `v10_figures.py` |
 | v13, v14 hazelnut: cosine 0.96 and 0.53, image score 0.43, normal hazelnuts 0.24 on average (highest 0.32) | `hazelnut/crack/014`, one normal image with 8 rotations, 672 px, distances saved by the official code; values in `v13_method.json`. The grid is drawn with 12 x 12 cells (48 x 48 in reality) | [EXP-001](../experiments/2026-12-07_mvtec-1shot-reproduction/REPORT.md), `v13_figures.py` |
-| v15 metal nut maps | `metal_nut/scratch/011`, picked by hand: 16 normal images, seed 0, then 4 defect images (weight 0.25), 448 px (DINOv2) and 240 px (WinCLIP+). The AU-PRO under each map is the mean over MVTec AD, not this photo | [EXP-020](../experiments/2026-12-25_winclip-defect-memory-fusion/REPORT.md), `v15_figures.py` |
+| v15 wood comparison | `wood/scratch/005`, held out from the 4 defect images. Maps use seed 0, 16 normal images and, where indicated, 4 defect images at weight 0.25. Wood image AUROC and AU-PRO at 30% false-positive rate are category scores averaged over 3 seeds. The prompt examples come from the full generic ensemble used for the maps | [EXP-020](../experiments/2026-12-25_winclip-defect-memory-fusion/REPORT.md), [prompt templates](../jobs/mvtec_study.py), `v15_figures.py` |
+| v15 robustness examples | DINOv2 with 16 normal references, seed 0. The screw is `screw/manipulated_front/001`. Walnut, wall-plug and fabric images are test scene 000 in their named lighting conditions. The scores are computed across each category and lighting condition | [EXP-020](../experiments/2026-12-25_winclip-defect-memory-fusion/REPORT.md) for screw, [EXP-002](../experiments/2026-12-09_mvtec-ad2-shots-lighting/REPORT.md) for the other four cases |
 | v15 image totals: 5,354 and 8,004 | All photos of each dataset. MVTec AD 2: 3,914 public and 4,090 in the two private tests (one with regular, one with mixed lighting) | file lists |
 | v15 model sizes: 43, 4.4 and 0.8 MB | Half-precision ONNX files. ResNet18 is cut after its third block | [EXP-014](../experiments/2026-12-14_onnx-tensorrt-runtime/REPORT.md) |
 | v13, v14 images per category: 273 normal and 84 defective, 401 and 88 | Files counted. MVTec AD: train + test. MVTec AD 2: train + validation + public test, all lightings (the private test has no public labels) | `v13_counts.json` |
@@ -67,7 +68,7 @@ Also used:
 - **Why MVTec AD 2 is harder:** our report points to tiny defects and good parts that vary a lot. New lighting costs only 0 to 4 AUROC points, so it is not the main reason, but it breaks a fixed threshold. The number of objects was not tested on its own.
 
 - **The pictures are good cases, picked by hand.** The bottle outline (93.7 % overlap) is far better than the 48 % mean.
-- **Each heatmap has its own colour scale**, so brightness does not compare between photos.
+- **Heatmap colour scales** are relative. In v15 the four wood maps are scaled individually, and the five DINOv2 robustness maps share one scale.
 - **The maps are t-SNE.** Distances are approximate. One dot is one photo: the score-weighted mean embedding of its 1 % most unusual patches.
 - **Purity** counts, in each group, the share of the most common type.
 

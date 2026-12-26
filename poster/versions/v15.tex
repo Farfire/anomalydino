@@ -102,35 +102,45 @@
 \node[anchor=north west,inner sep=0] at (496.00,182.00) {\includegraphics[width=76.00mm]{v15_sam.pdf}};
 \at[center]{490.00}{240.00}{88.00}{\fs{17}\color{ink}\textbf{Mean IoU:} overlap with\\the true defect}
 \at[left]{190.00}{270.80}{170.00}{\fs{38}\color{ink}\bfseries Memory of known defects}
-\begin{scope}\clip (190.00,298.80) rectangle ++(38.00,38.00);\node[inner sep=0] at (209.00,317.80) {\includegraphics[width=38.00mm]{cmp_nut_good_1.jpg}};\end{scope}
-\begin{scope}\clip (229.00,298.80) rectangle ++(38.00,38.00);\node[inner sep=0] at (248.00,317.80) {\includegraphics[width=38.00mm]{cmp_nut_good_2.jpg}};\end{scope}
-\begin{scope}\clip (272.00,298.80) rectangle ++(38.00,38.00);\node[inner sep=0] at (291.00,317.80) {\includegraphics[width=38.00mm]{e_nut_1.jpg}};\end{scope}
-\begin{scope}\clip (311.00,298.80) rectangle ++(38.00,38.00);\node[inner sep=0] at (330.00,317.80) {\includegraphics[width=38.00mm]{e_nut_3.jpg}};\end{scope}
+\img{190.00}{298.80}{38.00}{v15_wood_good_1.jpg}
+\img{229.00}{298.80}{38.00}{v15_wood_good_2.jpg}
+\img{272.00}{298.80}{38.00}{v15_wood_hole.jpg}
+\img{311.00}{298.80}{38.00}{v15_wood_liquid.jpg}
 \at[center]{190.00}{287.80}{77.00}{\fs{22}\color{ink}\bfseries 16 normal images}
 \at[center]{272.00}{287.80}{77.00}{\fs{22}\color{ink}\bfseries + 4 defect images}
 \at[left]{190.00}{338.80}{160.00}{\fs{20}\color{ink}Patches close to a known defect score higher.}
+\at[left]{190.00}{350.80}{160.00}{\fs{18}\color{muted}Wood scores with 16 normal images (3-run mean).}
+\at[left]{190.00}{360.80}{69.00}{\fs{18}\color{muted}Relative map intensity}
+\at[left]{259.00}{360.80}{16.00}{\fs{18}\color{muted}Low}
+\node[anchor=north west,inner sep=0] at (274.00,363.80) {\includegraphics[width=43.00mm]{colorbar.png}};
+\at[left]{321.00}{360.80}{18.00}{\fs{18}\color{muted}High}
 \at[left]{366.00}{270.80}{206.00}{\fs{38}\color{ink}\bfseries WinCLIP+ vs DINOv2}
 \at[center]{365.00}{287.80}{42.00}{\fs{19}\color{ink}\bfseries Test image}
-\img{366.00}{305.80}{40.00}{v15_nut.jpg}
-\at[center]{365.00}{296.30}{42.00}{\fs{18}\color{ink}}
-\at[center]{365.00}{346.80}{42.00}{\fs{21}\color{ink}\mdseries AU-PRO:}
+\at[center]{365.00}{294.80}{42.00}{\fs{18}\color{muted}Wood scratch}
+\img{366.00}{302.80}{40.00}{v15_wood_test.jpg}
+\at[center]{365.00}{343.80}{42.00}{\fs{18}\color{ink}Image AUROC}
+\at[center]{365.00}{350.80}{42.00}{\fs{18}\color{ink}AU-PRO (30\,\%)}
 \at[center]{406.50}{287.80}{42.00}{\fs{19}\color{ink}\bfseries WinCLIP+}
-\img{407.50}{305.80}{40.00}{v15_map_clip.jpg}
-\at[center]{406.50}{296.30}{42.00}{\fs{18}\color{ink}}
-\at[center]{406.50}{346.80}{42.00}{\fs{21}\color{ink}\bfseries 87\,\%}
+\at[center]{406.50}{294.80}{42.00}{\fs{18}\color{muted}}
+\img{407.50}{302.80}{40.00}{v15_wood_map_clip.jpg}
+\at[center]{406.50}{343.80}{42.00}{\fs{18}\color{ink}\bfseries 99.4\,\%}
+\at[center]{406.50}{350.80}{42.00}{\fs{18}\color{ink}\bfseries 86.3\,\%}
 \at[center]{448.00}{287.80}{42.00}{\fs{19}\color{ink}\bfseries WinCLIP+}
-\img{449.00}{305.80}{40.00}{v15_map_clipdef.jpg}
-\at[center]{448.00}{296.30}{42.00}{\fs{18}\color{ink}+ 4 defects}
-\at[center]{448.00}{346.80}{42.00}{\fs{21}\color{ink}\bfseries 87\,\%}
+\at[center]{448.00}{294.80}{42.00}{\fs{18}\color{muted}+ 4 defects}
+\img{449.00}{302.80}{40.00}{v15_wood_map_clipdef.jpg}
+\at[center]{448.00}{343.80}{42.00}{\fs{18}\color{ink}\bfseries 99.6\,\%}
+\at[center]{448.00}{350.80}{42.00}{\fs{18}\color{ink}\bfseries 86.3\,\%}
 \at[center]{489.50}{287.80}{42.00}{\fs{19}\color{ink}\bfseries DINOv2}
-\img{490.50}{305.80}{40.00}{v15_map_dino.jpg}
-\at[center]{489.50}{296.30}{42.00}{\fs{18}\color{ink}}
-\at[center]{489.50}{346.80}{42.00}{\fs{21}\color{ink}\bfseries 93\,\%}
+\at[center]{489.50}{294.80}{42.00}{\fs{18}\color{muted}}
+\img{490.50}{302.80}{40.00}{v15_wood_map_dino.jpg}
+\at[center]{489.50}{343.80}{42.00}{\fs{18}\color{ink}\bfseries 98.1\,\%}
+\at[center]{489.50}{350.80}{42.00}{\fs{18}\color{ink}\bfseries 93.4\,\%}
 \at[center]{531.00}{287.80}{42.00}{\fs{19}\color{ink}\bfseries DINOv2}
-\img{532.00}{305.80}{40.00}{v15_map_dinodef.jpg}
-\at[center]{531.00}{296.30}{42.00}{\fs{18}\color{ink}+ 4 defects}
-\at[center]{531.00}{346.80}{42.00}{\fs{21}\color{ink}\bfseries 95\,\%}
-\at[left]{366.00}{357.80}{208.00}{\fs{20}\color{ink}MVTec AD, 16 normal images. WinCLIP+ also uses text prompts.\\\textbf{DINOv2 localizes better and gains more from defect images.}}
+\at[center]{531.00}{294.80}{42.00}{\fs{18}\color{muted}+ 4 defects}
+\img{532.00}{302.80}{40.00}{v15_wood_map_dinodef.jpg}
+\at[center]{531.00}{343.80}{42.00}{\fs{18}\color{ink}\bfseries 99.2\,\%}
+\at[center]{531.00}{350.80}{42.00}{\fs{18}\color{ink}\bfseries 93.7\,\%}
+\at[left]{366.00}{359.80}{207.00}{\fs{18}\color{ink}\textbf{WinCLIP+ prompt examples}\\``a photo of a flawless wood.'' / ``a photo of a damaged wood.''}
 \at[left]{190.00}{382.60}{382.00}{\fs{38}\color{ink}\bfseries Defect classification and clustering}
 \node[anchor=north west,inner sep=0] at (190.00,398.60) {\includegraphics[width=128.00mm]{v10_tsne_D.pdf}};
 \at[left]{260.00}{451.60}{80.00}{\fs{20}\color{muted}\textbf{t-SNE map:}\\one dot = one image}
@@ -153,22 +163,28 @@
 \at[center]{336.00}{448.60}{108.00}{\fs{21}\color{ink}logistic regression \textbf{88\,\%}}
 \at[center]{448.00}{439.60}{124.00}{\fs{20}\color{muted}Without labels (purity)}
 \at[center]{448.00}{448.60}{124.00}{\fs{21}\color{ink}k-means \textbf{76\,\%} \hspace{5mm} e-means \textbf{74\,\%}}
-\at[left]{190.00}{475.40}{382.00}{\fs{38}\color{ink}\bfseries Robustness to lighting and scene complexity}
-\at[center]{178.00}{492.40}{98.00}{\fs{23}\color{ink}\bfseries Regular light}
-\begin{scope}\clip (190.00,502.90) rectangle ++(74.00,31.00);\node[inner sep=0] at (227.00,504.40) {\includegraphics[width=74.00mm]{e_walnuts_regular.jpg}};\end{scope}
-\begin{scope}\clip (190.00,534.90) rectangle ++(74.00,31.00);\node[inner sep=0] at (227.00,536.40) {\includegraphics[width=74.00mm]{light_walnuts_regular_map.jpg}};\end{scope}
-\at[center]{255.00}{492.40}{98.00}{\fs{23}\color{ink}\bfseries Overexposed}
-\begin{scope}\clip (267.00,502.90) rectangle ++(74.00,31.00);\node[inner sep=0] at (304.00,504.40) {\includegraphics[width=74.00mm]{e_walnuts_overexposed.jpg}};\end{scope}
-\begin{scope}\clip (267.00,534.90) rectangle ++(74.00,31.00);\node[inner sep=0] at (304.00,536.40) {\includegraphics[width=74.00mm]{light_walnuts_overexposed_map.jpg}};\end{scope}
-\at[center]{332.00}{492.40}{98.00}{\fs{23}\color{ink}\bfseries Side light}
-\begin{scope}\clip (344.00,502.90) rectangle ++(74.00,31.00);\node[inner sep=0] at (381.00,504.40) {\includegraphics[width=74.00mm]{e_walnuts_shift_1.jpg}};\end{scope}
-\begin{scope}\clip (344.00,534.90) rectangle ++(74.00,31.00);\node[inner sep=0] at (381.00,536.40) {\includegraphics[width=74.00mm]{light_walnuts_shift_1_map.jpg}};\end{scope}
-\at[center]{409.00}{492.40}{98.00}{\fs{23}\color{ink}\bfseries Many objects}
-\begin{scope}\clip (421.00,502.90) rectangle ++(74.00,31.00);\node[inner sep=0] at (458.00,532.40) {\includegraphics[width=74.00mm]{e_wallplugs_regular.jpg}};\end{scope}
-\begin{scope}\clip (421.00,534.90) rectangle ++(74.00,31.00);\node[inner sep=0] at (458.00,564.40) {\includegraphics[width=74.00mm]{light_wallplugs_regular_map.jpg}};\end{scope}
-\at[center]{486.00}{492.40}{98.00}{\fs{23}\color{ink}\bfseries Busy pattern}
-\begin{scope}\clip (498.00,502.90) rectangle ++(74.00,31.00);\node[inner sep=0] at (535.00,515.40) {\includegraphics[width=74.00mm]{m_fabric_regular.jpg}};\end{scope}
-\begin{scope}\clip (498.00,534.90) rectangle ++(74.00,31.00);\node[inner sep=0] at (535.00,547.40) {\includegraphics[width=74.00mm]{light_fabric_regular_map.jpg}};\end{scope}
+\at[left]{190.00}{475.40}{382.00}{\fs{38}\color{ink}\bfseries Robustness to lighting, clutter and small defects}
+\at[left]{190.00}{489.90}{382.00}{\fs{18}\color{muted}DINOv2, 16 normal images (one run). Image AUROC / AU-PRO (30\,\%) by category and lighting.}
+\at[center]{178.00}{497.40}{98.00}{\fs{21}\color{ink}\bfseries Screw, missing tip}
+\begin{scope}\clip (190.00,505.90) rectangle ++(74.00,26.50);\node[inner sep=0] at (227.00,519.15) {\includegraphics[width=74.00mm]{v15_screw.jpg}};\end{scope}
+\begin{scope}\clip (190.00,533.40) rectangle ++(74.00,26.50);\node[inner sep=0] at (227.00,546.65) {\includegraphics[width=74.00mm]{v15_screw_map.jpg}};\end{scope}
+\at[center]{190.00}{560.40}{74.00}{\fs{18}\color{ink}\bfseries 90.0\,\% / 95.1\,\%}
+\at[center]{255.00}{497.40}{98.00}{\fs{21}\color{ink}\bfseries Walnuts, overexposed}
+\begin{scope}\clip (267.00,505.90) rectangle ++(74.00,26.50);\node[inner sep=0] at (304.00,505.15) {\includegraphics[width=74.00mm]{light_walnuts_overexposed_photo.jpg}};\end{scope}
+\begin{scope}\clip (267.00,533.40) rectangle ++(74.00,26.50);\node[inner sep=0] at (304.00,532.65) {\includegraphics[width=74.00mm]{v15_walnuts_overexposed_map.jpg}};\end{scope}
+\at[center]{267.00}{560.40}{74.00}{\fs{18}\color{ink}\bfseries 81.3\,\% / 83.9\,\%}
+\at[center]{332.00}{497.40}{98.00}{\fs{21}\color{ink}\bfseries Side-lit walnuts}
+\begin{scope}\clip (344.00,505.90) rectangle ++(74.00,26.50);\node[inner sep=0] at (381.00,505.15) {\includegraphics[width=74.00mm]{light_walnuts_shift_1_photo.jpg}};\end{scope}
+\begin{scope}\clip (344.00,533.40) rectangle ++(74.00,26.50);\node[inner sep=0] at (381.00,532.65) {\includegraphics[width=74.00mm]{v15_walnuts_shift_1_map.jpg}};\end{scope}
+\at[center]{344.00}{560.40}{74.00}{\fs{18}\color{ink}\bfseries 70.7\,\% / 76.0\,\%}
+\at[center]{409.00}{497.40}{98.00}{\fs{21}\color{ink}\bfseries Many wall plugs}
+\begin{scope}\clip (421.00,505.90) rectangle ++(74.00,26.50);\node[inner sep=0] at (458.00,533.15) {\includegraphics[width=74.00mm]{light_wallplugs_regular_photo.jpg}};\end{scope}
+\begin{scope}\clip (421.00,533.40) rectangle ++(74.00,26.50);\node[inner sep=0] at (458.00,560.65) {\includegraphics[width=74.00mm]{v15_wallplugs_regular_map.jpg}};\end{scope}
+\at[center]{421.00}{560.40}{74.00}{\fs{18}\color{ink}\bfseries 41.3\,\% / 42.4\,\%}
+\at[center]{486.00}{497.40}{98.00}{\fs{21}\color{ink}\bfseries Busy fabric pattern}
+\begin{scope}\clip (498.00,505.90) rectangle ++(74.00,26.50);\node[inner sep=0] at (535.00,516.15) {\includegraphics[width=74.00mm]{light_fabric_regular_photo.jpg}};\end{scope}
+\begin{scope}\clip (498.00,533.40) rectangle ++(74.00,26.50);\node[inner sep=0] at (535.00,543.65) {\includegraphics[width=74.00mm]{v15_fabric_regular_map.jpg}};\end{scope}
+\at[center]{498.00}{560.40}{74.00}{\fs{18}\color{ink}\bfseries 51.5\,\% / 46.4\,\%}
 \at[left]{190.00}{577.20}{382.00}{\fs{38}\color{ink}\bfseries Comparison of methods}
 \at[left]{190.00}{594.20}{382.00}{\fs{22}\color{ink}\textcolor[HTML]{1C7ED6}{\rule[.02em]{.75em}{.75em}}\ WinCLIP+ (text + normal images) \hspace{6mm} \textcolor[HTML]{D9480F}{\rule[.02em]{.75em}{.75em}}\ DINOv2 (normal images) \hspace{6mm} \textcolor[HTML]{2B8A3E}{\rule[.02em]{.75em}{.75em}}\ \textbf{DINOv2 + 4 defect images (our choice)}}
 \node[anchor=north west,inner sep=0] at (190.00,607.20) {\includegraphics[width=124.00mm]{v15_auroc_mvtec.pdf}};

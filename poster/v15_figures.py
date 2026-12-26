@@ -1,7 +1,7 @@
 """Pictures and charts of poster version 15. Same environment variables as v8_figures.py.
 
 Usage: python poster/v15_figures.py [method|maps|charts ...]
-v15_maps.npz: 16-shot patch maps of EXP-020's code, seed 0, without and with 4 defect images.
+v15_maps.npz: seed-0 patch maps with 16 normal references, from EXP-002 and EXP-020's code.
 """
 import json
 import os
@@ -19,7 +19,8 @@ from v10_figures import GREY, pct
 from v13_figures import plain
 
 FS, DOT = 18, "#5F5B6B"
-NUT = "metal_nut/scratch/011"
+WOOD = "wood/scratch/005"
+SCREW = "screw/manipulated_front/001"
 
 
 def method():
@@ -27,14 +28,43 @@ def method():
 
 
 def maps():
-    """WinCLIP+ and DINOv2, 16 normal images, without and with 4 defect images: one photo, one colour scale per map."""
-    z = np.load(mf.REPO / "poster/v15_maps.npz")
-    for n in ("clip", "clipdef", "dino", "dinodef"):
-        m = cv2.resize(z[f"{NUT}|{n}"].astype(np.float32), (700, 700), interpolation=cv2.INTER_CUBIC)
-        fg = m[m > 0]
-        lo, hi = np.percentile(fg, 40), np.percentile(fg, 99.7)
-        mf.save(f"v15_map_{n}.jpg", (mf.INFERNO(np.clip((m - lo) / (hi - lo), 0, 1))[..., :3] * 255).astype(np.uint8))
-    mf.save("v15_nut.jpg", cv2.resize(mf.photo(NUT), (700, 700), interpolation=cv2.INTER_AREA))
+    """Render the wood comparison and robustness cases from saved patch distances."""
+    src = json.loads((mf.REPO / "poster/v15_cases.json").read_text())
+
+    def paint(m, lo, hi):
+        return (mf.INFERNO(np.clip((m - lo) / (hi - lo), 0, 1))[..., :3] * 255).astype(np.uint8)
+
+    def grid(values, size):
+        return cv2.resize(values.astype(np.float32), size, interpolation=cv2.INTER_CUBIC)
+
+    with np.load(mf.REPO / "poster/v15_maps.npz") as z:
+        for key in ("clip", "clipdef", "dino", "dinodef"):
+            m = grid(z[f"{WOOD}|{key}"], (700, 700))
+            lo, hi = np.percentile(m[m > 0], [15, 99.8])
+            mf.save(f"v15_wood_map_{key}.jpg", paint(m, lo, hi))
+
+        lighting = {}
+        for key in src:
+            photo = cv2.imread(str(mf.OUT / f"light_{key}_photo.jpg"))
+            lighting[key] = grid(z[key], photo.shape[1::-1])
+        screw = cv2.resize(mf.photo(SCREW), (700, 700), interpolation=cv2.INTER_AREA)
+        screw_map = grid(z[f"{SCREW}|dino"], (700, 700))
+        lo, hi = np.percentile(np.concatenate([m[m > 0] for m in [*lighting.values(), screw_map]]), [8, 99.6])
+        for key, m in lighting.items():
+            mf.save(f"v15_{key}_map.jpg", paint(m, lo, hi))
+
+        center = (350, 350)
+        rotate = cv2.getRotationMatrix2D(center, 46, 1)
+        photo = cv2.warpAffine(screw, rotate, (700, 700), borderMode=cv2.BORDER_REFLECT)
+        heatmap = cv2.warpAffine(screw_map, rotate, (700, 700))
+        mf.save("v15_screw.jpg", photo[219:470])
+        mf.save("v15_screw_map.jpg", paint(heatmap[219:470], lo, hi))
+
+    for kind, key in (("test", WOOD), ("hole", "wood/hole/000"), ("liquid", "wood/liquid/000")):
+        mf.save(f"v15_wood_{kind}.jpg", cv2.resize(mf.photo(key), (700, 700), interpolation=cv2.INTER_AREA))
+    for i, index in enumerate(("000", "001"), 1):
+        photo = cv2.imread(str(mf.MVTEC / "wood/train/good" / f"{index}.png"))
+        mf.save(f"v15_wood_good_{i}.jpg", cv2.resize(photo[..., ::-1], (700, 700), interpolation=cv2.INTER_AREA))
 
 
 def new(w, h, left=33, bottom=12, top=13, right=2, fs=FS):
