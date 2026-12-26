@@ -11,6 +11,7 @@ import cv2
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib import font_manager
+from PIL import Image
 
 import make_figures as mf
 import v13_figures as v13
@@ -37,6 +38,16 @@ def maps():
     def grid(values, size):
         return cv2.resize(values.astype(np.float32), size, interpolation=cv2.INTER_CUBIC)
 
+    def mark_defect(image, mask, *, circle):
+        contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        color = (72, 246, 255)
+        if circle:
+            (x, y), radius = cv2.minEnclosingCircle(np.concatenate(contours))
+            cv2.circle(image, (round(x), round(y)), round(radius) + 8, color, 4, cv2.LINE_AA)
+        else:
+            cv2.drawContours(image, contours, -1, color, 4, cv2.LINE_AA)
+        return image
+
     with np.load(mf.REPO / "poster/v15_maps.npz") as z:
         for key in ("clip", "clipdef", "dino", "dinodef"):
             m = grid(z[f"{WOOD}|{key}"], (700, 700))
@@ -51,20 +62,32 @@ def maps():
         screw_map = grid(z[f"{SCREW}|dino"], (700, 700))
         lo, hi = np.percentile(np.concatenate([m[m > 0] for m in [*lighting.values(), screw_map]]), [8, 99.6])
         for key, m in lighting.items():
-            mf.save(f"v15_{key}_map.jpg", paint(m, lo, hi))
+            image = paint(m, lo, hi)
+            if key in ("wallplugs_regular", "fabric_regular"):
+                category = key.removesuffix("_regular")
+                path = mf.ROOT / "results/ad2-lighting-samples" / f"{category}_gt_000_regular_mask.png"
+                mask = np.array(Image.open(path).convert("L"))
+                mask = cv2.resize(mask, image.shape[1::-1], interpolation=cv2.INTER_NEAREST)
+                mark_defect(image, mask, circle=category == "wallplugs")
+            mf.save(f"v15_{key}_map.jpg", image)
 
         center = (350, 350)
-        rotate = cv2.getRotationMatrix2D(center, 46, 1)
+        rotate = cv2.getRotationMatrix2D(center, 35, .90)
         photo = cv2.warpAffine(screw, rotate, (700, 700), borderMode=cv2.BORDER_REFLECT)
         heatmap = cv2.warpAffine(screw_map, rotate, (700, 700))
-        mf.save("v15_screw.jpg", photo[219:470])
-        mf.save("v15_screw_map.jpg", paint(heatmap[219:470], lo, hi))
+        category, defect, index = SCREW.split("/")
+        mask_path = mf.MVTEC / category / "ground_truth" / defect / f"{index}_mask.png"
+        mask = np.array(Image.open(mask_path).convert("L"))
+        mask = cv2.resize(mask, (700, 700), interpolation=cv2.INTER_NEAREST)
+        mask = cv2.warpAffine(mask, rotate, (700, 700), flags=cv2.INTER_NEAREST)
+        mf.save("v15_screw.jpg", photo[227:478])
+        mf.save("v15_screw_map.jpg", mark_defect(paint(heatmap, lo, hi), mask, circle=True)[227:478])
 
-    for kind, key in (("test", WOOD), ("hole", "wood/hole/000"), ("liquid", "wood/liquid/000")):
-        mf.save(f"v15_wood_{kind}.jpg", cv2.resize(mf.photo(key), (700, 700), interpolation=cv2.INTER_AREA))
-    for i, index in enumerate(("000", "001"), 1):
-        photo = cv2.imread(str(mf.MVTEC / "wood/train/good" / f"{index}.png"))
-        mf.save(f"v15_wood_good_{i}.jpg", cv2.resize(photo[..., ::-1], (700, 700), interpolation=cv2.INTER_AREA))
+    mf.save("v15_wood_test.jpg", cv2.resize(mf.photo(WOOD), (700, 700), interpolation=cv2.INTER_AREA))
+    for kind, path in (("good_1", "train/good/000.png"), ("good_2", "train/good/001.png"),
+                       ("crack", "test/crack/000.png"), ("glue_strip", "test/glue_strip/000.png")):
+        image = np.array(Image.open(mf.MVTEC / "tile" / path).convert("RGB"))
+        mf.save(f"v15_tile_{kind}.jpg", cv2.resize(image, (700, 700), interpolation=cv2.INTER_AREA))
 
 
 def new(w, h, left=33, bottom=12, top=13, right=2, fs=FS):

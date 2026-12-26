@@ -102,14 +102,15 @@
 \node[anchor=north west,inner sep=0] at (496.00,182.00) {\includegraphics[width=76.00mm]{v15_sam.pdf}};
 \at[center]{490.00}{240.00}{88.00}{\fs{17}\color{ink}\textbf{Mean IoU:} overlap with\\the true defect}
 \at[left]{190.00}{270.80}{170.00}{\fs{38}\color{ink}\bfseries Memory of known defects}
-\img{190.00}{298.80}{38.00}{v15_wood_good_1.jpg}
-\img{229.00}{298.80}{38.00}{v15_wood_good_2.jpg}
-\img{272.00}{298.80}{38.00}{v15_wood_hole.jpg}
-\img{311.00}{298.80}{38.00}{v15_wood_liquid.jpg}
-\at[center]{190.00}{287.80}{77.00}{\fs{22}\color{ink}\bfseries 16 normal images}
+\img{190.00}{298.80}{38.00}{v15_tile_good_1.jpg}
+\img{229.00}{298.80}{38.00}{v15_tile_good_2.jpg}
+\img{272.00}{298.80}{38.00}{v15_tile_crack.jpg}
+\at[center]{260.00}{337.80}{62.00}{\fs{18}\color{ink}\bfseries Crack}
+\img{311.00}{298.80}{38.00}{v15_tile_glue_strip.jpg}
+\at[center]{299.00}{337.80}{62.00}{\fs{18}\color{ink}\bfseries Glue strip}
+\at[center]{190.00}{287.80}{77.00}{\fs{22}\color{ink}\bfseries 16 normal tile images}
 \at[center]{272.00}{287.80}{77.00}{\fs{22}\color{ink}\bfseries + 4 defect images}
-\at[left]{190.00}{338.80}{160.00}{\fs{20}\color{ink}Patches close to a known defect score higher.}
-\at[left]{190.00}{350.80}{160.00}{\fs{18}\color{muted}Wood scores with 16 normal images (3-run mean).}
+\at[left]{190.00}{348.80}{160.00}{\fs{20}\color{ink}Patches close to a known defect score higher.}
 \at[left]{190.00}{360.80}{69.00}{\fs{18}\color{muted}Relative map intensity}
 \at[left]{259.00}{360.80}{16.00}{\fs{18}\color{muted}Low}
 \node[anchor=north west,inner sep=0] at (274.00,363.80) {\includegraphics[width=43.00mm]{colorbar.png}};
@@ -140,7 +141,8 @@
 \img{532.00}{302.80}{40.00}{v15_wood_map_dinodef.jpg}
 \at[center]{531.00}{343.80}{42.00}{\fs{18}\color{ink}\bfseries 99.2\,\%}
 \at[center]{531.00}{350.80}{42.00}{\fs{18}\color{ink}\bfseries 93.7\,\%}
-\at[left]{366.00}{359.80}{207.00}{\fs{18}\color{ink}\textbf{WinCLIP+ prompt examples}\\``a photo of a flawless wood.'' / ``a photo of a damaged wood.''}
+\at[left]{366.00}{359.80}{207.00}{\fs{17}\color{ink}\textbf{WinCLIP+ prompt examples}\\``a photo of a flawless wood.'' / ``a photo of a damaged wood.''}
+\at[left]{366.00}{373.80}{207.00}{\fs{17}\color{muted}Wood scores with 16 normal images (3-run mean).}
 \at[left]{190.00}{382.60}{382.00}{\fs{38}\color{ink}\bfseries Defect classification and clustering}
 \node[anchor=north west,inner sep=0] at (190.00,398.60) {\includegraphics[width=128.00mm]{v10_tsne_D.pdf}};
 \at[left]{260.00}{451.60}{80.00}{\fs{20}\color{muted}\textbf{t-SNE map:}\\one dot = one image}
@@ -165,6 +167,7 @@
 \at[center]{448.00}{448.60}{124.00}{\fs{21}\color{ink}k-means \textbf{76\,\%} \hspace{5mm} e-means \textbf{74\,\%}}
 \at[left]{190.00}{475.40}{382.00}{\fs{38}\color{ink}\bfseries Robustness to lighting, clutter and small defects}
 \at[left]{190.00}{489.90}{382.00}{\fs{18}\color{muted}DINOv2, 16 normal images (one run). Image AUROC / AU-PRO (30\,\%) by category and lighting.}
+\at[right]{490.00}{489.90}{82.00}{\fs{18}\color{muted}Cyan = labeled defect}
 \at[center]{178.00}{497.40}{98.00}{\fs{21}\color{ink}\bfseries Screw, missing tip}
 \begin{scope}\clip (190.00,505.90) rectangle ++(74.00,26.50);\node[inner sep=0] at (227.00,519.15) {\includegraphics[width=74.00mm]{v15_screw.jpg}};\end{scope}
 \begin{scope}\clip (190.00,533.40) rectangle ++(74.00,26.50);\node[inner sep=0] at (227.00,546.65) {\includegraphics[width=74.00mm]{v15_screw_map.jpg}};\end{scope}
@@ -182,11 +185,11 @@
 \begin{scope}\clip (421.00,533.40) rectangle ++(74.00,26.50);\node[inner sep=0] at (458.00,560.65) {\includegraphics[width=74.00mm]{v15_wallplugs_regular_map.jpg}};\end{scope}
 \at[center]{421.00}{560.40}{74.00}{\fs{18}\color{ink}\bfseries 41.3\,\% / 42.4\,\%}
 \at[center]{486.00}{497.40}{98.00}{\fs{21}\color{ink}\bfseries Busy fabric pattern}
-\begin{scope}\clip (498.00,505.90) rectangle ++(74.00,26.50);\node[inner sep=0] at (535.00,516.15) {\includegraphics[width=74.00mm]{light_fabric_regular_photo.jpg}};\end{scope}
-\begin{scope}\clip (498.00,533.40) rectangle ++(74.00,26.50);\node[inner sep=0] at (535.00,543.65) {\includegraphics[width=74.00mm]{v15_fabric_regular_map.jpg}};\end{scope}
+\begin{scope}\clip (503.50,505.90) rectangle ++(63.00,26.50);\node[inner sep=0] at (535.00,516.15) {\includegraphics[width=63.00mm]{light_fabric_regular_photo.jpg}};\end{scope}
+\begin{scope}\clip (503.50,533.40) rectangle ++(63.00,26.50);\node[inner sep=0] at (535.00,543.65) {\includegraphics[width=63.00mm]{v15_fabric_regular_map.jpg}};\end{scope}
 \at[center]{498.00}{560.40}{74.00}{\fs{18}\color{ink}\bfseries 51.5\,\% / 46.4\,\%}
 \at[left]{190.00}{577.20}{382.00}{\fs{38}\color{ink}\bfseries Comparison of methods}
-\at[left]{190.00}{594.20}{382.00}{\fs{22}\color{ink}\textcolor[HTML]{1C7ED6}{\rule[.02em]{.75em}{.75em}}\ WinCLIP+ (text + normal images) \hspace{6mm} \textcolor[HTML]{D9480F}{\rule[.02em]{.75em}{.75em}}\ DINOv2 (normal images) \hspace{6mm} \textcolor[HTML]{2B8A3E}{\rule[.02em]{.75em}{.75em}}\ \textbf{DINOv2 + 4 defect images (our choice)}}
+\at[left]{190.00}{594.20}{382.00}{\fs{22}\color{ink}\textcolor[HTML]{1C7ED6}{\rule[.02em]{.75em}{.75em}}\ WinCLIP+ (text + normal images) \hspace{6mm} \textcolor[HTML]{D9480F}{\rule[.02em]{.75em}{.75em}}\ DINOv2 (normal images) \hspace{6mm} \textcolor[HTML]{2B8A3E}{\rule[.02em]{.75em}{.75em}}\ \textbf{DINOv2 + 4 defect images}}
 \node[anchor=north west,inner sep=0] at (190.00,607.20) {\includegraphics[width=124.00mm]{v15_auroc_mvtec.pdf}};
 \node[anchor=north west,inner sep=0] at (319.00,607.20) {\includegraphics[width=124.00mm]{v15_auroc_ad2.pdf}};
 \node[anchor=north west,inner sep=0] at (448.00,607.20) {\includegraphics[width=124.00mm]{v15_aupro.pdf}};

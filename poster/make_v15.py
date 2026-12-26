@@ -70,14 +70,16 @@ def v15():
         p.pdf(X + W - 76, y - 3, 76, "v15_sam.pdf"), p.at(X + W - 82, y + 55, 88, 17, r"\textbf{Mean IoU:} overlap with\\the true defect", "ink", "center")
 
     def two(y):
-        """Wood reference photos and a held-out scratch across four methods."""
+        """Tile reference photos and a separate wood comparison across four methods."""
         a, s = 38, 40
         p.head(X, y, 170, "Memory of known defects")
-        for i, f in enumerate(("good_1", "good_2", "hole", "liquid")):
-            p.img(X + i * (a + 1) + (4 if i > 1 else 0), y + 28, a, f"v15_wood_{f}.jpg")
-        p.at(X, y + 17, 2 * a + 1, 22, r"\bfseries 16 normal images", "ink", "center"), p.at(X + 2 * a + 6, y + 17, 2 * a + 1, 22, r"\bfseries + 4 defect images", "ink", "center")
-        p.at(X, y + 68, 160, 20, r"Patches close to a known defect score higher.", "ink")
-        p.at(X, y + 80, 160, 18, r"Wood scores with 16 normal images (3-run mean).", "muted")
+        for i, (f, label) in enumerate((("good_1", ""), ("good_2", ""), ("crack", "Crack"), ("glue_strip", "Glue strip"))):
+            xx = X + i * (a + 1) + (4 if i > 1 else 0)
+            p.img(xx, y + 28, a, f"v15_tile_{f}.jpg")
+            if label:
+                p.label(xx, y + 67, a, label, 18)
+        p.at(X, y + 17, 2 * a + 1, 22, r"\bfseries 16 normal tile images", "ink", "center"), p.at(X + 2 * a + 6, y + 17, 2 * a + 1, 22, r"\bfseries + 4 defect images", "ink", "center")
+        p.at(X, y + 78, 160, 20, r"Patches close to a known defect score higher.", "ink")
         p.at(X, y + 90, 69, 18, "Relative map intensity", "muted")
         p.at(X + 69, y + 90, 16, 18, "Low", "muted")
         p.pdf(X + 84, y + 93, 43, "colorbar.png")
@@ -100,7 +102,8 @@ def v15():
             for dy, metric in ((73, "image_auroc"), (80, "seg_AUPRO@0.3")):
                 score = mean(seed["metrics"][metric_key][metric] for seed in seeds)
                 p.at(xx - 1, y + dy, s + 2, 18, rf"\bfseries {percent(score)}", "ink", "center")
-        p.at(x, y + 89, 207, 18, r"\textbf{WinCLIP+ prompt examples}\\``a photo of a flawless wood.'' / ``a photo of a damaged wood.''", "ink")
+        p.at(x, y + 89, 207, 17, r"\textbf{WinCLIP+ prompt examples}\\``a photo of a flawless wood.'' / ``a photo of a damaged wood.''", "ink")
+        p.at(x, y + 103, 207, 17, "Wood scores with 16 normal images (3-run mean).", "muted")
 
     def classification(y):
         p.head(X, y, W, "Defect classification and clustering")
@@ -111,6 +114,7 @@ def v15():
     def robustness(y):
         p.head(X, y, W, "Robustness to lighting, clutter and small defects")
         p.at(X, y + 14.5, W, 18, r"DINOv2, 16 normal images (one run). Image AUROC / AU-PRO (30\,\%) by category and lighting.", "muted")
+        p.at(X + W - 82, y + 14.5, 82, 18, "Cyan = labeled defect", "muted", "right")
         a = (W - 12) / 5
         screw = BENCHMARK["mvtec_screw"]["shots"]["16"]["0"]["metrics"]["dino"]
         cases = [("Screw, missing tip", "v15_screw.jpg", "v15_screw_map.jpg", 0,
@@ -123,13 +127,14 @@ def v15():
         for i, (title, photo, heatmap, offset, scores) in enumerate(cases):
             x = X + i * (a + 3)
             p.label(x, y + 22, a, title, 21)
-            p.crop(x, y + 30.5, a, 26.5, photo, offset)
-            p.crop(x, y + 58, a, 26.5, heatmap, offset)
+            width = 63 if title == "Busy fabric pattern" else a
+            p.crop(x + (a - width) / 2, y + 30.5, width, 26.5, photo, offset)
+            p.crop(x + (a - width) / 2, y + 58, width, 26.5, heatmap, offset)
             p.at(x, y + 85, a, 18, rf"\bfseries {percent(scores[0])} / {percent(scores[1])}", "ink", "center")
 
     def compare(y):
         p.head(X, y, W, "Comparison of methods")
-        p.at(X, y + 17, W, 22, rf"{SQUARE('1C7ED6')}\ WinCLIP+ (text + normal images) \hspace{{6mm}} {SQUARE('D9480F')}\ DINOv2 (normal images) \hspace{{6mm}} {SQUARE('2B8A3E')}\ \textbf{{DINOv2 + 4 defect images (our choice)}}")
+        p.at(X, y + 17, W, 22, rf"{SQUARE('1C7ED6')}\ WinCLIP+ (text + normal images) \hspace{{6mm}} {SQUARE('D9480F')}\ DINOv2 (normal images) \hspace{{6mm}} {SQUARE('2B8A3E')}\ \textbf{{DINOv2 + 4 defect images}}")
         for i, f in enumerate(("auroc_mvtec", "auroc_ad2", "aupro")):
             p.pdf(X + i * 129, y + 30, 124, f"v15_{f}.pdf")
 
