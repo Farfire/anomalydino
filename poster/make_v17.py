@@ -61,7 +61,7 @@ def label_bars(operations):
     assert labeled == 6, f"Expected six localization bars, found {labeled}"
 
 
-def recolor(source, target, colors, markers=()):
+def recolor(source, target, colors, markers=(), *, bar_markers=True):
     writer = PdfWriter(clone_from=POSTER / "figures" / source)
     page = writer.pages[0]
     contents = page.get_contents()
@@ -71,7 +71,7 @@ def recolor(source, target, colors, markers=()):
             original = tuple(round(float(component) * 255) for component in arguments)
             if original in lookup:
                 arguments[:] = [FloatObject(component / 255) for component in lookup[original]]
-    if source == "v16_aupro.pdf":
+    if source == "v16_aupro.pdf" and bar_markers:
         label_bars(contents.operations)
     page.replace_contents(contents)
 

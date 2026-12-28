@@ -444,3 +444,5 @@ Each finished experiment has a folder `experiments/YYYY-MM-DD_<short-name>/` wit
 - Recolored the method charts and hazelnut clusters with distinct markers. Verified the one-page A1 render against v16, including all photos, heatmaps, and numbers. [Poster report](reports/2026-12-25_poster-concepts.md#version-v17).
 
 - 2026-12-28 13:00: Restored the v15 blue, orange and green method colors in five proofs with new cluster, distillation and overlap palettes. Verified all five against v16. [Palette options](reports/2026-12-25_poster-concepts.md#five-palette-options).
+
+- 2026-12-28 13:35: Finalized Raspberry as v18 with circle markers and published it over the existing Drive file. The signed-out download through the original spreadsheet link matches the local PDF byte for byte. [Final print proof](poster/pdf/v18.pdf).

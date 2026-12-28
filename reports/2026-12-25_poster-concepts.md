@@ -1,5 +1,13 @@
 # Posters for the deep learning session
 
+## Version v18
+
+[![v18](../poster/preview/v18.jpg)](../poster/pdf/v18.pdf)
+
+Fabian chose option 1, Raspberry, with round markers. The distillation chart uses hollow circles for graphics-processor timings and filled circles for processor timings. The 58 placed images, text and values match the option 1 proof, and the pixel changes are confined to the marker regions.
+
+Generate the source and vector figures with `python poster/make_v18.py`, then compile `versions/v18.tex` with pdfLaTeX from `poster/`.
+
 ## Five palette options
 
 The five proofs restore the exact v15 method colors. WinCLIP+ is blue, DINOv2 is orange, and DINOv2 with four defect images is green. The left published-results bars follow the same colors. The cluster options keep gray and muted gold and vary the raspberry, coral, rose, peach, or plum accent with purple and teal. Each proof includes its own distillation and mean intersection over union colors.
@@ -8,7 +16,7 @@ The five proofs restore the exact v15 method colors. WinCLIP+ is blue, DINOv2 is
 
 Each proof renders to one A1 page. All 58 placed images, the text and numbers, and pixels outside the four edited areas match v16. Cluster label contrast is at least 4.98:1 across the five original palettes. Marker shapes also distinguish the classes in grayscale and three color-vision simulations.
 
-Generate the proofs from the repository root with `python poster/compare_palettes.py results/poster-palette-options`. From `poster/`, set `TEXINPUTS` to the absolute output directory plus a trailing colon and run pdfLaTeX twice on each numbered source. The submitted version is v16.
+Generate the proofs from the repository root with `python poster/compare_palettes.py results/poster-palette-options`. From `poster/`, set `TEXINPUTS` to the absolute output directory plus a trailing colon and run pdfLaTeX twice on each numbered source.
 
 ## Version v17
 
