@@ -1,5 +1,15 @@
 # Posters for the deep learning session
 
+## Five palette options
+
+The five proofs restore the exact v15 method colors. WinCLIP+ is blue, DINOv2 is orange, and DINOv2 with four defect images is green. The left published-results bars follow the same colors. The cluster options keep gray and muted gold and vary the raspberry, coral, rose, peach, or plum accent with purple and teal. Each proof includes its own distillation and mean intersection over union colors.
+
+[Cluster options](../poster/preview/cluster-palette-options.jpg) · [Distillation and overlap options](../poster/preview/secondary-palette-options.jpg)
+
+Each proof renders to one A1 page. All 58 placed images, the text and numbers, and pixels outside the four edited areas match v16. Cluster label contrast is at least 4.98:1 across the five original palettes. Marker shapes also distinguish the classes in grayscale and three color-vision simulations.
+
+Generate the proofs from the repository root with `python poster/compare_palettes.py results/poster-palette-options`. From `poster/`, set `TEXINPUTS` to the absolute output directory plus a trailing colon and run pdfLaTeX twice on each numbered source. The submitted version is v16.
+
 ## Version v17
 
 [![v17](../poster/preview/v17.jpg)](../poster/pdf/v17.pdf)
