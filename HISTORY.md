@@ -438,3 +438,7 @@ Each finished experiment has a folder `experiments/YYYY-MM-DD_<short-name>/` wit
 - v16 follow-up: spaced both bands and the published scores, marked all five robustness photos in red, and used grayscale maps. Two visual review rounds. [Report](reports/2026-12-25_poster-concepts.md).
 - v16 color correction: restored the original robustness heatmap scale and matched method colors across the published results, comparisons, speed, and distillation charts. [PDF](poster/pdf/v16.pdf).
 - v16 now states the EXP-022 results (number of neighbors and of defect images): 1 neighbor is best, 4 defect images are enough on MVTec AD. [Report](experiments/2026-12-26_neighbors-defect-count/REPORT.md).
+
+## 2026-12-28 12:44 Poster v17 color proof
+
+- Recolored the method charts and hazelnut clusters with distinct markers. Verified the one-page A1 render against v16, including all photos, heatmaps, and numbers. [Poster report](reports/2026-12-25_poster-concepts.md#version-v17).

@@ -11,6 +11,8 @@ Print deadline: **2026-12-28**. Session: 2027-01-05, 13:45 to 17:00. Compare the
 
 ## Open in Overleaf
 
+To build the v17 color proof, run `python poster/make_v17.py` from the repository root with `pypdf` installed. It recolors the existing vector figures and writes `versions/v17.tex`. Compile that file with pdfLaTeX from `poster/`. [v17 color proof](pdf/v17.pdf)
+
 Use [v16](pdf/v16.pdf) for the labeled separation between the paper method and the team's experiments, or [v15](pdf/v15.pdf) for the preceding layout. Generate the v16 source with `python poster/make_v16.py`.
 
 To rebuild the v16 charts, run `python poster/v15_figures.py v16_charts`. The chart and legend colors come from `v16_palette.py`. To rebuild the robustness images, run `python poster/v15_figures.py v16_maps` with `ANOMALYDINO_ROOT` pointing to the checkout with the dataset and `results/ad2-lighting-samples/`.

@@ -1,5 +1,15 @@
 # Posters for the deep learning session
 
+## Version v17
+
+[![v17](../poster/preview/v17.jpg)](../poster/pdf/v17.pdf)
+
+WinCLIP+ is red, DINOv2 is blue, and DINOv2 with four defect images is green. The line charts and localization bars match the legend's circle, square, and triangle. The speed chart names each point. Distillation keeps the blue teacher and uses ochre and charcoal for the two named students.
+
+The hazelnut classes use slate gray, brown, purple, teal, and gold. Each class keeps the same color across its points, density cloud, and photo frame, and the marker beside each photo matches its points.
+
+The one-page A1 proof was compared with v16 at 120 dots per inch. All 58 placed images and their positions match. The extracted text and numbers match, and there are zero changed pixels outside the four edited areas. Updated labels have at least 4.98:1 contrast in the original palette and 4.63:1 across the three simulated color-vision deficiencies. [Build notes](../poster/README.md#open-in-overleaf)
+
 ## Version v16
 
 [![v16](../poster/preview/v16.jpg)](../poster/pdf/v16.pdf)
