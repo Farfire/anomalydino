@@ -447,3 +447,5 @@ Each finished experiment has a folder `experiments/YYYY-MM-DD_<short-name>/` wit
 - 2026-12-28 13:00: Restored the v15 blue, orange and green method colors in five proofs with new cluster, distillation and overlap palettes. Verified all five against v16. [Palette options](reports/2026-12-25_poster-concepts.md#five-palette-options).
 
 - 2026-12-28 13:35: Finalized Raspberry as v18 with circle markers and published it over the existing Drive file. The signed-out download through the original spreadsheet link matches the local PDF byte for byte. [Final print proof](poster/pdf/v18.pdf).
+
+- 2026-12-29 09:38: Merged the poster branch (v18, the final version, and EXP-020 to EXP-022: defect memory and fusion, inference time, number of neighbors) into `main` with merge commit `31f2811`; all 31 commits kept. Removed its worktree. The remote branch stays because older links use it. Unpublished palette drafts and `poster/embeddings.npz` are on Fabian's Mac in `.git/worktree-archive/anomalydino-poster-concepts/` (49 files, SHA-256 checked). [Poster report](reports/2026-12-25_poster-concepts.md).
