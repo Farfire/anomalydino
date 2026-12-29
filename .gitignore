@@ -4,3 +4,4 @@ __pycache__/
 data/
 results/
 .env
+poster/embeddings.npz

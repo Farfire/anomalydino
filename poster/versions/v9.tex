@@ -1,0 +1,177 @@
+\documentclass{article}
+\usepackage{poster}
+\newcommand{\sect}[5]{\at{#1}{#2}{#3}{\fs{43}\bfseries\color{ink}#4}\at[right]{#1}{#2+5}{#3}{\fs{25}\bfseries\color{muted}#5}}
+\newcommand{\sectb}[5]{\at{#1}{#2}{#3}{\fs{34}\bfseries\color{ink}#4}\at[right]{#1}{#2+3}{#3}{\fs{23}\bfseries\color{muted}#5}}
+\newcommand{\lbl}[4]{\at{#1}{#2}{#3}{\fs{24}\bfseries\color{ink}#4}}
+\begin{document}
+\begin{poster}
+% Version 9: goal and vocabulary first, then each idea before its result, takeaway under the combined scores
+\fill[night] (0,0) rectangle (594,70);\fill[night] (0,0) rectangle (197,841);
+\titleat{22}{9}{400}{96}{white}{AnomalyDINO:}
+\titleat{22}{45}{500}{51}{white}{Few-Shot Defect Detection, Localization and Classification}
+\at[right]{350}{13}{150}{\fs{29}\color{white}\names}
+\fill[white] (530,9) rectangle (572,51);\node[anchor=north west,inner sep=0] at (532,11) {\qrcode[height=38mm]{\repourl}};
+\at[center]{516}{53}{70}{\fs{21}\bfseries\color{white}\faGithub\ GitHub project}
+\at{22}{76}{168}{{\fs{46}\bfseries\color{white}The paper\par}{\fs{22}\color{white}AnomalyDINO, Damm et al., WACV 2025\par}}
+\at{22}{106.5}{172}{\fs{23}\color{white}\textbf{Goal:} find product defects after seeing only a few normal images (\textbf{\textit{k}-shot = \textit{k} images}), without training.\\\textbf{Data:} MVTec AD, and the harder MVTec AD 2.}
+\img{22}{154}{56}{grid48.jpg}\at{84}{154}{107}{{\fs{27}\bfseries\color{white}1. Memory bank\par}\vspace{.5mm}{\fs{23}\color{white}DINOv2 embedding of each \textbf{14 $\times$ 14 px} patch of the reference image. No training.\par}}
+\img{22}{212.5}{56}{e_step2.jpg}\at{84}{212.5}{107}{{\fs{27}\bfseries\color{white}2. Test image\par}\vspace{.5mm}{\fs{23}\color{white}Same encoder: 672 px gives 48 $\times$ 48 patches (448~px:~32~$\times$~32).\par}}
+\img{22}{271.0}{56}{e_step3.jpg}\at{84}{271.0}{107}{{\fs{27}\bfseries\color{white}3. Nearest neighbor\par}\vspace{.5mm}{\fs{23}\color{white}Closest reference patch, by cosine similarity: \textbf{\color[HTML]{FF5A5A}0.40} for the broken glass, \textbf{\color[HTML]{12B76A}0.97} for the normal patch.\par}}
+\img{22}{329.5}{56}{step_bottle_4.jpg}\at{84}{329.5}{107}{{\fs{27}\bfseries\color{white}4. Anomaly map\par}\vspace{.5mm}{\fs{23}\color{white}Distance (1 $-$ cosine) of each patch, upsampled. Image score: mean of the top 1\,\% of patches.\par}}
+\at{22}{390}{168}{\fs{31}\bfseries\color{white}Scores by method, MVTec AD (\%)}
+\at[center]{103}{402}{30}{\fs{18}\bfseries\color{glow}Detection}\at[center]{132}{402}{53}{\fs{18}\bfseries\color{glow}Localization}
+\at{22}{417}{90}{\fs{22}\bfseries\color{glow}One-shot}
+\at[center]{105}{409}{27}{\fs{17}\bfseries\color{white}Image\\AUROC}
+\at[center]{132}{409}{27}{\fs{17}\bfseries\color{white}AU-PRO\\30\,\%}
+\at[center]{158}{409}{27}{\fs{17}\bfseries\color{white}AU-PRO\\5\,\%}
+\draw[white!30!night,line width=.3mm] (22,426.9) -- (189,426.9);\at{22}{427.5}{100}{\fs{21}\color{white}PatchCore (paper)}
+\at[center]{105}{427.5}{27}{\fs{22}\color{white}83.4}
+\at[center]{132}{427.5}{27}{\fs{22}\color{white}79.7}
+\at[center]{158}{427.5}{27}{\fs{22}\color{white}--}
+\draw[white!30!night,line width=.3mm] (22,437.2) -- (189,437.2);\at{22}{437.8}{100}{\fs{21}\color{white}CLIP, images only}
+\at[center]{105}{437.8}{27}{\fs{22}\color{white}90.0}
+\at[center]{132}{437.8}{27}{\fs{22}\color{white}86.6}
+\at[center]{158}{437.8}{27}{\fs{22}\color{white}61.6}
+\draw[white!30!night,line width=.3mm] (22,447.5) -- (189,447.5);\at{22}{448.1}{100}{\fs{21}\color{white}WinCLIP+ (image + text)}
+\at[center]{105}{448.1}{27}{\fs{22}\color{white}94.2}
+\at[center]{132}{448.1}{27}{\fs{22}\color{white}84.2}
+\at[center]{158}{448.1}{27}{\fs{22}\color{white}56.4}
+\draw[white!30!night,line width=.3mm] (22,457.8) -- (189,457.8);\at{22}{458.40000000000003}{100}{\fs{21}\color{white}DINOv2, 672 px}
+\at[center]{105}{458.40000000000003}{27}{\fs{22}\color{white}\bfseries\color{glow}96.6}
+\at[center]{132}{458.40000000000003}{27}{\fs{22}\color{white}\bfseries\color{glow}92.7}
+\at[center]{158}{458.40000000000003}{27}{\fs{22}\color{white}\bfseries\color{glow}77.0}
+\at{22}{471.70000000000005}{120}{\fs{22}\bfseries\color{glow}16-shot, DINOv2 at 448 px}
+\draw[white!30!night,line width=.3mm] (22,481.6) -- (189,481.6);\at{22}{482.20000000000005}{100}{\fs{21}\color{white}WinCLIP+}
+\at[center]{105}{482.20000000000005}{27}{\fs{22}\color{white}96.2}
+\at[center]{132}{482.20000000000005}{27}{\fs{22}\color{white}86.5}
+\at[center]{158}{482.20000000000005}{27}{\fs{22}\color{white}59.9}
+\draw[white!30!night,line width=.3mm] (22,491.90000000000003) -- (189,491.90000000000003);\at{22}{492.50000000000006}{100}{\fs{21}\color{white}DINOv2}
+\at[center]{105}{492.50000000000006}{27}{\fs{22}\color{white}98.2}
+\at[center]{132}{492.50000000000006}{27}{\fs{22}\color{white}93.0}
+\at[center]{158}{492.50000000000006}{27}{\fs{22}\color{white}76.4}
+\draw[white!30!night,line width=.3mm] (22,502.20000000000005) -- (189,502.20000000000005);\at{22}{502.80000000000007}{100}{\fs{21}\color{white}DINOv2 + WinCLIP+}
+\at[center]{105}{502.80000000000007}{27}{\fs{22}\color{white}98.6}
+\at[center]{132}{502.80000000000007}{27}{\fs{22}\color{white}93.8}
+\at[center]{158}{502.80000000000007}{27}{\fs{22}\color{white}77.4}
+\draw[white!30!night,line width=.3mm] (22,512.5) -- (189,512.5);\at{22}{513.1}{100}{\fs{21}\color{white}DINOv2 + 4 defect images}
+\at[center]{105}{513.1}{27}{\fs{22}\color{white}98.9}
+\at[center]{132}{513.1}{27}{\fs{22}\color{white}\bfseries\color{glow}94.8}
+\at[center]{158}{513.1}{27}{\fs{22}\color{white}\bfseries\color{glow}78.7}
+\draw[white!30!night,line width=.3mm] (22,522.8) -- (189,522.8);\at{22}{523.4}{100}{\fs{21}\color{white}Both + 4 defect images}
+\at[center]{105}{523.4}{27}{\fs{22}\color{white}\bfseries\color{glow}99.1}
+\at[center]{132}{523.4}{27}{\fs{22}\color{white}94.2}
+\at[center]{158}{523.4}{27}{\fs{22}\color{white}76.8}
+\at{22}{534.1999999999999}{170}{\fs{19}\color{white}\textbf{Image AUROC:} defective vs normal images.\\\textbf{AU-PRO:} defect overlap up to 30 or 5\,\% false positives.}
+\at{22}{551.6999999999999}{168}{\fs{31}\bfseries\color{white}Performance vs speed, same GPU}\node[anchor=north west,inner sep=0] at (22,565.6999999999999) {\includegraphics[width=168mm]{v8_speed.pdf}};
+\at{22}{659.6999999999999}{172}{{\fs{31}\bfseries\color{white}One-shot image AUROC\par}\vspace{-.5mm}{\fs{22}\color{white}DINOv2, 672 px, 15 MVTec AD categories (\%)\par}}
+\img{22.0}{684.7}{31.4}{e_wall_01.jpg}\at[center]{19.0}{716.3}{37.4}{{\fs{16}\color{white}Bottle\par}\vspace{-1mm}{\fs{21}\bfseries\color{white}99.7\par}}
+\img{56.1}{684.7}{31.4}{e_wall_02.jpg}\at[center]{53.1}{716.3}{37.4}{{\fs{16}\color{white}Cable\par}\vspace{-1mm}{\fs{21}\bfseries\color{white}92.7\par}}
+\img{90.3}{684.7}{31.4}{e_wall_03.jpg}\at[center]{87.3}{716.3}{37.4}{{\fs{16}\color{white}Hazelnut\par}\vspace{-1mm}{\fs{21}\bfseries\color{white}97.5\par}}
+\img{124.4}{684.7}{31.4}{e_wall_04.jpg}\at[center]{121.4}{716.3}{37.4}{{\fs{16}\color{white}Metal~nut\par}\vspace{-1mm}{\fs{21}\bfseries\color{white}99.9\par}}
+\img{158.6}{684.7}{31.4}{e_wall_05.jpg}\at[center]{155.6}{716.3}{37.4}{{\fs{16}\color{white}Tile\par}\vspace{-1mm}{\fs{21}\bfseries\color{white}100\par}}
+\img{22.0}{734.5}{31.4}{e_wall_06.jpg}\at[center]{19.0}{766.1}{37.4}{{\fs{16}\color{white}Wood\par}\vspace{-1mm}{\fs{21}\bfseries\color{white}98.0\par}}
+\img{56.1}{734.5}{31.4}{e_wall_07.jpg}\at[center]{53.1}{766.1}{37.4}{{\fs{16}\color{white}Transistor\par}\vspace{-1mm}{\fs{21}\bfseries\color{white}90.9\par}}
+\img{90.3}{734.5}{31.4}{e_wall_08.jpg}\at[center]{87.3}{766.1}{37.4}{{\fs{16}\color{white}Pill\par}\vspace{-1mm}{\fs{21}\bfseries\color{white}93.7\par}}
+\img{124.4}{734.5}{31.4}{e_wall_09.jpg}\at[center]{121.4}{766.1}{37.4}{{\fs{16}\color{white}Carpet\par}\vspace{-1mm}{\fs{21}\bfseries\color{white}100\par}}
+\img{158.6}{734.5}{31.4}{e_wall_10.jpg}\at[center]{155.6}{766.1}{37.4}{{\fs{16}\color{white}Zipper\par}\vspace{-1mm}{\fs{21}\bfseries\color{white}97.4\par}}
+\img{22.0}{784.2}{31.4}{e_wall_11.jpg}\at[center]{19.0}{815.8}{37.4}{{\fs{16}\color{white}Toothbrush\par}\vspace{-1mm}{\fs{21}\bfseries\color{white}97.4\par}}
+\img{56.1}{784.2}{31.4}{e_wall_12.jpg}\at[center]{53.1}{815.8}{37.4}{{\fs{16}\color{white}Leather\par}\vspace{-1mm}{\fs{21}\bfseries\color{white}100\par}}
+\img{90.3}{784.2}{31.4}{e_wall_13.jpg}\at[center]{87.3}{815.8}{37.4}{{\fs{16}\color{white}Screw\par}\vspace{-1mm}{\fs{21}\bfseries\color{white}93.2\par}}
+\img{124.4}{784.2}{31.4}{e_wall_14.jpg}\at[center]{121.4}{815.8}{37.4}{{\fs{16}\color{white}Grid\par}\vspace{-1mm}{\fs{21}\bfseries\color{white}99.1\par}}
+\img{158.6}{784.2}{31.4}{e_wall_15.jpg}\at[center]{155.6}{815.8}{37.4}{{\fs{16}\color{white}Capsule\par}\vspace{-1mm}{\fs{21}\bfseries\color{white}90.2\par}}
+\sect{208}{76}{364}{Defect detection and localization}{MVTec AD}
+\lab{208.0}{96}{89.5}{\color{ink}Test image}
+\begin{scope}\clip (208.0,106) rectangle ++(89.5,56);\node[inner sep=0] at (252.75,134.0) {\includegraphics[width=89.5mm]{p_crack.jpg}};\end{scope}
+\lab{299.503}{96}{89.5}{\color{ink}Anomaly map}
+\begin{scope}\clip (299.503,106) rectangle ++(89.5,56);\node[inner sep=0] at (344.253,134.0) {\includegraphics[width=89.5mm]{step_hazelnut_4.jpg}};\end{scope}
+\lab{391.006}{96}{89.5}{\color{ink}Segment Anything (SAM)}
+\begin{scope}\clip (391.006,106) rectangle ++(89.5,56);\node[inner sep=0] at (435.756,134.0) {\includegraphics[width=89.5mm]{step_hazelnut_5.jpg}};\end{scope}
+\lab{482.509}{96}{89.5}{\color{ink}SAM outline}
+\begin{scope}\clip (482.509,106) rectangle ++(89.5,56);\node[inner sep=0] at (527.259,134.0) {\includegraphics[width=89.5mm]{step_hazelnut_6.jpg}};\end{scope}
+\begin{scope}\clip (208.0,164) rectangle ++(44.3,38);\node[inner sep=0] at (230.15,183.0) {\includegraphics[width=44.3mm]{p_zipper.jpg}};\end{scope}
+\begin{scope}\clip (253.2,164) rectangle ++(44.3,38);\node[inner sep=0] at (275.34999999999997,183.0) {\includegraphics[width=44.3mm]{zip_map.jpg}};\end{scope}
+\lbl{208.0}{202.7}{89.5}{Zipper: split teeth}
+\begin{scope}\clip (299.5,164) rectangle ++(44.3,38);\node[inner sep=0] at (321.65,183.0) {\includegraphics[width=44.3mm]{p_tile.jpg}};\end{scope}
+\begin{scope}\clip (344.7,164) rectangle ++(44.3,38);\node[inner sep=0] at (366.84999999999997,183.0) {\includegraphics[width=44.3mm]{step_tile_4.jpg}};\end{scope}
+\lbl{299.5}{202.7}{89.5}{Tile: crack}
+\begin{scope}\clip (391.0,164) rectangle ++(44.3,38);\node[inner sep=0] at (413.15,183.0) {\includegraphics[width=44.3mm]{p_cable.jpg}};\end{scope}
+\begin{scope}\clip (436.2,164) rectangle ++(44.3,38);\node[inner sep=0] at (458.34999999999997,183.0) {\includegraphics[width=44.3mm]{cable_heat.jpg}};\end{scope}
+\lbl{391.0}{202.7}{89.5}{Cable: missing wire}
+\begin{scope}\clip (482.5,164) rectangle ++(44.3,38);\node[inner sep=0] at (504.65,183.0) {\includegraphics[width=44.3mm]{p_nut_2.jpg}};\end{scope}
+\begin{scope}\clip (527.7,164) rectangle ++(44.3,38);\node[inner sep=0] at (549.85,183.0) {\includegraphics[width=44.3mm]{wall_04_heat.jpg}};\end{scope}
+\lbl{482.5}{202.7}{89.5}{Metal nut: scratch}
+\sect{208}{218}{364}{Defect classification and clustering}{MVTec AD}
+\node[anchor=north west,inner sep=0] at (208,239) {\includegraphics[width=205mm,height=68mm,keepaspectratio]{dots_wide.pdf}};\at[right]{320}{287}{90}{\fs{25}\bfseries\color{muted}t-SNE map\\of 110 hazelnuts}
+\fill[cgood] (430,239) rectangle ++(44,35);
+\begin{scope}\clip (431.2,240.2) rectangle ++(41.6,23.8);\node[inner sep=0] at (452.0,252.1) {\includegraphics[width=41.6mm]{good_hazelnut.jpg}};\end{scope}
+\lab{430}{264}{44}{\color{white}Normal}
+\fill[ccrack] (479,239) rectangle ++(44,35);
+\begin{scope}\clip (480.2,240.2) rectangle ++(41.6,23.8);\node[inner sep=0] at (501.0,252.1) {\includegraphics[width=41.6mm]{p_h_crack.jpg}};\end{scope}
+\lab{479}{264}{44}{\color{white}Crack}
+\fill[ccut] (528,239) rectangle ++(44,35);
+\begin{scope}\clip (529.2,240.2) rectangle ++(41.6,23.8);\node[inner sep=0] at (550.0,252.1) {\includegraphics[width=41.6mm]{p_cut.jpg}};\end{scope}
+\lab{528}{264}{44}{\color{white}Cut}
+\fill[chole] (430,275) rectangle ++(44,35);
+\begin{scope}\clip (431.2,276.2) rectangle ++(41.6,23.8);\node[inner sep=0] at (452.0,288.09999999999997) {\includegraphics[width=41.6mm]{p_hole.jpg}};\end{scope}
+\lab{430}{300}{44}{\color{white}Hole}
+\fill[cprint] (479,275) rectangle ++(44,35);
+\begin{scope}\clip (480.2,276.2) rectangle ++(41.6,23.8);\node[inner sep=0] at (501.0,288.09999999999997) {\includegraphics[width=41.6mm]{p_print.jpg}};\end{scope}
+\lab{479}{300}{44}{\color{white}Print}
+\at{208}{312}{364}{\fs{24}\color{ink}\textbf{One dot = one image} (mean DINOv2 embedding of its most anomalous patches). \textbf{With labels:} logistic regression, \textbf{88\,\%} accuracy. \textbf{Without labels:} k-means \textbf{76\,\%} purity, e-means (Meta) 74\,\%.}
+\sect{208}{339}{364}{Robustness to lighting and scene complexity}{MVTec AD 2}
+\lbl{208}{359}{180}{Many objects: false positives}\lbl{391}{359}{185}{Busy pattern: defect localized}
+\begin{scope}\clip (208,369.5) rectangle ++(89.5,32);\node[inner sep=0] at (252.75,404.0) {\includegraphics[width=89.5mm]{e_wallplugs_regular.jpg}};\end{scope}
+\begin{scope}\clip (299.5,369.5) rectangle ++(89.5,32);\node[inner sep=0] at (344.25,404.0) {\includegraphics[width=89.5mm]{light_wallplugs_regular_map.jpg}};\end{scope}
+\begin{scope}\clip (391,369.5) rectangle ++(89.5,32);\node[inner sep=0] at (435.75,389.5) {\includegraphics[width=89.5mm]{m_fabric_regular.jpg}};\end{scope}
+\begin{scope}\clip (482.5,369.5) rectangle ++(89.5,32);\node[inner sep=0] at (527.25,389.5) {\includegraphics[width=89.5mm]{light_fabric_regular_map.jpg}};\end{scope}
+\lbl{208}{403.0}{364}{Tiny defects: under 0.03\,\% of the image area (with close-ups)}
+\begin{scope}\clip (208.0,413.5) rectangle ++(89.5,32);\node[inner sep=0] at (252.75,433.5) {\includegraphics[width=89.5mm]{e_tiny_can.jpg}};\end{scope}
+\begin{scope}\clip (299.5,413.5) rectangle ++(89.5,32);\node[inner sep=0] at (344.25,429.5) {\includegraphics[width=89.5mm]{e_tiny_can_zoom.jpg}};\end{scope}
+\begin{scope}\clip (391.0,413.5) rectangle ++(89.5,32);\node[inner sep=0] at (435.75,429.5) {\includegraphics[width=89.5mm]{e_tiny_walnuts.jpg}};\end{scope}
+\begin{scope}\clip (482.5,413.5) rectangle ++(89.5,32);\node[inner sep=0] at (527.25,429.5) {\includegraphics[width=89.5mm]{m_tiny_walnuts_zoom.jpg}};\end{scope}
+\lbl{208}{447.0}{364}{Illumination shift: defect still found, but false positives (white circle)}
+\begin{scope}\clip (208.0,457.5) rectangle ++(89.5,32);\node[inner sep=0] at (252.75,459.5) {\includegraphics[width=89.5mm]{e_walnuts_regular.jpg}};\end{scope}
+\begin{scope}\clip (208.0,490.5) rectangle ++(89.5,32);\node[inner sep=0] at (252.75,492.5) {\includegraphics[width=89.5mm]{light_walnuts_regular_map.jpg}};\end{scope}
+\node[anchor=north west,fill=night,inner sep=1mm] at (208.0,457.5) {\fs{19}\bfseries\color{white}Regular};
+\begin{scope}\clip (299.5,457.5) rectangle ++(89.5,32);\node[inner sep=0] at (344.25,459.5) {\includegraphics[width=89.5mm]{e_walnuts_overexposed.jpg}};\end{scope}
+\begin{scope}\clip (299.5,490.5) rectangle ++(89.5,32);\node[inner sep=0] at (344.25,492.5) {\includegraphics[width=89.5mm]{light_walnuts_overexposed_map.jpg}};\end{scope}
+\node[anchor=north west,fill=night,inner sep=1mm] at (299.5,457.5) {\fs{19}\bfseries\color{white}Overexposed};
+\begin{scope}\clip (391.0,457.5) rectangle ++(89.5,32);\node[inner sep=0] at (435.75,459.5) {\includegraphics[width=89.5mm]{e_walnuts_underexposed.jpg}};\end{scope}
+\begin{scope}\clip (391.0,490.5) rectangle ++(89.5,32);\node[inner sep=0] at (435.75,492.5) {\includegraphics[width=89.5mm]{light_walnuts_underexposed_map.jpg}};\end{scope}
+\node[anchor=north west,fill=night,inner sep=1mm] at (391.0,457.5) {\fs{19}\bfseries\color{white}Underexposed};
+\begin{scope}\clip (482.5,457.5) rectangle ++(89.5,32);\node[inner sep=0] at (527.25,459.5) {\includegraphics[width=89.5mm]{e_walnuts_shift_1.jpg}};\end{scope}
+\begin{scope}\clip (482.5,490.5) rectangle ++(89.5,32);\node[inner sep=0] at (527.25,492.5) {\includegraphics[width=89.5mm]{light_walnuts_shift_1_map.jpg}};\end{scope}
+\node[anchor=north west,fill=night,inner sep=1mm] at (482.5,457.5) {\fs{19}\bfseries\color{white}Side light};
+\draw[white,line width=1mm] (556.6,503.45) ellipse (14.4 and 13.6);
+\at{208}{524.0}{364}{\fs{24}\color{ink}\textbf{Still open:} with a fixed threshold, false positives rise from \textbf{3 to 24\,\%} in the worst light (4-shot).}
+\fill[black!6] (197,538.0) rectangle (594,841);
+\sectb{208}{541.0}{176}{Memory bank of known defects}{}\sectb{396}{541.0}{176}{WinCLIP: image and text}{}
+\begin{scope}\clip (208.0,555.0) rectangle ++(43,29);\node[inner sep=0] at (229.5,569.5) {\includegraphics[width=43mm]{cmp_nut_good_1.jpg}};\end{scope}
+\begin{scope}\clip (252.3,555.0) rectangle ++(43,29);\node[inner sep=0] at (273.8,569.5) {\includegraphics[width=43mm]{cmp_nut_good_2.jpg}};\end{scope}
+\begin{scope}\clip (296.6,555.0) rectangle ++(43,29);\node[inner sep=0] at (318.1,574.0) {\includegraphics[width=43mm]{e_nut_1.jpg}};\end{scope}
+\begin{scope}\clip (340.9,555.0) rectangle ++(43,29);\node[inner sep=0] at (362.4,574.0) {\includegraphics[width=43mm]{e_nut_3.jpg}};\end{scope}
+\lab{208}{584.5}{87.3}{\color{ink}Normal memory}\lab{296.6}{584.5}{87.3}{\color{ink}Defect memory}
+\begin{scope}\clip (396,555.0) rectangle ++(43,29);\node[inner sep=0] at (417.5,569.5) {\includegraphics[width=43mm]{p_leather.jpg}};\end{scope}
+\begin{scope}\clip (440.3,555.0) rectangle ++(43,29);\node[inner sep=0] at (461.8,569.5) {\includegraphics[width=43mm]{cmp_leather_text.jpg}};\end{scope}
+\lab{396}{584.5}{43}{\color{ink}Test image}\lab{440.3}{584.5}{43}{\color{ink}Map}
+\at{487}{554.0}{86}{\fs{21}\color{ink}\textbf{0-shot:} image compared with “damaged leather” and “flawless leather”.\\\textbf{Few-shot (WinCLIP+):} also with normal images.}
+\at{208}{595.0}{176}{\fs{22}\color{ink}\textbf{4 defect images} per category, not in the test.\\A patch close to a known defect scores higher.\\VisA, 16-shot: \textbf{93.4 to 95.6\,\%} image AUROC.}
+\sectb{208}{625.0}{364}{Combining DINOv2, WinCLIP and known defects}{DINOv2: 448 px}
+\node[anchor=north west,inner sep=0] at (208,638.0) {\includegraphics[width=364mm]{v9_shots.pdf}};
+\at{208}{713.0}{364}{\fs{23}\color{ink}\textbf{Best detection:} both models averaged + 4 defect images (MVTec AD 2: \textbf{75.4\,\%}, DINOv2 alone: 71.2\,\%).\\\textbf{Best localization:} DINOv2 + 4 defect images (MVTec AD, AU-PRO 5\,\%: \textbf{78.7\,\%}, DINOv2 alone: 76.4\,\%).}
+\sectb{208}{735.0}{364}{Distillation for edge devices}{CNNs trained to copy DINOv2, no memory bank, FP16}
+\lab{206.0}{750.0}{47}{\color{ink}Test image}
+\begin{scope}\clip (208.0,760.0) rectangle ++(43,43);\node[inner sep=0] at (229.5,781.5) {\includegraphics[width=43mm]{p_crack.jpg}};\end{scope}
+\at[right]{208.0}{805.0}{42}{\fs{19}\color{ink}AUROC\\[2mm]AU-PRO 30\,\%}
+\lab{250.8}{750.0}{47}{\color{ink}DINOv2}
+\begin{scope}\clip (252.8,760.0) rectangle ++(43,43);\node[inner sep=0] at (274.3,781.5) {\includegraphics[width=43mm]{dist_teacher.jpg}};\end{scope}
+\at[center]{251.8}{804.0}{45}{{\fs{27}\bfseries\color{ink}98.1\par}\vspace{-1mm}{\fs{27}\bfseries\color{ink}92.3\par}}
+\lab{295.6}{750.0}{47}{\color{ink}ResNet18}
+\begin{scope}\clip (297.6,760.0) rectangle ++(43,43);\node[inner sep=0] at (319.1,781.5) {\includegraphics[width=43mm]{dist_resnet18.jpg}};\end{scope}
+\at[center]{296.6}{804.0}{45}{{\fs{27}\bfseries\color{ink}86.4\par}\vspace{-1mm}{\fs{27}\bfseries\color{ink}80.6\par}}
+\lab{340.4}{750.0}{47}{\color{ink}MobileNetV3}
+\begin{scope}\clip (342.4,760.0) rectangle ++(43,43);\node[inner sep=0] at (363.9,781.5) {\includegraphics[width=43mm]{dist_mobilenet.jpg}};\end{scope}
+\at[center]{341.4}{804.0}{45}{{\fs{27}\bfseries\color{ink}80.9\par}\vspace{-1mm}{\fs{27}\bfseries\color{ink}74.3\par}}
+\node[anchor=north west,inner sep=0] at (396,749.0) {\includegraphics[width=176mm]{v9_distill.pdf}};
+\end{poster}
+\end{document}

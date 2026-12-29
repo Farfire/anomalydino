@@ -27,6 +27,9 @@ Each finished experiment has a folder `experiments/YYYY-MM-DD_<short-name>/` wit
 | EXP-017 | 2026-12-19 | Meta e-means vs k-means / random / greedy coreset on MVTec AD: defect clustering and memory-bank compression (Colab A100) | **Compression to 1%:** e-means 97.37 image AUROC / **75.01 AU-PRO 5%** vs random 95.94 / 73.96, k-means 97.27 / 74.95, coreset 97.38 / 73.03 (full 98.17 / 76.07), builds 4x faster than k-means; **clustering:** sklearn k-means best (ARI 0.570), e-means 0.535, faiss k-means 0.459 | [REPORT](experiments/2026-12-19_emeans-vs-kmeans/REPORT.md) |
 | EXP-018 | 2026-12-19 | MVTec AD 2 lighting: fixed-threshold errors and references under the new lighting (Colab A100) | Regular-light threshold: 2.9% false alarms on regular vs **19–24% under `shift_*`**; 16 refs worsen it (up to 45%); **+4 normal images under the new lighting**: AUROC 60.2 → 67.1, AU-PRO 5% 29.8 → 33.1, false alarms 18.5% → 7.0% (matched 5 categories) | [REPORT](experiments/2026-12-19_ad2-lighting-threshold-refs/REPORT.md) |
 | EXP-019 | 2026-12-19 | MVTec AD 2 leaderboard config selection on test_public (Colab A100) | **`dual16_448` selected**: 73.5 ± 1.3 image AUROC, **45.4 ± 3.4 AU-PRO 5%**, 27.1 SegF1 vs baseline 4-ref 70.3 / 39.9 / 18.9; 896 px (1 seed) 68.9 / 42.3 / 26.7, inconclusive; `can` and `wallplugs` near failure | [REPORT](experiments/2026-12-19_ad2-leaderboard-config-select/REPORT.md) |
+| EXP-020 | 2026-12-25 | WinCLIP+ with a defect memory, prompt sets, and fusion with DINOv2 on MVTec AD and MVTec AD 2 (DGX A100) | 16 normal + 4 defect images, image AUROC: DINOv2 98.2 → **99.1** (MVTec AD), 71.2 → **75.4** (MVTec AD 2) with both models; WinCLIP+ lowers localization when defect images are used; 4 prompts are 0.8 to 1.1 points below the full set | [REPORT](experiments/2026-12-25_winclip-defect-memory-fusion/REPORT.md) |
+| EXP-021 | 2026-12-25 | Time per image of DINOv2 and WinCLIP+ with one code path (DGX A100 `1g.10gb`) | 16-shot: DINOv2 **144 ms**, + 4 defect images 146 ms, WinCLIP+ 373 ms, both 513 ms | [REPORT](experiments/2026-12-25_inference-time/REPORT.md) |
+| EXP-022 | 2026-12-26 | Number of nearest neighbors (1 to 20) and of defect images (0 to 16), 16 normal images (Colab T4) | **1 neighbor is enough** (MVTec AD 98.1, 98.0 with 5; MVTec AD 2 72.0, 70.2 with 5). **4 defect images are enough on MVTec AD** (98.8 with 4 and 8, 98.7 with 16); MVTec AD 2 73.3 with 4, 74.6 with 8, small test | [REPORT](experiments/2026-12-26_neighbors-defect-count/REPORT.md) |
 
 ## Project setup evidence
 
@@ -380,3 +383,67 @@ Each finished experiment has a folder `experiments/YYYY-MM-DD_<short-name>/` wit
 - Renamed `EXPERIMENTS.md` to `HISTORY.md` (same content) and merged the short-lived second log into it.
 - `main` is now protected: teammates work on branches and Fabian approves their pull requests. Report: `reports/2026-12-24_teammate-onboarding-rules.md`.
 - 2026-12-25 21:51: the two progress reporters (`jobs/ad2_night_slack.sh`, `jobs/ad2_progress_slack.sh`) now send short iPhone notifications instead of Slack messages. Checked without sending; no experiment is running.
+
+## 2026-12-25 09:55 Poster concepts and A1 LaTeX starter
+
+- Five poster concepts with A1 mockups; recommended: "Show it one good part. It finds the bad ones." Overleaf-ready source in `poster/`, compiled with pdfLaTeX.
+- Hero images rebuilt from saved EXP-001 maps and EXP-009 masks; chart means recomputed from JSON match the reports. No new experiment.
+- Open: pick a concept, confirm the co-author's name, print by 2026-12-28. Report: `reports/2026-12-25_poster-concepts.md`.
+
+## 2026-12-25 10:50 Five new poster versions with reader reviews
+
+- Replaced the first five concepts (kept in commit `c0a05fe`) with five posters built on different pictures: half hazelnut, spot the defect, defect map, fifteen products, four questions. Recommended: half hazelnut.
+- New clustering maps made of real defect photos (t-SNE of DINOv2 embeddings, 1 good photo per product). All scores come from existing reports; no new benchmark.
+- Three review rounds with Claude Sonnet as student, teacher and Fabian; wording and layout changed after each.
+- Open: pick a version, printer bleed, print by 2026-12-28. Report: `reports/2026-12-25_poster-concepts.md`.
+
+## 2026-12-25 11:05 Picture choices for the poster
+
+- Fabian rejected the maps made of photo circles; replaced by dot-style t-SNE graphs. New step-by-step rows: good photo, new photo, DINOv2 patches, anomaly map, SAM regions, defect mask.
+- `poster/gallery.py` rebuilds them into `poster/gallery/`. No new benchmark. Waiting for Fabian's choice before the next poster. Report: `reports/2026-12-25_poster-concepts.md`.
+
+## 2026-12-25 11:40 Poster version 6: every part of the project
+
+- One question per section with its technologies; simple examples first, then hard MVTec AD 2 scenes (many objects, tiny defects, four lights).
+- Shows the drop from 96.5 to 67.7 image AUROC between MVTec AD and MVTec AD 2 (same setup, usual light). Lighting is not the main cause (0 to 4 points).
+- New illustration maps for walnuts, wall plugs and fabric (`poster/lighting.py`), not a benchmark. Waiting for Fabian's feedback. Report: `reports/2026-12-25_poster-concepts.md`.
+
+## 2026-12-25 11:35 to 17:37 Poster v1 to v6: ways to present the paper, then technical titles
+
+- v1 is the previous draft, unchanged. v2 puts the paper in a corner box, v3 explains it inside the main example, v4 gives it a left column. Recommended: v3.
+- v2 to v4 add zero-shot against few-shot, Distillation with ONNX Runtime and TensorRT, e-means, autoencoder embeddings, a clear zipper defect and the open lighting problem. No new benchmark.
+- Fabian chose the v4 layout. v5 is v4 with technical titles and terms, plus e-means memory compression (98.2 to 97.4 image AUROC with 1 % of the patches).
+- v6 (17:37): one-shot wording, true defects outlined in red, real nearest-neighbor picture, CLIP added to the one-shot chart, speed chart, patch size (14 x 14 px). No new benchmark.
+- Open: confirm v6, printer bleed, print by 2026-12-28. Report: `reports/2026-12-25_poster-concepts.md`.
+
+## 2026-12-25 19:35 EXP-020 WinCLIP+ defect memory and fusion; poster v7 and v8
+
+- DGX jobs 14327 to 14330 (`prod10`, A100 `1g.10gb`), commit `7508418`, 20 to 38 min each. Outputs: DGX HOME `results/exp020-*`, Mac `results/exp020/`. Image AUROC at 16-shot, DINOv2 → both + 4 defect images: 98.2 → 99.1 (MVTec AD), 71.2 → 75.4 (MVTec AD 2). Localization is best without WinCLIP+. Report: `experiments/2026-12-25_winclip-defect-memory-fusion/REPORT.md`.
+- Poster v7: AnomalyDINO in the title. v8: Fabian's layout changes, AU-PRO next to AUROC, speed charts, fusion results. v9 (19:47): goal and vocabulary first, defect memory and WinCLIP explained before the combined scores, takeaway under the charts; read by a Sonnet reviewer as a visitor. Notes: `poster/README.md`.
+- Open: printer bleed, Overleaf test, PDF due 2026-12-28.
+
+## 2026-12-25 21:25 EXP-021 inference time; poster v10 to v14 (updated 22:15)
+
+- DGX job 14339 (`prod10`, A100 `1g.10gb`, 00:17:03). Time per image at 16-shot: DINOv2 + 4 defect images 146 ms, WinCLIP+ 373 ms. Report: `experiments/2026-12-25_inference-time/REPORT.md`.
+- Poster rebuilt after Fabian's feedback: existing work on the left, ours on the right, separate detection and localization pipelines, charts instead of tables. v10 black panel, v11 all white, v12 all white without distillation and complex scenes. Method kept: DINOv2 with 16 normal + 4 defect images.
+- v13 (one white area) and v14 (three columns), both from v10: one hazelnut followed from photo to score (0.43, normal ones 0.24) and outline, images per category (273 normal / 84 defective; 401 / 88), density clouds.
+- Open: v13 or v14, printer bleed, Overleaf test, PDF due 2026-12-28. Notes: `poster/README.md`.
+
+## 2026-12-26 14:45 Poster v15 and v16; EXP-022 (number of neighbors and of defect images) (poster updated 18:17)
+
+- v15, from v13 after Fabian's feedback: clean and bigger hazelnut photos (no grid, no outline on the map), WinCLIP+ and DINOv2 maps of one metal nut with and without 4 defect images, total images (5,354 and 8,004), settings named in every chart. [PDF](poster/pdf/v15.pdf), [notes](poster/README.md).
+- EXP-022 finished 16:07: 1 to 20 nearest neighbors and 0 to 16 defect images, Google Colab T4 (the DGX account was at its 4-job limit), commit `b8eb84b`. Keep 1 neighbor and 4 defect images. Outputs: Mac `results/exp022-colab/`. [Report](experiments/2026-12-26_neighbors-defect-count/REPORT.md).
+- Poster follow-up: wood scratch and actual WinCLIP+ prompts, missing-tip screw in place of regular-light walnuts, and category AUROC and AU-PRO under the examples. [Report](reports/2026-12-25_poster-concepts.md).
+- Poster follow-up: chose tiles over grid for the defect memory, widened the screw view, marked defects on three robustness maps, and removed “our choice” from the method legend. [Report](reports/2026-12-25_poster-concepts.md).
+- v16 adds labeled bands for the reproduced paper method and the team's experiments, and marks Segment Anything refinement as a team addition. The v15 files remain available. [PDF](poster/pdf/v16.pdf).
+- v16 follow-up: spaced both bands and the published scores, marked all five robustness photos in red, and used grayscale maps. Two visual review rounds. [Report](reports/2026-12-25_poster-concepts.md).
+- v16 color correction: restored the original robustness heatmap scale and matched method colors across the published results, comparisons, speed, and distillation charts. [PDF](poster/pdf/v16.pdf).
+- v16 now states the EXP-022 results (number of neighbors and of defect images): 1 neighbor is best, 4 defect images are enough on MVTec AD. [Report](experiments/2026-12-26_neighbors-defect-count/REPORT.md).
+
+## 2026-12-28 12:44 Poster v17 color proof
+
+- Recolored the method charts and hazelnut clusters with distinct markers. Verified the one-page A1 render against v16, including all photos, heatmaps, and numbers. [Poster report](reports/2026-12-25_poster-concepts.md#version-v17).
+
+- 2026-12-28 13:00: Restored the v15 blue, orange and green method colors in five proofs with new cluster, distillation and overlap palettes. Verified all five against v16. [Palette options](reports/2026-12-25_poster-concepts.md#five-palette-options).
+
+- 2026-12-28 13:35: Finalized Raspberry as v18 with circle markers and published it over the existing Drive file. The signed-out download through the original spreadsheet link matches the local PDF byte for byte. [Final print proof](poster/pdf/v18.pdf).
